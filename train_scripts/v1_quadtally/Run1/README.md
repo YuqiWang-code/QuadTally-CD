@@ -14,10 +14,9 @@ DRY_RUN=1 bash "$run/train_screen.sh"
 
 `GPU=0 bash "$run/train_screen.sh"` 在前台依次训练 A0、A1、A2、A5。单独一组可运行 `GPU=0 bash "$run/train_one.sh" a5`。同一个输出目录已有训练记录时入口会停止，避免覆盖。
 
-训练完成后聚合末步及 best。A5 校准从最佳检查点出发，使用两个独立的训练留出子集。评估默认选择 val，双视图诊断同时计算极差平方对照。
+串行队列在四组完成后自动汇总末步及 best。各组单独训练时可用 `bash "$run/summarize.sh"` 汇总。A5 校准从最佳检查点出发，使用两个独立的训练留出子集。评估默认选择 val，双视图诊断同时计算极差平方对照。
 
 ```bash
-bash "$run/summarize.sh"
 GPU=0 bash "$run/calibrate.sh"
 GPU=0 bash "$run/test_one.sh" a5_17 val single
 GPU=0 bash "$run/test_one.sh" a5_17 val dual

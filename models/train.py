@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import random
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -74,9 +75,14 @@ def train(args):
             for batch in train_loader:
                 step += 1
                 lr = learning_rate(step, plan["steps"], plan["warmup"], plan["lr"])
-                total_loss += train_batch(model, batch, optimizer, device, lr, 0.1 if step > plan["mixed_after"] else 0.)
+                loss = train_batch(model, batch, optimizer, device, lr, 0.1 if step > plan["mixed_after"] else 0.)
+                total_loss += loss
                 count += 1
                 final = step == plan["steps"]
+                if step == 1 or step % 100 == 0 or final:
+                    now = datetime.now().astimezone().isoformat(timespec="seconds")
+                    print(f"{now} {variant.upper()} step={step}/{plan['steps']} "
+                          f"loss={loss:.6f} lr={lr:.8g}", flush=True)
                 if step % plan["eval_every"] and not final:
                     continue
                 metrics = evaluate(model, val_loader, device, plan["threshold"])

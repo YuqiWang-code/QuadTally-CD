@@ -26,6 +26,28 @@ A1 直接删除末级能否保持 A0 的变化检测精度？A2 在保留浅层�
 
 主比较看相同步数下 A5 对 A1、A2 的差异。若简单头已达到同等精度，优先采用计算量更小的结构。双视图部分同时看全图 F1、混合格 F1、纯背景 FP、纯变化 FN 与原混合正例的逐像素保留率。
 
-## 执行状态
+## 正式队列
 
-2026-12-27，RSML-3 已通过真实 IAILD 权重和 LEVIR 训练切片的单批次 CPU 训练检查。A0、A1、A2、A5 分别载入 580,849、566,223、566,224、566,224 个参数。正式短训待启动。
+2026-12-27 13:00:47（北京时间），RSML-3 物理 GPU 0 启动后台串行训练。启动前 GPU 0 占用 166 / 32,607 MiB，利用率 0%。GPU 1 已有三个计算进程，占用 22,866 MiB。四组总计 198,000 步，全部使用 `quadtallycd` 环境、同一份 [Run1 计划](Run1_plan.json) 和 IAILD 预训练文件。
+
+| 顺序 | 组别 | 更新预算 | 输出与权重子目录 |
+|---:|---|---:|---|
+| 1 | A0 | 49,500 | `Run1_A0_LEVIR_seed36_strict/LEVIR-CD-256/` |
+| 2 | A1 | 49,500 | `Run1_A1_LEVIR_seed36_strict/LEVIR-CD-256/` |
+| 3 | A2 | 49,500 | `Run1_A2_LEVIR_seed36_strict/LEVIR-CD-256/` |
+| 4 | A5 | 49,500 | `Run1_A5_LEVIR_seed36_strict/LEVIR-CD-256/` |
+
+队列 PID 为 `3417571`，独立会话运行。A0 训练进程 PID 为 `3417578`，载入 598 项权重及缓冲量，覆盖 580,849 个参数。13:01:05 完成第 100 步，当前批次损失 12.568909，学习率 2.020202×10⁻⁵。启动连接断开后队列继续运行。阶段起止时间与最新步数以服务器日志为准。
+
+### 记录与产物
+
+- 队列日志位于 `/home/yqwang/outputs/QuadTally-CD/v1_quadtally/Run1_logs/queue_gpu0.log`，包含各组实际配置、首步及每 100 步的批次损失和学习率、各次验证结果、阶段起止时间。遇到非零退出码时停止队列并记录阶段。
+- 每组的 `config.json`、`complexity.json`、`train_log.csv` 和 `summary.json` 位于 `/home/yqwang/outputs/QuadTally-CD/v1_quadtally/` 下的对应子目录。CSV 逐次记录验证指标与区间平均损失，每组 18 次验证。
+- `/share_datasets/yqwang/checkpoints/QuadTally-CD/v1_quadtally/` 下的同名子目录保存 `best.pth` 与 `last.pth`。首次保存安排在第 2,750 步验证结束后。
+- 四组完成后自动生成 `outputs/v1_quadtally/Run1_screen_report.json`，对比末步六指标和混合格 F1，保留各自最佳验证成绩。A5-17 拟合、双视图诊断与 test 属于后续实验。
+
+在本机项目根目录查看实时进度。
+
+```powershell
+python tools/server_sync.py exec "tail -n 12 outputs/v1_quadtally/Run1_logs/queue_gpu0.log"
+```
