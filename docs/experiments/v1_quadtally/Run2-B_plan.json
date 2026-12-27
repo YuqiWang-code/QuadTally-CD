@@ -1,0 +1,32 @@
+{
+  "version": "v1_quadtally",
+  "run": "Run2-B",
+  "approved": false,
+  "variants": [
+    "a2",
+    "a5"
+  ],
+  "dataset": "LEVIR-CD-256",
+  "seeds": [
+    36
+  ],
+  "partition": "source80",
+  "paired_init": true,
+  "deterministic": true,
+  "batch_size": 8,
+  "steps": 49500,
+  "warmup": 2475,
+  "eval_every": 2750,
+  "save_every": 500,
+  "lr": 0.0005,
+  "weight_decay": 0.0002,
+  "mixed_after": 49500,
+  "threshold": 0.5,
+  "gpu": 1,
+  "min_free_mib": 24000,
+  "benchmark": {
+    "size": 256,
+    "warmup": 50,
+    "runs": 300
+  }
+}

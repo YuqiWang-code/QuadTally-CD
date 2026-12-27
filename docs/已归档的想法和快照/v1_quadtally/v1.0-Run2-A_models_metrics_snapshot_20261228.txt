@@ -1,0 +1,3765 @@
+v1.0-Run2-A · v1_quadtally/Run2-A
+训练版本 ad330e3b2d79685db69815ed2d4ff9083bda6f18
+已归档结果版本 4805723a08527eddf77b18e9b231357c98340353
+完成组摘要 4
+
+=== docs/experiments/v1_quadtally/Run2-A_plan.json ===
+{
+  "version": "v1_quadtally",
+  "run": "Run2-A",
+  "approved": true,
+  "variants": [
+    "a0",
+    "a1",
+    "a2",
+    "a5"
+  ],
+  "dataset": "LEVIR-CD-256",
+  "seeds": [
+    36
+  ],
+  "partition": "source80",
+  "paired_init": true,
+  "deterministic": true,
+  "batch_size": 8,
+  "steps": 49500,
+  "warmup": 2475,
+  "eval_every": 2750,
+  "save_every": 500,
+  "lr": 0.0005,
+  "weight_decay": 0.0002,
+  "mixed_after": 9900,
+  "threshold": 0.5,
+  "gpu": 1,
+  "min_free_mib": 24000,
+  "readouts": {
+    "strengths": [
+      0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1
+    ],
+    "gate_l2": 0.001,
+    "gate_max_iter": 50
+  },
+  "benchmark": {
+    "size": 256,
+    "warmup": 50,
+    "runs": 300
+  },
+  "gates": {
+    "baseline_f1_floor_pp": -0.3,
+    "min_p50_reduction_pct": 15,
+    "blend_f1_floor_pp": -0.1,
+    "blend_min_mixed_gain_pp": 1
+  }
+}
+
+=== outputs/v1_quadtally/Run2-A_A0_LEVIR_seed36_strict/LEVIR-CD-256/summary.json ===
+{
+  "version": "v1_quadtally",
+  "run": "Run2-A",
+  "variant": "a0",
+  "dataset": "LEVIR-CD-256",
+  "seed": 36,
+  "steps": 49500,
+  "code_commit": "ad330e3b2d79685db69815ed2d4ff9083bda6f18",
+  "parameters": 607305,
+  "conv_macs": 5358434688,
+  "size": 256,
+  "step": 49500,
+  "best_step": 46750,
+  "best_val": {
+    "recall": 0.9186799693779143,
+    "precision": 0.9194024281686036,
+    "oa": 0.9932076781988144,
+    "f1": 0.919041056791946,
+    "iou": 0.8502090320511431,
+    "kappa": 0.9154961922968824,
+    "tp": 2587249,
+    "fp": 226806,
+    "fn": 229019,
+    "tn": 64065790,
+    "mixed_f1": 0.6484003719466065,
+    "mixed_tp": 138415,
+    "mixed_fp": 72308,
+    "mixed_fn": 77805,
+    "pure_bg_fp": 154498,
+    "pure_change_fn": 151214
+  },
+  "last_val": {
+    "recall": 0.9199458290191133,
+    "precision": 0.9143337307141491,
+    "oa": 0.9930233657360077,
+    "f1": 0.9171311945756875,
+    "iou": 0.8469458072682385,
+    "kappa": 0.9134896215016921,
+    "tp": 2590814,
+    "fp": 242740,
+    "fn": 225454,
+    "tn": 64049856,
+    "mixed_f1": 0.6504991672791894,
+    "mixed_tp": 139830,
+    "mixed_fp": 73866,
+    "mixed_fn": 76390,
+    "pure_bg_fp": 168874,
+    "pure_change_fn": 149064
+  }
+}
+
+=== outputs/v1_quadtally/Run2-A_A1_LEVIR_seed36_strict/LEVIR-CD-256/summary.json ===
+{
+  "version": "v1_quadtally",
+  "run": "Run2-A",
+  "variant": "a1",
+  "dataset": "LEVIR-CD-256",
+  "seed": 36,
+  "steps": 49500,
+  "code_commit": "ad330e3b2d79685db69815ed2d4ff9083bda6f18",
+  "parameters": 591967,
+  "conv_macs": 3875155328,
+  "size": 256,
+  "step": 49500,
+  "best_step": 46750,
+  "best_val": {
+    "recall": 0.9161191335483697,
+    "precision": 0.9230898307370909,
+    "oa": 0.9932766705751419,
+    "f1": 0.9195912724911246,
+    "iou": 0.8511512810632772,
+    "kappa": 0.9160829865189996,
+    "tp": 2580037,
+    "fp": 214964,
+    "fn": 236231,
+    "tn": 64077632,
+    "mixed_f1": 0.6406533447212203,
+    "mixed_tp": 136143,
+    "mixed_fp": 72650,
+    "mixed_fn": 80077,
+    "pure_bg_fp": 142314,
+    "pure_change_fn": 156154
+  },
+  "last_val": {
+    "recall": 0.9177830376938558,
+    "precision": 0.9211782508781534,
+    "oa": 0.9932540953159332,
+    "f1": 0.9194775100513042,
+    "iou": 0.8509563832354492,
+    "kappa": 0.9159571058698832,
+    "tp": 2584723,
+    "fp": 221165,
+    "fn": 231545,
+    "tn": 64071431,
+    "mixed_f1": 0.6419793567184349,
+    "mixed_tp": 137052,
+    "mixed_fp": 73695,
+    "mixed_fn": 79168,
+    "pure_bg_fp": 147470,
+    "pure_change_fn": 152377
+  }
+}
+
+=== outputs/v1_quadtally/Run2-A_A2_LEVIR_seed36_strict/LEVIR-CD-256/summary.json ===
+{
+  "version": "v1_quadtally",
+  "run": "Run2-A",
+  "variant": "a2",
+  "dataset": "LEVIR-CD-256",
+  "seed": 36,
+  "steps": 49500,
+  "code_commit": "ad330e3b2d79685db69815ed2d4ff9083bda6f18",
+  "parameters": 593076,
+  "conv_macs": 3895405952,
+  "size": 256,
+  "step": 49500,
+  "best_step": 24750,
+  "best_val": {
+    "recall": 0.9120879120879121,
+    "precision": 0.9173619154044692,
+    "oa": 0.9928626865148544,
+    "f1": 0.9147173117036079,
+    "iou": 0.8428378353104233,
+    "kappa": 0.910992835074129,
+    "tp": 2568684,
+    "fp": 231393,
+    "fn": 247584,
+    "tn": 64061203,
+    "mixed_f1": 0.7169024768935912,
+    "mixed_tp": 151679,
+    "mixed_fp": 55252,
+    "mixed_fn": 64541,
+    "pure_bg_fp": 176141,
+    "pure_change_fn": 183043
+  },
+  "last_val": {
+    "recall": 0.918395195343625,
+    "precision": 0.9093477875658161,
+    "oa": 0.9927332699298859,
+    "f1": 0.913849098922438,
+    "iou": 0.8413647661810301,
+    "kappa": 0.9100558486732351,
+    "tp": 2586447,
+    "fp": 257841,
+    "fn": 229821,
+    "tn": 64034755,
+    "mixed_f1": 0.7364994691096144,
+    "mixed_tp": 158498,
+    "mixed_fp": 55691,
+    "mixed_fn": 57722,
+    "pure_bg_fp": 202150,
+    "pure_change_fn": 172099
+  }
+}
+
+=== outputs/v1_quadtally/Run2-A_A5_LEVIR_seed36_strict/LEVIR-CD-256/summary.json ===
+{
+  "version": "v1_quadtally",
+  "run": "Run2-A",
+  "variant": "a5",
+  "dataset": "LEVIR-CD-256",
+  "seed": 36,
+  "steps": 49500,
+  "code_commit": "ad330e3b2d79685db69815ed2d4ff9083bda6f18",
+  "parameters": 593127,
+  "conv_macs": 3896192384,
+  "size": 256,
+  "step": 49500,
+  "best_step": 46750,
+  "best_val": {
+    "recall": 0.91543489469042,
+    "precision": 0.9144776420111123,
+    "oa": 0.9928584098815918,
+    "f1": 0.9149560179746762,
+    "iou": 0.8432432538511808,
+    "kappa": 0.9112287236905425,
+    "tp": 2578110,
+    "fp": 241106,
+    "fn": 238158,
+    "tn": 64051490,
+    "mixed_f1": 0.731621777905233,
+    "mixed_tp": 155624,
+    "mixed_fp": 53578,
+    "mixed_fn": 60596,
+    "pure_bg_fp": 187528,
+    "pure_change_fn": 177562
+  },
+  "last_val": {
+    "recall": 0.9174236968924833,
+    "precision": 0.9116738354922143,
+    "oa": 0.9928045868873596,
+    "f1": 0.9145397287010348,
+    "iou": 0.8425363441506796,
+    "kappa": 0.9107839484186214,
+    "tp": 2583711,
+    "fp": 250319,
+    "fn": 232557,
+    "tn": 64042277,
+    "mixed_f1": 0.732058489534411,
+    "mixed_tp": 156651,
+    "mixed_fp": 55103,
+    "mixed_fn": 59569,
+    "pure_bg_fp": 195216,
+    "pure_change_fn": 172988
+  }
+}
+
+=== models/__init__.py ===
+"""QuadTally-CD paired RGB change detection."""
+
+=== models/backbones/LICENSE-SChanger.txt ===
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+
+"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+
+"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+
+"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+     (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+     (b) You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+     (c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+     (d) If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
+
+     You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+APPENDIX: How to apply the Apache License to your work.
+
+To apply the Apache License to your work, attach the following boilerplate notice, with the fields enclosed by brackets "[]" replaced with your own identifying information. (Don't include the brackets!)  The text should be enclosed in the appropriate comment syntax for the file format. We also recommend that a file or class name and description of purpose be included on the same "printed page" as the copyright notice for easier identification within third-party archives.
+
+Copyright [yyyy] [name of copyright owner]
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+=== models/backbones/__init__.py ===
+from .schanger import SChangerSmall
+
+__all__ = ["SChangerSmall"]
+
+=== models/backbones/schanger.py ===
+"""SChanger-small for paired RGB change detection.
+
+SChanger by Ziyu Zhou et al., IEEE JSTARS 2025, doi:10.1109/JSTARS.2025.3555849.
+https://github.com/zhouziyu-cn/SChanger · Copyright (c) Ziyu Zhou.
+Apache-2.0, see LICENSE-SChanger.txt. This implementation exposes the fourth
+decoder stage and supports removing the full-resolution path for QuadTally-CD.
+"""
+
+import math
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class ConvBN(nn.Module):
+    def __init__(self, cin, cout, kernel, *, groups=1, eps=1e-3, activate=True):
+        super().__init__()
+        self.conv = nn.Conv2d(cin, cout, kernel, padding=kernel // 2, groups=groups, bias=False)
+        self.bn = nn.BatchNorm2d(cout, eps=eps)
+        self.act = nn.SiLU() if activate else nn.Identity()
+
+    def forward(self, x):
+        return self.act(self.bn(self.conv(x)))
+
+
+class SqueezeExcite(nn.Module):
+    def __init__(self, channels, hidden):
+        super().__init__()
+        self.conv_reduce = nn.Conv2d(channels, hidden, 1)
+        self.conv_expand = nn.Conv2d(hidden, channels, 1)
+
+    def forward(self, x):
+        pooled = x.mean(dim=(2, 3), keepdim=True)
+        return x * self.conv_expand(F.silu(self.conv_reduce(pooled))).sigmoid()
+
+
+class DropPath(nn.Module):
+    def forward(self, x):
+        if not self.training:
+            return x
+        mask = torch.rand((x.shape[0], 1, 1, 1), dtype=x.dtype, device=x.device)
+        return (x / 0.8) * (mask + 0.8).floor()
+
+
+class LFTM(nn.Module):
+    def __init__(self, cin, cout):
+        super().__init__()
+        width = 6 * cin
+        self.expand_conv = ConvBN(cin, width, 1)
+        self.dwconv = ConvBN(width, width, 3, groups=width)
+        self.se = SqueezeExcite(width, cin // 4)
+        self.project_conv = ConvBN(width, cout, 1, activate=False)
+        self.skip = DropPath() if cin == cout else None
+
+    def forward(self, x):
+        h = self.dwconv(self.expand_conv(x))
+        h = self.project_conv(self.se(h))
+        return h if self.skip is None else x + self.skip(h)
+
+
+class ChannelNorm(nn.LayerNorm):
+    def forward(self, x):
+        centered = x - x.mean(dim=1, keepdim=True)
+        variance = centered.square().mean(dim=1, keepdim=True)
+        normalized = centered / (variance + self.eps).sqrt()
+        return normalized * self.weight[:, None, None] + self.bias[:, None, None]
+
+
+class TemporalFusion(nn.Module):
+    def __init__(self, channels):
+        super().__init__()
+        self.diff = nn.Sequential(
+            nn.Conv2d(2 * channels, channels, 1),
+            ChannelNorm(channels, eps=1e-6),
+            nn.GELU(),
+        )
+
+    def forward(self, pair):
+        return self.diff(torch.cat(pair, dim=1))
+
+
+class SpatialGate(nn.Module):
+    def __init__(self, channels):
+        super().__init__()
+        self.diff = TemporalFusion(channels)
+        self.conv0 = nn.Conv2d(channels, channels, 5, padding=2, groups=channels)
+        self.conv_spatial = nn.Conv2d(channels, channels, 7, padding=9, dilation=3, groups=channels)
+        self.conv1 = nn.Conv2d(channels, channels, 1)
+
+    def forward(self, pair):
+        h = self.conv0(self.diff(pair))
+        return self.conv1(self.conv_spatial(h))
+
+
+class Attention(nn.Module):
+    def __init__(self, channels):
+        super().__init__()
+        self.proj_1 = nn.Conv2d(channels, channels, 1)
+        self.spatial_gating_unit = SpatialGate(channels)
+        self.proj_2 = nn.Conv2d(channels, channels, 1)
+
+    def forward(self, pair):
+        values = tuple(F.gelu(self.proj_1(x)) for x in pair)
+        gate = self.spatial_gating_unit(values)
+        return tuple(x + self.proj_2(v * gate) for x, v in zip(pair, values))
+
+
+class SpatialMLP(nn.Module):
+    def __init__(self, channels):
+        super().__init__()
+        hidden = channels * 4
+        self.fc1 = nn.Conv2d(channels, hidden, 1)
+        self.dwconv = nn.Sequential()
+        self.dwconv.add_module("dwconv", nn.Conv2d(hidden, hidden, 3, padding=1, groups=hidden))
+        self.fc2 = nn.Conv2d(hidden, channels, 1)
+        self.drop = nn.Dropout(0.2)
+
+    def forward(self, x):
+        h = F.gelu(self.dwconv(self.fc1(x)))
+        return self.drop(self.fc2(self.drop(h)))
+
+
+class SCAM(nn.Module):
+    def __init__(self, channels):
+        super().__init__()
+        self.norm1 = nn.BatchNorm2d(channels)
+        self.attn = Attention(channels)
+        self.norm2 = nn.BatchNorm2d(channels)
+        self.mlp = SpatialMLP(channels)
+        self.layer_scale_1 = nn.Parameter(torch.full((channels,), 0.01))
+        self.layer_scale_2 = nn.Parameter(torch.full((channels,), 0.01))
+        self.drop = DropPath()
+
+    def forward(self, pair):
+        attended = self.attn(tuple(self.norm1(x) for x in pair))
+        scale1 = self.layer_scale_1[:, None, None]
+        scale2 = self.layer_scale_2[:, None, None]
+        mixed = tuple(x + self.drop(scale1 * y) for x, y in zip(pair, attended))
+        return tuple(x + self.drop(scale2 * self.mlp(self.norm2(x))) for x in mixed)
+
+
+class Head(nn.Module):
+    def __init__(self, channels, kernel):
+        super().__init__()
+        self.conv = nn.Conv2d(channels, 1, kernel, padding=kernel // 2)
+
+    def forward(self, x):
+        return self.conv(x)
+
+
+def _map_pair(blocks, pair):
+    # Each date uses its own batch statistics and the same convolution weights.
+    for block in blocks:
+        pair = (block(pair[0]), block(pair[1]))
+    return pair
+
+
+def _linear_axis(x, dim, length):
+    """Separable align_corners=True interpolation with deterministic gradients."""
+    n = x.size(dim)
+    if n == length:
+        return x
+    pos = torch.arange(length, device=x.device, dtype=x.dtype) * ((n - 1) / max(length - 1, 1))
+    left = pos.long()
+    shape = [1] * x.ndim
+    shape[dim] = length
+    return torch.lerp(x.index_select(dim, left), x.index_select(dim, (left + 1).clamp_max(n - 1)),
+                      (pos - left).view(shape))
+
+
+def _upsample(x, size):
+    # Native CUDA bilinear backward may use unordered atomic additions.
+    if torch.are_deterministic_algorithms_enabled() and torch.is_grad_enabled() and x.requires_grad:
+        return _linear_axis(_linear_axis(x, -1, size[1]), -2, size[0])
+    return F.interpolate(x, size=size, mode="bilinear", align_corners=True)
+
+
+class SChangerSmall(nn.Module):
+    """A0 with five decoder stages, A1 with four, or a shared trunk for A2/A5."""
+
+    def __init__(self, full_resolution=True, fusion_channels=5):
+        super().__init__()
+        if fusion_channels not in (4, 5) or (full_resolution and fusion_channels != 5):
+            raise ValueError("Only a four-stage decoder can use four-channel fusion")
+        self.full_resolution = full_resolution
+        widths = (8, 16, 32, 40, 48, 48)
+        self.conv_1 = ConvBN(3, widths[0], 3, eps=1e-5)
+        # Preserve checkpoint names for every retained encoder, skip and decoder.
+        for i, (cin, cout) in enumerate(zip(widths, widths[1:]), 1):
+            self.add_module(f"encoder{i}", nn.Sequential(LFTM(cin, cout), LFTM(cout, cout)))
+        for i in range(1, 6 if full_resolution else 5):
+            cin, cout = widths[-i], widths[-i - 1]
+            self.add_module(f"Bi{i}", nn.Sequential(SCAM(cin)))
+            self.add_module(f"decoder{i}", nn.Sequential(LFTM(cin, cin), LFTM(cin, cout)))
+            self.add_module(f"head{i}", nn.Sequential(TemporalFusion(cout), Head(cout, 3)))
+        self.head6 = nn.Sequential(Head(fusion_channels, 1))
+        for module in self.modules():
+            if isinstance(module, nn.Conv2d):
+                fan_out = math.prod(module.kernel_size) * module.out_channels // module.groups
+                nn.init.normal_(module.weight, std=math.sqrt(2 / fan_out))
+                if module.bias is not None:
+                    nn.init.zeros_(module.bias)
+
+    def load_pretrained(self, path):
+        """Initialize all retained single-date layers from schanger_small_pretrain.pth."""
+        state = torch.load(path, map_location="cpu", weights_only=True)["state_dict"]
+        if any(".diff." in key for key in state):
+            raise ValueError("Expected single-date IAILD initialization, got paired detection weights")
+        if not self.full_resolution:
+            state = {k: v for k, v in state.items() if not k.startswith(("Bi5.", "decoder5.", "head5."))}
+        if self.head6[0].conv.in_channels == 4:
+            state["head6.0.conv.weight"] = state["head6.0.conv.weight"][:, :4]
+        missing, extra = self.load_state_dict(state, strict=False)
+        missing = [key for key in missing if ".diff." not in key]
+        if missing or extra:
+            raise ValueError(f"IAILD layer mismatch: missing={missing}, unexpected={extra}")
+        return {
+            "loaded_keys": len(state),
+            "loaded_params": sum(p.numel() for name, p in self.named_parameters() if name in state),
+        }
+
+    def _decode(self, stage, skip, coarse, image_size):
+        pair = getattr(self, f"Bi{stage}")(skip)
+        if coarse is not None:
+            pair = tuple(s + _upsample(d, s.shape[-2:]) for s, d in zip(pair, coarse))
+        pair = _map_pair(getattr(self, f"decoder{stage}"), pair)
+        logits = getattr(self, f"head{stage}")(pair)
+        return pair, _upsample(logits, image_size)
+
+    def forward_features(self, a, b):
+        """Return full-resolution E1/E2, half-resolution D1/D2 and maps m1…m4."""
+        pair = self.conv_1(a), self.conv_1(b)
+        skips = []
+        for stage in range(1, 6):
+            if stage > 1:
+                pair = tuple(F.max_pool2d(x, 2) for x in pair)
+            pair = _map_pair(getattr(self, f"encoder{stage}"), pair)
+            skips.append(pair)
+        maps, coarse = [], None
+        for stage in range(1, 5):
+            coarse, logits = self._decode(stage, skips.pop(), coarse, a.shape[-2:])
+            maps.append(logits)
+        return *skips[0], *coarse, tuple(maps)
+
+    def forward(self, a, b):
+        e1, e2, d1, d2, maps = self.forward_features(a, b)
+        if self.full_resolution:
+            _, fifth = self._decode(5, (e1, e2), (d1, d2), a.shape[-2:])
+            maps += (fifth,)
+        elif self.head6[0].conv.in_channels == 5:
+            raise RuntimeError("Use forward_features with the QuadTally-CD fifth map")
+        return self.head6(torch.cat(maps, dim=1)), maps
+
+=== models/build.py ===
+"""Restore a trained model with the data statistics used for its run."""
+
+import torch
+
+from .model import build_model
+
+
+def load_model(path, device="cpu"):
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    model = build_model(checkpoint["variant"])
+    model.load_state_dict(checkpoint["model"])
+    return model.to(device).eval(), checkpoint
+
+=== models/complexity.py ===
+"""Count parameter elements and convolution MACs for one image pair."""
+
+import argparse
+import math
+
+import torch
+from torch import nn
+
+from .model import TRAIN_VARIANTS, build_model
+
+
+@torch.inference_mode()
+def complexity(model, size=256):
+    macs = 0
+
+    def count(module, inputs, output):
+        nonlocal macs
+        macs += output.numel() * math.prod(module.kernel_size) * module.in_channels // module.groups
+
+    handles = [layer.register_forward_hook(count) for layer in model.modules() if isinstance(layer, nn.Conv2d)]
+    training = model.training
+    try:
+        x = torch.zeros(1, 3, size, size, device=next(model.parameters()).device)
+        model.eval()(x, x)
+    finally:
+        model.train(training)
+        for handle in handles:
+            handle.remove()
+    return {"parameters": sum(p.numel() for p in model.parameters()), "conv_macs": macs, "size": size}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--size", type=int, default=256)
+    args = parser.parse_args()
+    torch.set_num_threads(4)
+    for variant in (*TRAIN_VARIANTS, "a5_17"):
+        print(variant, complexity(build_model(variant), args.size))
+
+=== models/data/__init__.py ===
+from .dataset import ChangeDataset, canonical_dataset
+
+__all__ = ["ChangeDataset", "canonical_dataset"]
+
+=== models/data/dataset.py ===
+"""Paired RGB patches from the RSML-3 A/B/label/list layout."""
+
+import random
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image
+from torch.utils.data import Dataset
+
+from .normalization import NORMALIZATION, train_normalization
+
+DATASETS = ("LEVIR-CD-256", "SYSU-CD-256", "WHU-CD-256", "CDD-CD-256")
+
+
+def canonical_dataset(name):
+    key = name.strip().upper()
+    for dataset in DATASETS:
+        if key in (dataset, dataset.removesuffix("-256"), dataset.removesuffix("-CD-256")):
+            return dataset
+    raise ValueError(f"Unknown dataset {name!r}, expected one of {DATASETS}")
+
+
+def read_names(directory, split):
+    path = directory / "list" / f"{split}.txt"
+    names = path.read_text(encoding="utf-8").split()
+    if not names:
+        raise ValueError(f"Empty split: {path}")
+    return names
+
+
+def read_mask(path):
+    # CDD has JPEG compression artifacts, even in background patches.
+    with Image.open(path) as image:
+        return np.asarray(image.convert("L")) >= 128
+
+
+def _read_rgb(path, mean, std):
+    with Image.open(path) as image:
+        rgb = np.asarray(image.convert("RGB"), dtype=np.float32) / 255.0
+    return torch.from_numpy((rgb - mean) / std).permute(2, 0, 1)
+
+
+class ChangeDataset(Dataset):
+    """Return normalized (A, B, mask) tensors, augmenting the training split only."""
+
+    def __init__(self, root, dataset, split, *, normalization=None):
+        self.dataset = canonical_dataset(dataset)
+        self.directory = Path(root) / self.dataset
+        self.names = read_names(self.directory, split)
+        self.train = split == "train"
+        if normalization is None:
+            normalization = NORMALIZATION.get(self.dataset)
+        if normalization is None:
+            # WHU on RSML-3 uses 5,947 training pairs, unlike SChanger's 4,536.
+            normalization = train_normalization(self.directory, read_names(self.directory, "train"))
+        self.normalization = normalization
+        self.stats = {
+            phase: tuple(np.asarray(normalization[phase][key], dtype=np.float32)
+                         for key in ("means", "stds"))
+            for phase in ("A", "B")
+        }
+
+    def __len__(self):
+        return len(self.names)
+
+    def __getitem__(self, index):
+        name = self.names[index]
+        a, b = (_read_rgb(self.directory / phase / name, *self.stats[phase])
+                for phase in ("A", "B"))
+        target = torch.from_numpy(read_mask(self.directory / "label" / name)).float()
+        if a.shape != b.shape or a.shape[1:] != target.shape:
+            raise ValueError(f"Unaligned A/B/label sizes for {self.dataset}/{name}")
+        if self.train:
+            flip = random.random() < 0.5
+            k = random.randrange(4)
+            if flip:
+                a, b, target = (x.flip(-1) for x in (a, b, target))
+            if k:
+                a, b, target = (x.rot90(k, (-2, -1)) for x in (a, b, target))
+            if random.random() < 0.5:
+                a, b = b, a
+        return a.contiguous(), b.contiguous(), target
+
+=== models/data/normalization.py ===
+"""Time-specific RGB statistics in [0, 1], before random time reversal."""
+
+import numpy as np
+from PIL import Image, ImageStat
+
+# SChanger training statistics: levir.json (445 source pairs), sysu.json
+# (12,000 patches), cdd.json (10,000 patches).
+# https://github.com/zhouziyu-cn/SChanger/tree/main/evaluation/normalization
+NORMALIZATION = {
+    "LEVIR-CD-256": {
+        "A": {
+            "means": [0.45026044289717515, 0.446668114688959, 0.3813465843039952],
+            "stds": [0.1925891780535157, 0.18164736340554913, 0.16908678193942883],
+        },
+        "B": {
+            "means": [0.34552285333028, 0.33819558165046604, 0.2888154650337241],
+            "stds": [0.14433633445688848, 0.1401681538629398, 0.13276723187123793],
+        },
+    },
+    "SYSU-CD-256": {
+        "A": {
+            "means": [0.3965957462346802, 0.5284619560142358, 0.4654002889618278],
+            "stds": [0.20213536989712155, 0.1581118941680373, 0.15296702515659855],
+        },
+        "B": {
+            "means": [0.4020236350192378, 0.48766126711418234, 0.3989568755030632],
+            "stds": [0.18235274970981602, 0.15682769317319617, 0.15437150396398888],
+        },
+    },
+    "CDD-CD-256": {
+        "A": {
+            "means": [0.35389370022153016, 0.391042128623277, 0.3430657129250467],
+            "stds": [0.15333629660289735, 0.15479207785390317, 0.1429063016015105],
+        },
+        "B": {
+            "means": [0.4732441990595311, 0.4986155928853899, 0.46873126817047595],
+            "stds": [0.1606831526578404, 0.1639589279582724, 0.15758858984299004],
+        },
+    },
+}
+
+
+def train_normalization(directory, names):
+    """Average RGB means and population standard deviations over training images."""
+    result = {}
+    for phase in ("A", "B"):
+        moments = np.zeros((2, 3), dtype=np.float64)
+        for name in names:
+            with Image.open(directory / phase / name) as image:
+                stats = ImageStat.Stat(image.convert("RGB"))
+                moments += [stats.mean, stats.stddev]
+        mean, std = moments / (255 * len(names))
+        result[phase] = {"means": mean.tolist(), "stds": std.tolist()}
+    return result
+
+=== models/data/split.py ===
+"""Source-disjoint training subsets for LEVIR-CD-256."""
+
+import random
+
+
+def levir_partition(names):
+    # train_<source>_<tile>.png, sixteen tiles per 1024² source.
+    groups = {}
+    for name in names:
+        source, _ = name.rsplit("_", 1)
+        groups.setdefault(source, []).append(name)
+    sources = sorted(groups)
+    random.Random(36).shuffle(sources)
+    n_main = int(len(sources) * 0.8)
+    n_fit = (len(sources) - n_main) // 2
+    parts = {
+        "main": sources[:n_main],
+        "fit": sources[n_main:n_main + n_fit],
+        "dev": sources[n_main + n_fit:],
+    }
+    return {key: [tile for group in ids for tile in sorted(groups[group])] for key, ids in parts.items()}
+
+=== models/engine.py ===
+"""Step-based optimization and split-wide validation."""
+
+import math
+
+import torch
+
+from .losses import change_loss
+from .metrics import ChangeMetrics
+from .model import predict
+
+
+def learning_rate(step, steps, warmup, peak):
+    if step <= warmup:
+        return peak * step / warmup
+    progress = (step - warmup) / (steps - warmup)
+    return peak * (1 + math.cos(math.pi * progress)) / 2
+
+
+def train_batch(model, batch, optimizer, device, lr, mixed_weight):
+    a, b, target = (item.to(device, non_blocking=True) for item in batch)
+    for group in optimizer.param_groups:
+        group["lr"] = lr
+    optimizer.zero_grad(set_to_none=True)
+    output = predict(model, a, b)
+    loss = change_loss(output, target, mixed_weight=mixed_weight)
+    if not torch.isfinite(loss):
+        raise FloatingPointError("Non-finite training loss")
+    loss.backward()
+    optimizer.step()
+    return loss.item()
+
+
+@torch.inference_mode()
+def evaluate(model, loader, device, threshold=0.5, dual_view=False):
+    model.eval()
+    metrics = ChangeMetrics()
+    for batch in loader:
+        a, b, target = (item.to(device, non_blocking=True) for item in batch)
+        if dual_view:
+            scores = model.dual_view_scores(a, b)
+        else:
+            scores = predict(model, a, b)["logits"].sigmoid()
+        metrics.update(scores[:, 0] > threshold, target)
+    return metrics.compute()
+
+=== models/experiment.py ===
+"""Shared names and code provenance for an experiment."""
+
+import json
+import os
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run_path(plan, variant, dataset, seed):
+    name = f"{plan['run']}_{variant.upper()}_{dataset.split('-')[0]}_seed{seed}_strict"
+    return Path(plan["version"]) / name / dataset
+
+
+def plan_seeds(plan):
+    return plan["seeds"] if "seeds" in plan else [plan["seed"]]
+
+
+def training_spec(plan, variant, dataset, seed):
+    fields = ("version", "run", "partition", "batch_size", "steps", "warmup",
+              "eval_every", "lr", "weight_decay", "mixed_after", "threshold")
+    return {**{k: plan[k] for k in fields}, "dataset": dataset, "variant": variant, "seed": seed,
+            "paired_init": plan.get("paired_init", False), "deterministic": plan.get("deterministic", False)}
+
+
+def check_plan_device(plan, device):
+    """Physical GPU IDs refer to nvidia-smi. The selected UUID is CUDA device zero."""
+    if "gpu" not in plan or device.type != "cuda":
+        return
+    uuid = subprocess.check_output(
+        ["nvidia-smi", "-i", str(plan["gpu"]), "--query-gpu=uuid", "--format=csv,noheader"],
+        text=True,
+    ).strip()
+    if device.index not in (None, 0) or not uuid or os.environ.get("CUDA_VISIBLE_DEVICES") != uuid:
+        raise ValueError(f"Use the {plan['run']} queue pinned to physical GPU {plan['gpu']}")
+
+
+def code_commit():
+    marker = ROOT / ".commit"
+    if marker.is_file():
+        return marker.read_text(encoding="utf-8").strip()
+    if (ROOT / ".git").exists():
+        def git(*args):
+            return subprocess.check_output(
+                ["git", "-c", f"safe.directory={ROOT.as_posix()}", "-C", str(ROOT), *args],
+                text=True,
+            ).strip()
+
+        head = git("rev-parse", "HEAD")
+        dirty = git("status", "--porcelain", "--", "models", "tools", "train_scripts",
+                    "docs/experiments/*plan.json", "docs/experiments/**/*plan.json")
+        return head + ("-dirty" if dirty else "")
+    return "unversioned"
+
+
+def save_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Resolve an experiment directory from its plan")
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("variant")
+    parser.add_argument("dataset", nargs="?")
+    parser.add_argument("--seed", type=int)
+    args = parser.parse_args()
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    seeds = plan_seeds(plan)
+    seed = args.seed if args.seed is not None else seeds[0] if len(seeds) == 1 else None
+    if seed not in seeds or args.variant not in plan["variants"]:
+        parser.error("Select a planned variant and one planned seed")
+    print(run_path(plan, args.variant, args.dataset or plan["dataset"], seed).as_posix())
+
+=== models/innovations/__init__.py ===
+from .calibration import MarginCalibration, fit_calibration
+from .quad import JointReadout, ShiftStudent, asymmetric_shift, mixed_probability
+
+__all__ = [
+    "JointReadout", "MarginCalibration", "ShiftStudent",
+    "asymmetric_shift", "fit_calibration", "mixed_probability",
+]
+
+=== models/innovations/calibration.py ===
+"""A5-17 calibration on held-out training images."""
+
+import torch
+from torch import nn
+
+
+class MarginCalibration(nn.Module):
+    """A frozen 16→1 projection. Its coefficients include the selected strength."""
+
+    def __init__(self):
+        super().__init__()
+        self.projection = nn.Conv2d(16, 1, 1).requires_grad_(False)
+        nn.init.zeros_(self.projection.weight)
+        nn.init.zeros_(self.projection.bias)
+
+    @torch.no_grad()
+    def install(self, coefficients, strength):
+        scaled = coefficients * strength
+        self.projection.weight.copy_(scaled[:16].view(1, 16, 1, 1))
+        self.projection.bias.copy_(scaled[16:])
+
+    def forward(self, h, z):
+        return z - self.projection(h).clamp(0, 2)
+
+
+def _calibration_sets(u, z, y):
+    k = y.sum(1, keepdim=True)
+    active = (z > 0) & (z <= 2)
+    mixed = active & y.bool() & (k > 0) & (k < 4)
+    fragile = torch.zeros_like(mixed, memory_format=torch.contiguous_format)
+    for level in (1, 2, 3):
+        candidates = (mixed & (k == level)).flatten().nonzero().flatten()
+        n = int((u.flatten()[candidates] <= 0).sum())
+        if n:
+            lowest = z.flatten()[candidates].topk(n, largest=False).indices
+            fragile.view(-1)[candidates[lowest]] = True
+    return active & (k == 0), mixed, active & (k == 4), fragile
+
+
+def fit_calibration(h, u, z, y):
+    """Fit raw coefficients on all held-out cells at once.
+
+    h is [N,16]. u, z and binary labels y are [N,4] in PixelUnshuffle order.
+    Select strength on a separate split before calling MarginCalibration.install.
+    """
+    groups = _calibration_sets(u.detach(), z.detach(), y)
+    # Only active pixels contribute. The fragile subset gets additional weight.
+    samples = []
+    for mask, weight in zip(groups, (1, 4, 4, 8)):
+        row, col = mask.nonzero(as_tuple=True)
+        samples.append((h.detach()[row].double(), z.detach()[row, col].double(), weight))
+
+    w = torch.zeros(17, dtype=torch.float64, device=h.device, requires_grad=True)
+    optimizer = torch.optim.LBFGS([w], max_iter=100, line_search_fn="strong_wolfe")
+
+    def closure():
+        optimizer.zero_grad()
+        loss = 0.01 * w.square().sum()
+        for index, (features, margins, weight) in enumerate(samples):
+            if margins.numel():
+                a = features @ w[:16] + w[16]
+                violation = margins - a if index == 0 else a - 0.8 * margins
+                loss = loss + weight * violation.relu().square().mean()
+        loss.backward()
+        return loss
+
+    optimizer.step(closure)
+    return w.detach()
+
+=== models/innovations/quad.py ===
+"""Exact four-pixel marginals and cell-wise score corrections."""
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class JointReadout(nn.Module):
+    """Enumerate the 16 states, grouped by changed-pixel count."""
+
+    def __init__(self):
+        super().__init__()
+        states = (torch.arange(16)[:, None] >> torch.arange(4)) & 1
+        states = states[states.sum(1).argsort()]
+        self.register_buffer("states", states.float(), persistent=False)
+        self.register_buffer("counts", states.sum(1), persistent=False)
+        # Indices for the eight states containing / excluding each position.
+        present = states.T.nonzero()[:, 1].view(4, 8)
+        absent = (1 - states.T).nonzero()[:, 1].view(4, 8)
+        self.register_buffer("present", present, persistent=False)
+        self.register_buffer("absent", absent, persistent=False)
+
+    def forward(self, u, beta=None):
+        """Return marginal logits and log q(K). Omit beta for independent pixels."""
+        with torch.autocast(device_type=u.device.type, enabled=False):
+            u = u.float()
+            energy = (u.movedim(1, -1) @ self.states.float().T).movedim(-1, 1)
+            if beta is None:
+                z = u
+            else:
+                zero = torch.zeros_like(u[:, :1])
+                bias = torch.cat((zero, beta.float(), zero), dim=1)
+                energy = energy + bias[:, self.counts]
+                pos = energy[:, self.present].logsumexp(2)
+                neg = energy[:, self.absent].logsumexp(2)
+                z = pos - neg
+            groups = energy.split((1, 4, 6, 4, 1), dim=1)
+            by_count = torch.stack([g.logsumexp(1) for g in groups], dim=1)
+            return z, by_count.log_softmax(1)
+
+
+def mixed_probability(logq):
+    return logq[:, 1:4].exp().sum(1, keepdim=True).clamp(0, 1)
+
+
+def asymmetric_shift(diff, mixed, alpha=0.4):
+    """Positive shifts are unrestricted; mixed cells resist downward shifts."""
+    return alpha * (diff.clamp_min(0) + (1 - mixed) * diff.clamp_max(0))
+
+
+class ShiftStudent(nn.Module):
+    """Single-view student predicting a bounded shift from frozen A5-17 features."""
+
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(nn.Conv2d(70, 8, 1), nn.SiLU(), nn.Conv2d(8, 1, 1))
+        nn.init.zeros_(self.net[-1].weight)
+        nn.init.zeros_(self.net[-1].bias)
+
+    def forward(self, output):
+        """Return the shift [B,1,H/2,W/2], before addition to all four scores."""
+        p = F.pixel_unshuffle(output["logits"].sigmoid(), 2)
+        logq = output["logq"]
+        mean = p.mean(1, keepdim=True)
+        mixed = mixed_probability(logq)
+        features = torch.cat((
+            output["h"], F.avg_pool2d(output["e"], 2), output["d"],
+            mean, p.amin(1, keepdim=True), p.amax(1, keepdim=True),
+            mixed, logq[:, :1].exp(), logq[:, 4:].exp(),
+        ), dim=1)
+        delta = 0.4 * self.net(features).tanh()
+        return delta.clamp(min=-0.4 * (1 - mixed) * mean, max=0.4 * (1 - mean))
+
+=== models/innovations/run2a.py ===
+"""Frozen position, constant-strength and spatially gated A5 readouts."""
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+from ..quad_tally_cd import PositionPath
+from .quad import JointReadout
+
+
+def cell_gate(coefficients):
+    """Fit coefficients are ordered as 16 feature weights followed by the bias."""
+    projection = nn.Conv2d(16, 1, 1).requires_grad_(False)
+    values = torch.tensor(coefficients, dtype=projection.weight.dtype)
+    projection.weight.copy_(values[:16].reshape(1, 16, 1, 1))
+    projection.bias.copy_(values[16:])
+    return projection
+
+
+def interpolate_logits(u, z, strength, gate=None):
+    if strength == 0:
+        return u
+    if gate is None:
+        return z if strength == 1 else torch.lerp(u, z, strength)
+    return torch.lerp(u, z, strength * gate)
+
+
+class FrozenReadout(PositionPath):
+    """A zero strength removes both count prediction and 16-state decoding."""
+
+    def __init__(self, model, strength, coefficients=None):
+        super().__init__()
+        self.strength = strength
+        if strength:
+            self.count = nn.Conv2d(16, 3, 1)
+            self.readout = JointReadout()
+        source = model.state_dict()
+        self.load_state_dict({key: source[key] for key in self.state_dict()})
+        self.gate = cell_gate(coefficients) if strength and coefficients is not None else None
+        self.to(next(model.parameters()).device).requires_grad_(False).eval()
+
+    def forward(self, a, b):
+        raw, h, *_ = self.position_features(a, b)
+        if not self.strength:
+            return {"logits": raw}
+        u = F.pixel_unshuffle(raw, 2)
+        z, _ = self.readout(u, self.count(h))
+        gate = self.gate(h).sigmoid() if self.gate is not None else None
+        result = interpolate_logits(u, z, self.strength, gate)
+        return {"logits": F.pixel_shuffle(result, 2)}
+
+=== models/losses/__init__.py ===
+from .change import change_loss
+
+__all__ = ["change_loss"]
+
+=== models/losses/change.py ===
+"""SChanger deep supervision and 2×2 changed-pixel count supervision."""
+
+import torch
+from torch.nn import functional as F
+
+
+def change_loss(output, target, mixed_weight=0.1):
+    """Sum BCE and batch Dice over all maps; target is a binary [B,H,W] mask."""
+    logits = torch.cat((output["logits"], *output["maps"]), dim=1).float()
+    y = target.unsqueeze(1).float()
+    dims = (0, 2, 3)
+    bce = F.binary_cross_entropy_with_logits(logits, y.expand_as(logits), reduction="none")
+    p = logits.sigmoid()
+    dice = 1 - (2 * (p * y).sum(dims) + 1e-7) / (p.sum(dims) + y.sum() + 1e-7)
+    loss = bce.mean(dims).sum() + dice.sum()
+    if "logq" in output:
+        k = F.pixel_unshuffle(y, 2).sum(1).long()
+        if torch.are_deterministic_algorithms_enabled():
+            nll = -output["logq"].gather(1, k.unsqueeze(1)).squeeze(1)
+        else:
+            nll = F.nll_loss(output["logq"], k, reduction="none")
+        mixed = (k > 0) & (k < 4)
+        loss = loss + 0.2 * nll.mean() + mixed_weight * (nll * mixed).sum() / mixed.sum().clamp_min(1)
+    return loss
+
+=== models/metrics.py ===
+"""Global binary scores and ground-truth 2×2 cell diagnostics."""
+
+import torch
+
+
+def _ratio(num, den):
+    return num / den if den else 0.0
+
+
+class ChangeMetrics:
+    """Accumulate binary [B, H, W] predictions without per-batch device transfers."""
+
+    def __init__(self):
+        self.counts = None
+
+    @torch.no_grad()
+    def update(self, pred, target):
+        if pred.shape != target.shape or target.ndim != 3:
+            raise ValueError("pred and target must have the same [B,H,W] shape")
+        batch, h, w = target.shape
+        if h % 2 or w % 2:
+            raise ValueError("2×2 diagnostics require even image dimensions")
+
+        # Cells start at the top left of each image. Classify cells by the
+        # number of true positives in the label, then count errors in pixels.
+        true = target.bool().reshape(batch, h // 2, 2, w // 2, 2)
+        positive = pred.bool().reshape_as(true)
+        k = true.sum(dim=(2, 4), keepdim=True)
+        tp = (true & positive).sum()
+        fp = (~true & positive).sum()
+        fn = (true & ~positive).sum()
+        tn = true.numel() - tp - fp - fn
+        pure_bg_fp = ((k == 0) & positive).sum()
+        pure_change_fn = ((k == 4) & ~positive).sum()
+        pure_change_pixels = 4 * (k == 4).sum()
+        counts = torch.stack((tp, fp, fn, tn, pure_bg_fp, pure_change_fn, pure_change_pixels))
+        if self.counts is None:
+            self.counts = counts
+        else:
+            self.counts += counts
+
+    def compute(self):
+        if self.counts is None:
+            raise ValueError("No samples to evaluate")
+        tp, fp, fn, tn, bg_fp, change_fn, change_pixels = self.counts.tolist()
+        n = tp + fp + fn + tn
+        expected = (tp + fn) * (tp + fp) + (tn + fp) * (tn + fn)
+        mixed_tp = tp - (change_pixels - change_fn)
+        mixed_fp, mixed_fn = fp - bg_fp, fn - change_fn
+        return {
+            "recall": _ratio(tp, tp + fn),
+            "precision": _ratio(tp, tp + fp),
+            "oa": _ratio(tp + tn, n),
+            "f1": _ratio(2 * tp, 2 * tp + fp + fn),
+            "iou": _ratio(tp, tp + fp + fn),
+            "kappa": _ratio(n * (tp + tn) - expected, n * n - expected),
+            "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+            "mixed_f1": _ratio(2 * mixed_tp, 2 * mixed_tp + mixed_fp + mixed_fn),
+            "mixed_tp": mixed_tp, "mixed_fp": mixed_fp, "mixed_fn": mixed_fn,
+            "pure_bg_fp": bg_fp, "pure_change_fn": change_fn,
+        }
+
+=== models/model.py ===
+"""SChanger controls and QuadTally-CD variants."""
+
+from .backbones import SChangerSmall
+from .quad_tally_cd import QuadTallyCD
+
+TRAIN_VARIANTS = ("a0", "a1", "a2", "a5")
+
+
+def build_model(variant, pretrained=None, *, paired_init=False):
+    if paired_init:
+        reference = SChangerSmall()
+        reference.initialization = reference.load_pretrained(pretrained)
+        if variant == "a0":
+            return reference
+    if variant in ("a0", "a1"):
+        model = SChangerSmall(full_resolution=variant == "a0", fusion_channels=5 if variant == "a0" else 4)
+        trunk = model
+    else:
+        model = QuadTallyCD(variant)
+        trunk = model.backbone
+    if paired_init:
+        # Include temporal fusion layers absent from the single-date checkpoint.
+        source = reference.state_dict()
+        common = {key: source[key] for key in trunk.state_dict()}
+        if variant == "a1":
+            common["head6.0.conv.weight"] = common["head6.0.conv.weight"][:, :4]
+        trunk.load_state_dict(common)
+        model.initialization = {
+            "loaded_keys": sum(".diff." not in k for k in common),
+            "loaded_params": sum(p.numel() for k, p in trunk.named_parameters() if ".diff." not in k),
+        }
+    elif pretrained is not None:
+        model.initialization = trunk.load_pretrained(pretrained)
+    return model
+
+
+def predict(model, a, b):
+    result = model(a, b)
+    if isinstance(model, SChangerSmall):
+        logits, maps = result
+        return {"logits": logits, "maps": maps}
+    return result
+
+=== models/quad_tally_cd.py ===
+"""QuadTally-CD joint decoding and independent four-position control."""
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+from .backbones import SChangerSmall
+from .innovations import JointReadout, MarginCalibration, asymmetric_shift, mixed_probability
+
+
+class PositionPath(nn.Module):
+    """Shared feature extraction and four-position output before count bias."""
+
+    def __init__(self):
+        super().__init__()
+        self.backbone = SChangerSmall(full_resolution=False)
+        self.detail = nn.Conv2d(16, 4, 1, bias=False)
+        self.fusion = nn.Sequential(
+            nn.Conv2d(48, 16, 1, bias=False), nn.BatchNorm2d(16), nn.SiLU(),
+            nn.Conv2d(16, 16, 3, padding=1, groups=16, bias=False), nn.BatchNorm2d(16), nn.SiLU(),
+        )
+        self.position = nn.Conv2d(16, 4, 1)
+        nn.init.zeros_(self.position.weight)
+        nn.init.zeros_(self.position.bias)
+
+    def position_features(self, a, b):
+        e1, e2, d1, d2, maps = self.backbone.forward_features(a, b)
+        e = (e1 - e2).abs()
+        d = torch.cat(((d1 - d2).abs(), (d1 + d2) * 0.5), dim=1)
+        detail = F.pixel_unshuffle(self.detail(e), 2)
+        h = self.fusion(torch.cat((d, detail), dim=1))
+        maps = (*maps, F.pixel_shuffle(self.position(h), 2))
+        raw = self.backbone.head6(torch.cat(maps, dim=1))
+        return raw, h, maps, e, d
+
+
+class QuadTallyCD(PositionPath):
+    def __init__(self, variant="a5"):
+        if variant not in ("a2", "a5", "a5_17"):
+            raise ValueError(f"Unknown QuadTally-CD variant: {variant}")
+        super().__init__()
+        self.variant = variant
+        self.count = nn.Conv2d(16, 3, 1) if variant != "a2" else None
+        if self.count is not None:
+            nn.init.zeros_(self.count.weight)
+            nn.init.zeros_(self.count.bias)
+        self.readout = JointReadout()
+        self.calibration = MarginCalibration() if variant == "a5_17" else None
+
+    def forward(self, a, b):
+        raw, h, maps, e, d = self.position_features(a, b)
+        u = F.pixel_unshuffle(raw, 2)
+        z, logq = self.readout(u, self.count(h) if self.count is not None else None)
+        corrected = self.calibration(h, z) if self.calibration is not None else z
+        return {
+            "logits": F.pixel_shuffle(corrected, 2), "maps": maps, "logq": logq,
+            "u": u, "z": z, "h": h, "e": e, "d": d,
+        }
+
+    def dual_view_scores(self, a, b, alpha=0.4):
+        """Return full-resolution ranking scores, which may exceed [0,1]."""
+        return self.paired_view_scores(a, b, alpha)[1]
+
+    @torch.inference_mode()
+    def paired_view_scores(self, a, b, alpha=0.4):
+        """Return original scores, corrected scores and the per-cell view difference."""
+        if self.training:
+            raise RuntimeError("Call eval() before dual-view inference")
+        original = self(a, b)
+        p = original["logits"].sigmoid()
+        mixed = mixed_probability(original["logq"])
+        flipped = self(a.flip(-1), b.flip(-1))["logits"].sigmoid().flip(-1)
+        diff = F.avg_pool2d(flipped, 2) - F.avg_pool2d(p, 2)
+        shift = asymmetric_shift(diff, mixed, alpha)
+        return p, p + F.interpolate(shift, scale_factor=2, mode="nearest"), diff
+
+=== models/resume.py ===
+"""Atomic training snapshots and validation records derived from them."""
+
+import csv
+import random
+
+import numpy as np
+import torch
+
+from .experiment import save_json, training_spec
+
+
+def rng_state(device):
+    # Keep the NumPy MT19937 keys in a weights_only-compatible representation.
+    kind, keys, pos, cached, value = np.random.get_state()
+    return {"python": random.getstate(), "numpy": (kind, keys.tolist(), pos, cached, value),
+            "torch": torch.get_rng_state(),
+            "cuda": torch.cuda.get_rng_state(device) if device.type == "cuda" else None}
+
+
+def restore_rng(state, device):
+    random.setstate(state["python"])
+    np.random.set_state(state["numpy"])
+    torch.set_rng_state(state["torch"])
+    if device.type == "cuda":
+        torch.cuda.set_rng_state(state["cuda"], device)
+
+
+def save_weights(path, checkpoint):
+    tmp = path.with_suffix(".pth.tmp")
+    torch.save(checkpoint, tmp)
+    tmp.replace(path)
+
+
+def resume_checkpoint(out, weights, config, mode):
+    path = weights / "last.pth"
+    other = (weights / "best.pth", out / "train_log.csv", out / "summary.json")
+    if not path.exists():
+        if any(p.exists() for p in other):
+            raise FileExistsError(f"Existing results without a training checkpoint: {out}")
+        return None
+    if mode != "auto":
+        raise FileExistsError(f"Existing run: {out}. Use --resume auto to continue.")
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    if "resume" not in checkpoint:
+        raise ValueError(f"{path} has model weights only; exact resume is unavailable")
+    changed = [k for k in config if k != "save_every" and checkpoint.get(k) != config[k]]
+    if changed:
+        raise ValueError(f"Resume mismatch in {path}: {', '.join(changed)}")
+    return checkpoint
+
+
+def publish_validation(out, weights, config, stats, history, best_model, write_best):
+    """Derive the best weights, full CSV and summary from the committed last.pth."""
+    if not history:
+        return
+    best = max(history, key=lambda row: row["f1"])
+    if write_best:
+        save_weights(weights / "best.pth", {**config, "step": best["step"], "model": best_model})
+    tmp = out / "train_log.csv.tmp"
+    with tmp.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(history[0]))
+        writer.writeheader()
+        writer.writerows(history)
+    tmp.replace(out / "train_log.csv")
+
+    def metrics(row):
+        return {k: v for k, v in row.items() if k not in ("step", "lr", "loss")}
+
+    summary = {k: config[k] for k in ("version", "run", "variant", "dataset", "seed", "steps", "code_commit")}
+    summary.update(stats, step=history[-1]["step"], best_step=best["step"],
+                   best_val=metrics(best), last_val=metrics(history[-1]))
+    save_json(out / "summary.json", summary)
+    return summary
+
+=== models/test.py ===
+"""Evaluate a fixed checkpoint and threshold on a single split."""
+
+import argparse
+import json
+from pathlib import Path
+
+import torch
+from torch.utils.data import DataLoader
+
+from .build import load_model
+from .data import ChangeDataset
+from .engine import evaluate
+from .experiment import code_commit
+
+
+def evaluate_frozen(path, split, device):
+    path = path.resolve()
+    output = path.with_suffix(f".{split}.json")
+    if split == "test" and output.exists():
+        raise FileExistsError(f"Test already evaluated: {output}")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if record["manifest"] != str(path) or record["freeze_commit"] != code_commit():
+        raise ValueError("Use the original freeze manifest and evaluation revision")
+    model, state = load_model(record["checkpoint"], device)
+    if state.get("freeze") != record:
+        raise ValueError("Manifest differs from the frozen checkpoint")
+    data = ChangeDataset(record["data_root"], record["dataset"], split, normalization=record["normalization"])
+    if data.names != record["splits"][split]:
+        raise ValueError(f"The {split} list differs from the frozen candidate")
+    scores = evaluate(model, DataLoader(data, batch_size=record["batch_size"]), device,
+                      record["threshold"], record["dual_view"])
+    keys = ("manifest", "checkpoint", "training_commit", "freeze_commit", "variant",
+            "dataset", "seed", "step", "threshold", "dual_view", "calibration")
+    report = {**{k: record[k] for k in keys}, "split": split, "tiles": len(data), **scores}
+    with output.open("x" if split == "test" else "w", encoding="utf-8") as stream:
+        json.dump(report, stream, indent=2)
+        stream.write("\n")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--checkpoint", type=Path, help="Direct validation only")
+    source.add_argument("--freeze", type=Path, help="Frozen candidate JSON for val or one final test")
+    parser.add_argument("--data-root", type=Path)
+    parser.add_argument("--split", choices=("val", "test"), default="val")
+    parser.add_argument("--threshold", type=float)
+    parser.add_argument("--dual-view", action="store_true")
+    parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.freeze:
+        if args.dual_view or any(v is not None for v in (args.threshold, args.data_root, args.output, args.batch_size)):
+            parser.error("Frozen evaluations accept only --freeze, --split and --device")
+        print(json.dumps(evaluate_frozen(args.freeze, args.split, args.device), indent=2))
+        return
+    if args.split == "test":
+        parser.error("Final test requires --freeze")
+    args.threshold = 0.5 if args.threshold is None else args.threshold
+    args.data_root = args.data_root or Path("/share_datasets/CD")
+    model, state = load_model(args.checkpoint, args.device)
+    if args.dual_view and not hasattr(model, "dual_view_scores"):
+        parser.error("--dual-view requires A2, A5 or A5-17")
+    data = ChangeDataset(args.data_root, state["dataset"], args.split, normalization=state["normalization"])
+    scores = evaluate(model, DataLoader(data, batch_size=args.batch_size or 8), args.device,
+                      args.threshold, args.dual_view)
+    report = {"variant": state["variant"], "dataset": data.dataset, "checkpoint": str(args.checkpoint),
+              "split": args.split, "threshold": args.threshold, "dual_view": args.dual_view, **scores}
+    print(json.dumps(report, indent=2))
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+
+=== models/train.py ===
+"""Train one paired RGB model with the step budget specified by a Run plan."""
+
+import argparse
+import json
+import os
+import random
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.utils.data import DataLoader
+
+from .complexity import complexity
+from .data import ChangeDataset, canonical_dataset
+from .data.split import levir_partition
+from .engine import evaluate, learning_rate, train_batch
+from .experiment import check_plan_device, code_commit, plan_seeds, run_path, save_json, training_spec
+from .model import TRAIN_VARIANTS, build_model
+from .resume import publish_validation, restore_rng, resume_checkpoint, rng_state, save_weights
+
+CKPT_ROOT = Path("/share_datasets/yqwang/checkpoints/QuadTally-CD")
+OUTPUT_ROOT = Path("/home/yqwang/outputs/QuadTally-CD")
+DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "docs/experiments/v1_quadtally/Run1_plan.json"
+
+
+def configure_seed(seed, deterministic):
+    if deterministic:
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+    torch.use_deterministic_algorithms(deterministic)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = deterministic
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
+def train(args):
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    if not plan.get("approved", True):
+        raise ValueError(f"{args.plan.name} is not approved for training")
+    variant = args.variant
+    if variant not in plan["variants"]:
+        raise ValueError(f"{variant} is outside {args.plan.name}")
+    seeds = plan_seeds(plan)
+    seed = seeds[0] if getattr(args, "seed", None) is None else args.seed
+    if seed not in seeds:
+        raise ValueError(f"Seed {seed} is outside {args.plan.name}")
+    dataset = canonical_dataset(args.dataset or plan["dataset"])
+    if plan["run"] != "Run0" and dataset != canonical_dataset(plan["dataset"]):
+        raise ValueError(f"Dataset {dataset} is outside {args.plan.name}")
+    if plan["partition"] == "source80" and dataset != "LEVIR-CD-256":
+        raise ValueError("source80 requires LEVIR-CD-256 source identifiers")
+    rel = run_path(plan, variant, dataset, seed)
+    out, weights = args.output_root / rel, args.checkpoint_root / rel
+    spec = training_spec(plan, variant, dataset, seed)
+    save_every = plan.get("save_every", plan["eval_every"])
+    if min(save_every, plan["eval_every"], plan["steps"]) < 1:
+        raise ValueError("steps, save_every and eval_every must be positive")
+    device = torch.device(args.device)
+    check_plan_device(plan, device)
+    configure_seed(seed, spec["deterministic"])
+    model = build_model(variant, args.pretrained, paired_init=spec["paired_init"]).to(device)
+    training = ChangeDataset(args.data_root, dataset, "train")
+    if plan["partition"] == "source80":
+        training.names = levir_partition(training.names)["main"]
+    validation = ChangeDataset(args.data_root, dataset, "val", normalization=training.normalization)
+    options = dict(batch_size=plan["batch_size"], num_workers=args.workers, pin_memory=device.type == "cuda")
+    generator = torch.Generator().manual_seed(seed)
+    train_loader = DataLoader(training, shuffle=True, generator=generator, drop_last=True, **options)
+    val_loader = DataLoader(validation, **options)
+    if not len(train_loader):
+        raise ValueError("Training subset is smaller than one batch")
+
+    config = {**spec, "save_every": save_every, "code_commit": code_commit(),
+              "pretrained": str(args.pretrained), "initialization": model.initialization,
+              "normalization": training.normalization, "device": device.type, "workers": args.workers,
+              "training_pairs": len(training), "validation_pairs": len(validation)}
+    if "gpu" in plan and device.type == "cuda":
+        config["physical_gpu"] = plan["gpu"]
+    checkpoint = resume_checkpoint(out, weights, config, getattr(args, "resume", "never"))
+    stats = complexity(model)
+    out.mkdir(parents=True, exist_ok=True)
+    weights.mkdir(parents=True, exist_ok=True)
+    save_json(out / "config.json", config)
+    save_json(out / "complexity.json", stats)
+    print(json.dumps(config), flush=True)
+
+    optimizer = torch.optim.AdamW(model.parameters(), lr=plan["lr"], weight_decay=plan["weight_decay"])
+    step = offset = count = 0
+    total_loss = 0.0
+    history, best_model = [], None
+    epoch_start = generator.get_state()
+
+    def save_last():
+        resume = {"optimizer": optimizer.state_dict(), "rng": rng_state(device),
+                  "epoch_start": epoch_start, "batch_in_epoch": offset,
+                  "loss_sum": total_loss, "loss_count": count,
+                  "history": history, "best_model": best_model}
+        save_weights(weights / "last.pth", {**config, "step": step, "model": model.state_dict(),
+                                            "resume": resume})
+
+    restore = None
+    if checkpoint is None:
+        if spec["paired_init"]:
+            torch.manual_seed(seed)
+        save_last()
+    else:
+        model.load_state_dict(checkpoint["model"])
+        state = checkpoint["resume"]
+        optimizer.load_state_dict(state["optimizer"])
+        step, offset = checkpoint["step"], state["batch_in_epoch"]
+        total_loss, count = state["loss_sum"], state["loss_count"]
+        history, best_model = state["history"], state["best_model"]
+        restore = state["rng"]
+        generator.set_state(state["epoch_start"])
+        print(f"Resuming {rel} at step {step}", flush=True)
+        # A crash may have occurred between publishing last.pth and the validation files.
+        summary = publish_validation(out, weights, config, stats, history, best_model, write_best=True)
+        if step == plan["steps"]:
+            return summary
+        del checkpoint, state
+
+    while step < plan["steps"]:
+        # Replaying the consumed prefix reconstructs each worker's augmentation RNG.
+        # It is the consumed batch count, independent of DataLoader prefetch depth.
+        epoch_start = generator.get_state()
+        batches = iter(train_loader)
+        for _ in range(offset):
+            next(batches)
+        if restore is not None:
+            restore_rng(restore, device)
+            restore = None
+        for batch in batches:
+            step += 1
+            offset += 1
+            lr = learning_rate(step, plan["steps"], plan["warmup"], plan["lr"])
+            loss = train_batch(model, batch, optimizer, device, lr, 0.1 if step > plan["mixed_after"] else 0.)
+            total_loss += loss
+            count += 1
+            final = step == plan["steps"]
+            if step == 1 or step % 100 == 0 or final:
+                now = datetime.now().astimezone().isoformat(timespec="seconds")
+                print(f"{now} {variant.upper()} step={step}/{plan['steps']} "
+                      f"loss={loss:.6f} lr={lr:.8g}", flush=True)
+            if step % plan["eval_every"] and not final:
+                if step % save_every == 0:
+                    save_last()
+                continue
+            metrics = evaluate(model, val_loader, device, plan["threshold"])
+            row = {"step": step, "lr": lr, "loss": total_loss / count, **metrics}
+            print(json.dumps(row), flush=True)
+            improved = not history or metrics["f1"] > max(record["f1"] for record in history)
+            if improved:
+                best_model = {key: value.detach().to("cpu", copy=True) for key, value in model.state_dict().items()}
+            history.append(row)
+            total_loss, count = 0., 0
+            save_last()
+            summary = publish_validation(out, weights, config, stats, history, best_model, improved)
+            if final:
+                return summary
+            model.train()
+        offset = 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
+    parser.add_argument("--variant", choices=TRAIN_VARIANTS, required=True)
+    parser.add_argument("--dataset")
+    parser.add_argument("--data-root", type=Path, default=Path("/share_datasets/CD"))
+    parser.add_argument("--output-root", type=Path, default=OUTPUT_ROOT)
+    parser.add_argument("--checkpoint-root", type=Path, default=CKPT_ROOT)
+    parser.add_argument("--pretrained", type=Path, default=CKPT_ROOT / "pretrained/schanger_small_pretrain.pth")
+    parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--seed", type=int, help="Select a registered seed from this plan")
+    parser.add_argument("--resume", choices=("never", "auto"), default="never")
+    train(parser.parse_args())
+
+
+if __name__ == "__main__":
+    main()
+
+=== requirements.txt ===
+torch>=2.5
+numpy>=1.24
+Pillow>=10
+pytest>=8
+paramiko>=3
+openpyxl>=3.1
+
+=== tools/analyze_run1.py ===
+"""Explore Run1 validation errors by source, distance to labels and matched recall."""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch.utils.data import DataLoader
+
+from models.build import load_model
+from models.data import ChangeDataset
+from models.experiment import code_commit, run_path, save_json
+from models.model import predict
+from models.train import CKPT_ROOT, DEFAULT_PLAN, OUTPUT_ROOT
+from tools.diagnose_v1 import RECALL_PCT, _thresholds
+
+
+def counts(pred, target, cells, bands, source, details):
+    def totals(mask):
+        per_tile = mask.sum(axis=(1, 2))
+        return np.bincount(source, weights=per_tile).astype(np.int64)
+
+    fp = pred & ~target
+    fn = ~pred & target
+    bg = fp & (cells == 0)
+    interior = fn & (cells == 4)
+    values = np.stack([totals(pred & target), totals(fp), totals(fn), totals(bg), totals(interior)], axis=1)
+    tp, false, missed, pure_fp, pure_fn = (int(v) for v in values.sum(axis=0))
+    report = dict(tp=tp, fp=false, fn=missed, pure_bg_fp=pure_fp, pure_change_fn=pure_fn,
+                  recall=tp / (tp + missed), precision=tp / (tp + false),
+                  f1=2 * tp / (2 * tp + false + missed))
+    if details:
+        for key, mask in (("pure_bg_fp", bg), ("pure_change_fn", interior)):
+            report[key + "_bands"] = np.bincount(bands[mask], minlength=3).tolist()
+    return report, values
+
+
+def paired_interval(groups, draws):
+    scores = {}
+    for arm, rows in groups.items():
+        tp, fp, fn = rows[draws].sum(axis=1).T[:3]
+        scores[arm] = 2 * tp / (2 * tp + fp + fn)
+    return {arm: np.percentile(100 * (scores["a5"] - scores[arm]), [2.5, 97.5]).tolist()
+            for arm in scores if arm != "a5"}
+
+
+@torch.inference_mode()
+def analyze(args):
+    torch.set_num_threads(4)
+    plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+    ds = ChangeDataset(args.data_root, plan["dataset"], "val")
+    ids, source = np.unique([s.rsplit("_", 1)[0] for s in ds.names], return_inverse=True)
+    draws = np.random.default_rng(36).integers(len(ids), size=(10000, len(ids)))
+    report = dict(split="val", sources=len(ids), tiles=len(ds), seed=plan["seed"],
+                  evaluation_commit=code_commit(), bootstrap_draws=len(draws), bootstrap_seed=36,
+                  bands="Chebyshev distance to opposite label within tile: 1-2, 3-8, >8 or absent")
+    for tag in ("best", "last"):
+        models, summaries, groups, records = {}, {}, {}, {}
+        for arm in plan["variants"]:
+            rel = run_path(plan, arm, ds.dataset, plan["seed"])
+            summaries[arm] = json.loads((args.outputs / rel / "summary.json").read_text(encoding="utf-8"))
+            model, state = load_model(args.checkpoints / rel / f"{tag}.pth", args.device)
+            step = summaries[arm]["best_step" if tag == "best" else "step"]
+            if (state["step"], state["variant"], state["seed"], state["normalization"]) != (
+                    step, arm, plan["seed"], ds.normalization):
+                raise ValueError(f"Unpaired checkpoint: {tag} {arm}")
+            models[arm] = model
+        shape = (len(ds), 256, 256)
+        scores = {arm: torch.empty(shape) for arm in models}
+        target = torch.empty(shape, dtype=torch.bool)
+        bands = torch.empty(shape, dtype=torch.uint8)
+        offset = 0
+        for a, b, y in DataLoader(ds, batch_size=plan["batch_size"], num_workers=2):
+            sl = slice(offset, offset + len(y))
+            a, b = a.to(args.device), b.to(args.device)
+            target[sl] = y.bool()
+            binary = torch.stack([y, 1 - y], dim=1).to(args.device)
+            band = (F.max_pool2d(binary, 5, 1, 2).amin(1) == 0).byte()
+            band += (F.max_pool2d(binary, 17, 1, 8).amin(1) == 0).byte()
+            bands[sl] = band.cpu()
+            for arm, model in models.items():
+                scores[arm][sl] = predict(model, a, b)["logits"][:, 0].sigmoid().cpu()
+            offset += len(y)
+        labels = target.numpy()
+        k = labels.reshape(len(ds), 128, 2, 128, 2).sum(axis=(2, 4), dtype=np.uint8)
+        cells = k.repeat(2, axis=1).repeat(2, axis=2)
+        positives = int(labels.sum())
+        hits = [positives * pct // 100 for pct in RECALL_PCT]
+        for arm, score in scores.items():
+            fixed, groups[arm] = counts(score.numpy() > .5, labels, cells, bands.numpy(), source, True)
+            ref = summaries[arm][tag + "_val"]
+            fixed["delta_vs_training_counts"] = {k: fixed[k] - ref[k] for k in
+                                                  ("tp", "fp", "fn", "pure_bg_fp", "pure_change_fn")}
+            records[arm] = {"fixed": fixed}
+            if tag == "best":
+                for pct, cut, n in zip(RECALL_PCT, _thresholds(score, target, hits), hits):
+                    point, _ = counts(score.numpy() > cut, labels, cells, bands.numpy(), source, pct == 92)
+                    point.update(threshold=cut, target_tp=n, exact=point["tp"] == n)
+                    if not point["exact"]:
+                        point["inclusive"], _ = counts(score.numpy() >= cut, labels, cells, bands.numpy(),
+                                                       source, False)
+                    records[arm][str(pct)] = point
+        report[tag] = dict(arms=records, source_counts={arm: dict(zip(ids, rows.tolist()))
+                                                       for arm, rows in groups.items()},
+                           count_columns=["tp", "fp", "fn", "pure_bg_fp", "pure_change_fn"],
+                           a5_minus_control_f1_pp_ci95=paired_interval(groups, draws))
+    return report
+
+
+def readout_and_latency(args):
+    from tools.benchmark import inference_path, measure
+    from models.metrics import ChangeMetrics
+
+    plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+    device = torch.device(args.device)
+    torch.set_num_threads(4)
+    torch.manual_seed(36)
+    ds = ChangeDataset(args.data_root, plan["dataset"], "val")
+    report = dict(seed=plan["seed"], evaluation_commit=code_commit(), tiles=len(ds), split="val")
+    for tag in ("last", "best"):
+        arms = plan["variants"] if tag == "last" else ["a2", "a5"]
+        models = {}
+        for arm in arms:
+            rel = run_path(plan, arm, ds.dataset, plan["seed"])
+            models[arm], _ = load_model(args.checkpoints / rel / f"{tag}.pth", device)
+        if tag == "last":
+            paths = [inference_path(models[arm], "single", 256, None) for arm in arms]
+            report["timing_last"] = dict(zip(arms, measure(paths, "single", device, 256, 50, 300)))
+            del paths
+        scores = {arm: ChangeMetrics() for arm in ("a2", "a5", "a5_beta_off")}
+        errors = {arm: torch.zeros(3, dtype=torch.float64, device=device) for arm in scores}
+        cells = mixed_cells = 0
+        switches = torch.zeros(5, 2, dtype=torch.int64, device=device)
+        for a, b, y in DataLoader(ds, batch_size=8, num_workers=2):
+            a, b, y = a.to(device), b.to(device), y.to(device)
+            truth = F.pixel_unshuffle(y[:, None], 2).bool()
+            k = truth.sum(1)
+            mixed = (k > 0) & (k < 4)
+            cells += k.numel()
+            mixed_cells += mixed.sum()
+            independent = models["a2"](a, b)
+            joint = models["a5"](a, b)
+            before, after = joint["u"].sigmoid() > .5, joint["z"].sigmoid() > .5
+            for level in range(5):
+                region = (k == level)[:, None]
+                switches[level, 0] += (region & (before != truth) & (after == truth)).sum()
+                switches[level, 1] += (region & (before == truth) & (after != truth)).sum()
+            _, off_logq = models["a5"].readout(joint["u"])
+            views = {"a2": (independent["z"], independent["logq"]),
+                     "a5": (joint["z"], joint["logq"]), "a5_beta_off": (joint["u"], off_logq)}
+            for name, (z, logq) in views.items():
+                pred = z.sigmoid() > .5
+                scores[name].update(F.pixel_shuffle(pred.float(), 2)[:, 0].bool(), y)
+                nll = -logq.gather(1, k[:, None])[:, 0]
+                errors[name] += torch.stack([nll.sum(dtype=torch.float64), (nll * mixed).sum(dtype=torch.float64),
+                                             ((pred.sum(1) - k).abs() * mixed).sum()])
+        report[tag] = dict(cells=cells, mixed_cells=int(mixed_cells), beta_on_corrected_and_broken_by_k=switches.tolist())
+        for name, metric in scores.items():
+            all_nll, mixed_nll, mixed_error = errors[name].tolist()
+            report[tag][name] = dict(**metric.compute(), nll=all_nll / cells, mixed_nll=mixed_nll / int(mixed_cells),
+                                     mixed_count_mae=mixed_error / int(mixed_cells))
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoints", type=Path, default=CKPT_ROOT)
+    parser.add_argument("--outputs", type=Path, default=OUTPUT_ROOT)
+    parser.add_argument("--data-root", type=Path, default=Path("/share_datasets/CD"))
+    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--readout", action="store_true", help="Time all arms and isolate the A5 count bias")
+    args = parser.parse_args()
+    if args.readout:
+        with torch.inference_mode():
+            result = readout_and_latency(args)
+        dest = args.outputs / "v1_quadtally/Run1_readout_timing.json"
+        save_json(dest, result)
+        print(dest)
+        for arm, row in result["timing_last"].items():
+            print(arm, row["p50_ms"], row["p95_ms"])
+        for tag in ("best", "last"):
+            print(tag, result[tag]["beta_on_corrected_and_broken_by_k"])
+        raise SystemExit
+    result = analyze(args)
+    dest = args.outputs / "v1_quadtally/Run1_val_diagnostics.json"
+    save_json(dest, result)
+    print(dest)
+    for tag in ("best", "last"):
+        print(tag, result[tag]["a5_minus_control_f1_pp_ci95"])
+        for name, points in result[tag]["arms"].items():
+            print(name, "delta", points["fixed"]["delta_vs_training_counts"],
+                  [(pct, round(points[pct]["f1"] * 100, 5), points[pct]["exact"])
+                   for pct in ("90", "92", "94") if pct in points])
+
+=== tools/benchmark.py ===
+"""Time the batch-one FP32 inference path on a resident pair of RGB tensors."""
+
+import argparse
+import json
+import os
+import platform
+import statistics
+import sys
+import time
+from pathlib import Path
+
+import torch
+from torch.nn import functional as F
+
+from models.build import load_model
+from models.complexity import complexity
+from models.experiment import code_commit, save_json
+from models.innovations import ShiftStudent
+from models.model import TRAIN_VARIANTS, build_model, predict
+
+
+def peak_rss_mib():
+    if sys.platform == "win32":
+        import ctypes as ct
+        from ctypes import wintypes as wt
+
+        class Memory(ct.Structure):
+            _fields_ = [("cb", wt.DWORD), ("page_faults", wt.DWORD),
+                        ("peak_working_set", ct.c_size_t), ("rest", ct.c_size_t * 7)]
+        mem = Memory()
+        kernel = ct.WinDLL("kernel32", use_last_error=True)
+        kernel.GetCurrentProcess.restype = wt.HANDLE
+        get_info = ct.WinDLL("psapi", use_last_error=True).GetProcessMemoryInfo
+        get_info.argtypes = [wt.HANDLE, ct.POINTER(Memory), wt.DWORD]
+        if not get_info(kernel.GetCurrentProcess(), ct.byref(mem), ct.sizeof(mem)):
+            raise ct.WinError(ct.get_last_error())
+        return mem.peak_working_set / 2**20
+    import resource
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (2**20 if sys.platform == "darwin" else 1024)
+
+
+@torch.inference_mode()
+def inference_path(model, mode, size, student):
+    stats = complexity(model, size)
+    passes = 2 if mode == "dual" else 1
+    stats["conv_macs"] *= passes
+    if student is not None:
+        stats["parameters"] += sum(p.numel() for p in student.parameters())
+        stats["conv_macs"] += (size // 2)**2 * sum(
+            layer.in_channels * layer.out_channels for layer in student.modules()
+            if isinstance(layer, torch.nn.Conv2d)
+        )
+
+    def forward(a, b):
+        if mode == "dual":
+            return model.dual_view_scores(a, b)
+        result = predict(model, a, b)
+        p = result["logits"].sigmoid()
+        if student is not None:
+            p = p + F.interpolate(student(result), scale_factor=2, mode="nearest")
+        return p
+
+    return {**stats, "passes": passes}, forward
+
+
+@torch.inference_mode()
+def measure(paths, mode, device, size, warmup, runs):
+    a, b = torch.randn(2, 1, 3, size, size, device=device)
+    cuda = device.type == "cuda"
+    indices = list(range(len(paths)))
+    times = [[] for _ in paths]
+    peaks = [0] * len(paths)
+    for _ in range(warmup):
+        for _, forward in paths:
+            forward(a, b)
+    if cuda:
+        torch.cuda.synchronize(device)
+        resident = torch.cuda.memory_allocated(device)
+    for step in range(runs):
+        for i in indices if step % 2 == 0 else reversed(indices):
+            if cuda:
+                torch.cuda.reset_peak_memory_stats(device)
+            start = time.perf_counter_ns()
+            paths[i][1](a, b)
+            if cuda:
+                torch.cuda.synchronize(device)
+            times[i].append((time.perf_counter_ns() - start) / 1e6)
+            if cuda:
+                peaks[i] = max(peaks[i], torch.cuda.max_memory_allocated(device))
+    settings = {"device": str(device), "torch": str(torch.__version__),
+            "visible_devices": os.getenv("CUDA_VISIBLE_DEVICES") if cuda else None,
+            "hardware": torch.cuda.get_device_name(device) if cuda else platform.processor() or platform.machine(),
+            "threads": torch.get_num_threads(), "mode": mode, "batch_size": 1,
+            "precision": "fp32", "input": "synthetic_resident_rgb_pair", "warmup": warmup, "runs": runs,
+            "schedule": "interleaved" if len(paths) > 1 else "sequential"}
+    for (stats, _), samples, peak in zip(paths, times, peaks):
+        yield {**settings, **stats, "p50_ms": statistics.median(samples),
+               "p95_ms": statistics.quantiles(samples, n=100, method="inclusive")[94],
+               "pairs_per_second": 1000 / statistics.mean(samples),
+               "peak_mib": peak / 2**20 if cuda else peak_rss_mib(),
+               "forward_extra_mib": (peak - resident) / 2**20 if cuda else None,
+               "memory_scope": "cuda_allocated_all_resident_models" if cuda else "process_lifetime_rss"}
+
+
+def trained(path, device):
+    model, ckpt = load_model(path, device)
+    info = {k: ckpt[k] for k in ("variant", "dataset", "version", "run", "seed", "step")}
+    return model, {**info, "checkpoint": str(path), "training_commit": ckpt.get("code_commit")}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--checkpoint", type=Path)
+    group.add_argument("--variant", choices=(*TRAIN_VARIANTS, "a5_17"))
+    parser.add_argument("--baseline", type=Path, help="Interleave single-view runs with this checkpoint")
+    parser.add_argument("--baseline-output", type=Path)
+    parser.add_argument("--mode", choices=["single", "dual", "student"], default="single")
+    parser.add_argument("--student", type=Path, help="ShiftStudent state_dict for a trained student")
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--size", type=int, default=256)
+    parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--warmup", type=int, default=50)
+    parser.add_argument("--runs", type=int, default=300)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if args.runs < 2 or args.warmup < 1:
+        parser.error("Use at least one warm-up and two timed iterations")
+    torch.set_num_threads(args.threads)
+    torch.manual_seed(36)
+    device = torch.device(args.device)
+    if args.baseline or args.baseline_output:
+        if (not args.baseline or not args.baseline_output or not args.checkpoint
+                or args.mode != "single" or args.output == args.baseline_output):
+            parser.error("Paired timing needs two checkpoints and two distinct single-view output paths")
+    if args.checkpoint:
+        model, source = trained(args.checkpoint, device)
+        variant = source["variant"]
+    else:
+        variant = args.variant
+        model = build_model(variant).eval().to(device)
+        source = {"variant": variant, "checkpoint": None}
+    if args.mode == "dual" and not hasattr(model, "dual_view_scores"):
+        parser.error("Dual-view inference requires a2, a5 or a5_17")
+    if args.student and args.mode != "student":
+        parser.error("Use --mode student with --student")
+    student = None
+    if args.mode == "student":
+        if variant != "a5_17" or (args.checkpoint and not args.student):
+            parser.error("Use a5_17 and supply --student when benchmarking a trained checkpoint")
+        student = ShiftStudent().eval().to(device)
+        if args.student:
+            student.load_state_dict(torch.load(args.student, map_location="cpu", weights_only=True))
+            source["student_checkpoint"] = str(args.student)
+    paths = [inference_path(model, args.mode, args.size, student)]
+    targets = [(args.output, source)]
+    if args.baseline:
+        control, info = trained(args.baseline, device)
+        paths.append(inference_path(control, "single", args.size, None))
+        targets.append((args.baseline_output, info))
+    revision = code_commit()
+    results = measure(paths, args.mode, device, args.size, args.warmup, args.runs)
+    for (output, meta), result in zip(targets, results):
+        result.update(code_commit=revision, **meta)
+        save_json(output, result)
+        print(json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/build_snapshot.py ===
+"""Archive model sources, Run plans and experiment summaries at a release."""
+
+import argparse
+import io
+import json
+import subprocess
+import tarfile
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-c", f"safe.directory={ROOT.as_posix()}", "-C", str(ROOT), *args])
+
+
+def sources(revision, *paths):
+    data = git("archive", "--format=tar", revision, "--", *paths)
+    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+        return {item.name: archive.extractfile(item).read().decode("utf-8") for item in archive
+                if item.isfile() and item.name.endswith((".py", ".json", ".sh", ".txt"))}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", required=True, help="Release name, for example v1.0")
+    parser.add_argument("--run", required=True, help="Run0, Run1, Run2, ...")
+    parser.add_argument("--revision", default="HEAD", help="Git revision used for training")
+    args = parser.parse_args()
+    rev = git("rev-parse", args.revision + "^{commit}").decode().strip()
+    branch = "v0_baseline" if args.run == "Run0" else "v1_quadtally"
+    folder = "docs/experiments/" + ("" if args.run == "Run0" else branch + "/")
+    planfile = folder + args.run + "_plan.json"
+    files = sources(rev, "models", "tools", "requirements.txt", planfile,
+                    "train_scripts/common.sh", f"train_scripts/{branch}/{args.run}")
+    plan = json.loads(files[planfile])
+    records = git("rev-parse", "HEAD").decode().strip()
+    summaries = {}
+    paths = git("ls-tree", "-r", "--name-only", records, "outputs/" + branch).decode().splitlines()
+    for path in paths:
+        if path.startswith(f"outputs/{branch}/{args.run}_") and path.endswith("/summary.json"):
+            raw = git("show", f"{records}:{path}").decode()
+            row = json.loads(raw)
+            if row["step"] == plan["steps"] and row.get("code_commit", rev) == rev:
+                summaries[path] = raw
+    archive = ROOT / "docs/已归档的想法和快照" / branch
+    archive.mkdir(parents=True, exist_ok=True)
+    output = archive / f"{args.version}_models_metrics_snapshot_{date.today():%Y%m%d}.txt"
+    with output.open("x", encoding="utf-8") as stream:
+        stream.write(f"{args.version} · {branch}/{args.run}\n训练版本 {rev}\n已归档结果版本 {records}\n")
+        stream.write(f"完成组摘要 {len(summaries)}\n")
+        for name, body in {planfile: files.pop(planfile), **summaries, **files}.items():
+            stream.write(f"\n=== {name} ===\n{body.rstrip()}\n")
+    print(output)
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/calibrate.py ===
+"""Fit A5-17 on LEVIR-CD training sources and select strength on disjoint sources."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import torch
+from torch.nn import functional as F
+from torch.utils.data import DataLoader
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from models.build import load_model
+from models.data import ChangeDataset, canonical_dataset
+from models.data.split import levir_partition
+from models.innovations import MarginCalibration, fit_calibration
+from models.metrics import ChangeMetrics
+
+
+STRENGTHS = (0., .01, .02, .04, .06, .08, .1, .125, .15, .2,
+             .25, .3, .4, .5, .65, .8, 1., 1.25, 1.5, 2.)
+
+
+def active_cells(output, target):
+    """Keep cells containing a pure-background FP or a TP reachable by the shift."""
+    y = F.pixel_unshuffle(target[:, None], 2)
+    z = output["z"]
+    eligible = y.bool() | (y.sum(1, keepdim=True) == 0)
+    keep = (eligible & (z > 0) & (z <= 2)).any(1)
+    features = torch.cat((output["h"], output["u"], z, y), dim=1)
+    return features.movedim(1, -1)[keep].cpu()
+
+
+@torch.no_grad()
+def select_strength(batches, layer, weights):
+    """Score every strength on the same predictions, resolving F1 ties toward zero."""
+    metrics = {s: ChangeMetrics() for s in STRENGTHS}
+    for output, target in batches:
+        for strength, metric in metrics.items():
+            layer.install(weights, strength)
+            z = layer(output["h"], output["z"])
+            metric.update(F.pixel_shuffle(z, 2).squeeze(1) > 0, target)
+    scores = {s: metric.compute()["f1"] for s, metric in metrics.items()}
+    chosen = max(scores, key=scores.get)
+    layer.install(weights, chosen)
+    return {"strength": chosen, "dev_f1": scores[chosen], "uncalibrated_dev_f1": scores[0.]}
+
+
+def calibrate(checkpoint, output, data_root, device, batch_size):
+    model, ckpt = load_model(checkpoint, device)
+    if (ckpt["variant"] != "a5" or ckpt.get("partition") != "source80"
+            or canonical_dataset(ckpt["dataset"]) != "LEVIR-CD-256"):
+        raise ValueError("Calibration requires a LEVIR-CD-256 A5 source80 checkpoint")
+    if output.resolve() == checkpoint.resolve():
+        raise ValueError("Save A5-17 separately from the source A5 checkpoint")
+
+    data = ChangeDataset(data_root, ckpt["dataset"], "train", normalization=ckpt["normalization"])
+    data.train = False
+    splits = levir_partition(data.names)
+
+    def batches(split):
+        data.names = splits[split]
+        with torch.no_grad():
+            for a, b, y in DataLoader(data, batch_size=batch_size):
+                yield model(a.to(device), b.to(device)), y.to(device)
+
+    cells = torch.cat([active_cells(out, y) for out, y in batches("fit")])
+    weights = fit_calibration(*cells.split((16, 4, 4, 4), dim=1))
+    layer = MarginCalibration().to(device)
+    report = select_strength(batches("dev"), layer, weights.to(device))
+    report.update(fit_cells=len(cells), fit_images=len(splits["fit"]), dev_images=len(splits["dev"]))
+    model.calibration = layer
+    output.parent.mkdir(parents=True, exist_ok=True)
+    ckpt.pop("resume", None)
+    torch.save({**ckpt, "variant": "a5_17", "model": model.state_dict(), "calibration": report}, output)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--data-root", type=Path, default=Path("/share_datasets/CD"))
+    parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument("--batch-size", type=int, default=8)
+    print(json.dumps(calibrate(**vars(parser.parse_args())), indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/collect_metrics.py ===
+"""Collect completed validation summaries into docs/experiment_metrics.xlsx."""
+
+import argparse
+import json
+from copy import copy
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+ROOT = Path(__file__).resolve().parents[1]
+METRICS = (
+    "recall", "precision", "oa", "f1", "iou", "kappa", "mixed_f1",
+    "pure_bg_fp", "pure_change_fn", "mixed_fp", "mixed_tp", "mixed_fn",
+)
+
+
+def collect(outputs):
+    for path in sorted(outputs.glob("*/*/*/summary.json")):
+        version, run, dataset, _ = path.relative_to(outputs).parts
+        summary = json.loads(path.read_text(encoding="utf-8"))
+        config = json.loads(path.with_name("config.json").read_text(encoding="utf-8"))
+        budget = config["steps"]
+        if (config["version"] != version or config["dataset"] != dataset
+                or any(config[key] != summary[key] for key in ("dataset", "variant", "seed"))
+                or any(summary[key] != config[key] for key in ("version", "run", "steps", "code_commit")
+                       if key in summary)):
+            raise ValueError(f"Experiment mismatch in {path}")
+        if summary["step"] != budget:
+            print(f"跳过 {version}/{run}/{dataset}（{summary['step']:,}/{budget:,} 步）")
+            continue
+        for tag, step in (("best", summary["best_step"]), ("last", summary["step"])):
+            scores = summary[f"{tag}_val"]
+            yield (
+                version, run, dataset, summary["variant"], summary["seed"], tag, step,
+                *(scores[key] for key in METRICS), summary["parameters"],
+            )
+
+
+def update(sheet, records):
+    # Version, run, dataset, variant, seed and checkpoint identify a row.
+    positions = {row[:6]: i for i, row in enumerate(sheet.iter_rows(min_row=2, values_only=True), 2)
+                 if row[0] is not None}
+    next_row = max(positions.values(), default=1) + 1
+    for row in records:
+        key = row[:6]
+        if key not in positions:
+            positions[key] = next_row
+            next_row += 1
+        index = positions[key]
+        for col, value in enumerate(row, 1):
+            cell = sheet.cell(index, col, value)
+            if index != 2:
+                source = sheet.cell(2, col)
+                cell.number_format = source.number_format
+                cell.font = copy(source.font)
+                cell.alignment = copy(source.alignment)
+        sheet.row_dimensions[index].height = sheet.row_dimensions[2].height
+
+    table = sheet.tables["ValidationMetrics"]
+    table.ref = table.autoFilter.ref = f"A1:T{sheet.max_row}"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--outputs", type=Path, default=ROOT / "outputs")
+    parser.add_argument("--xlsx", type=Path, default=ROOT / "docs" / "experiment_metrics.xlsx")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    records = list(collect(args.outputs))
+    for row in records:
+        print(*row[:7], f"F1={row[10]:.4%}")
+    print(f"完整验证记录 {len(records)} 行")
+    if args.dry_run or not records:
+        return
+    workbook = load_workbook(args.xlsx)
+    update(workbook["实验指标"], records)
+    workbook.save(args.xlsx)
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/dataset_stats.py ===
+"""Report paired patch counts and foreground ratios for requested splits."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from models.data.dataset import DATASETS, canonical_dataset, read_mask, read_names
+from models.data.normalization import train_normalization
+
+
+def scan_split(directory, split):
+    names = read_names(directory, split)
+    pixels = changed = all_background = 0
+    for name in names:
+        for phase in ("A", "B"):
+            path = directory / phase / name
+            if not path.is_file():
+                raise FileNotFoundError(path)
+        mask = read_mask(directory / "label" / name)
+        count = int(mask.sum())
+        changed += count
+        pixels += mask.size
+        all_background += count == 0
+    return {
+        "count": len(names), "pixels": pixels, "changed": changed,
+        "all_background": all_background, "change_ratio_pct": 100 * changed / pixels,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path("/share_datasets/CD"))
+    parser.add_argument("--datasets", nargs="+", default=DATASETS)
+    parser.add_argument("--splits", nargs="+", choices=("train", "val", "test"), default=["train", "val"])
+    parser.add_argument("--normalization", action="store_true", help="Compute RGB stats on train only")
+    parser.add_argument("--json", type=Path)
+    args = parser.parse_args()
+
+    report = {}
+    for alias in args.datasets:
+        name = canonical_dataset(alias)
+        directory = args.root / name
+        report[name] = {split: scan_split(directory, split) for split in args.splits}
+        if args.normalization:
+            report[name]["normalization"] = train_normalization(directory, read_names(directory, "train"))
+
+    output = json.dumps(report, indent=2)
+    print(output)
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(output + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/diagnose_v1.py ===
+"""Compare single and corrected dual views at global validation recall targets."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import torch
+from torch.nn import functional as F
+from torch.utils.data import DataLoader
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from models.build import load_model
+from models.data import ChangeDataset
+from models.metrics import ChangeMetrics
+
+
+RECALL_PCT = (90, 92, 94)
+ALPHA = 0.4
+
+
+def _thresholds(scores, target, hits):
+    # The (T+1)-th highest positive is at ascending index N-T-1.
+    positive = scores.numpy()[target.numpy()]
+    indices = [positive.size - t - 1 for t in hits]
+    positive.partition(indices)
+    return positive[indices].tolist()
+
+
+def _cells(x):
+    n, h, w = x.shape
+    return x.reshape(n, h // 2, 2, w // 2, 2)
+
+
+def _compare(views, target, thresholds, hits):
+    metrics = [ChangeMetrics() for _ in views]
+    errors = [0] * len(views)
+    n_mixed = retained = 0
+    h_total = h_retained = h_range = 0
+    for start in range(0, len(target), 16):
+        rows = slice(start, start + 16)
+        y = target[rows]
+        k = _cells(y).sum((2, 4), dtype=torch.int32)
+        mixed = (k > 0) & (k < 4)
+        n_mixed += mixed.sum().item()
+        masks = {name: v[rows] > t for (name, v), t in zip(views.items(), thresholds)}
+        for i, mask in enumerate(masks.values()):
+            metrics[i].update(mask, y)
+            count = _cells(mask).sum((2, 4), dtype=torch.int32)
+            errors[i] += ((count - k).abs() * mixed).sum().item()
+        old_tp = _cells(y & masks["single"]) & mixed[:, :, None, :, None]
+        dual = _cells(masks["asymmetric"])
+        retained += (old_tp & dual).sum().item()
+        if "a2_reference" in masks:
+            # H is fixed by the two single-view models at their own thresholds.
+            h = old_tp & ~_cells(masks["a2_reference"])
+            h_total += h.sum().item()
+            h_retained += (h & dual).sum().item()
+            if "range_squared" in masks:
+                h_range += (h & _cells(masks["range_squared"])).sum().item()
+
+    results = [meter.compute() for meter in metrics]
+    for i, (scores, result) in enumerate(zip(views.values(), results)):
+        result["threshold"] = thresholds[i]
+        result["mixed_count_mae"] = errors[i] / n_mixed if n_mixed else None
+        if result["tp"] != hits:
+            # A tied score straddles the requested rank. Keep both attainable
+            # operating points, without using the label to split equal scores.
+            inclusive = ChangeMetrics()
+            for score, y in zip(scores.split(16), target.split(16)):
+                inclusive.update(score >= thresholds[i], y)
+            result["inclusive"] = inclusive.compute()
+    old = results[0]["mixed_tp"]
+    report = {
+        "target_tp": hits, "exact": all(r["tp"] == hits for r in results),
+        **dict(zip(views, results)),
+        "mixed_tp_retained": retained, "mixed_tp_retention": retained / old if old else None,
+    }
+    if "a2_reference" in views:
+        h_exact = all(report[name]["tp"] == hits for name in ("a2_reference", "single", "asymmetric"))
+        report.update(h_total=h_total, h_retained=h_retained, h_exact=h_exact,
+                      h_retention=h_retained / h_total if h_total and h_exact else None)
+        if "range_squared" in views:
+            exact = all(report[name]["tp"] == hits for name in ("a2_reference", "single", "range_squared"))
+            report["range_squared"].update(h_retained=h_range, h_exact=exact,
+                                            h_retention=h_range / h_total if h_total and exact else None)
+    return report
+
+
+def compare_views(single, dual, target, control=None, reference_a2=None):
+    """Use one strict score threshold per view and target across all val tiles."""
+    target = target.bool()
+    positives = int(target.numpy().sum())
+    if not positives:
+        raise ValueError("Recall is undefined without changed pixels on val")
+    hits = [positives * pct // 100 for pct in RECALL_PCT]
+    views = {"single": single, "asymmetric": dual}
+    if control is not None:
+        views["range_squared"] = control
+    if reference_a2 is not None:
+        views["a2_reference"] = reference_a2
+    thresholds = [_thresholds(view, target, hits) for view in views.values()]
+    return {
+        str(pct): _compare(views, target, pair, count)
+        for pct, count, pair in zip(RECALL_PCT, hits, zip(*thresholds))
+    }
+
+
+@torch.inference_mode()
+def diagnose(checkpoint, data_root, output, device, batch_size=8, reference_a2=None):
+    model, ckpt = load_model(checkpoint, device)
+    if ckpt["variant"] not in ("a2", "a5", "a5_17"):
+        raise ValueError("Expected an A2, A5 or A5-17 checkpoint")
+    if output.resolve() in (checkpoint.resolve(), reference_a2 and reference_a2.resolve()):
+        raise ValueError("Choose a separate JSON output path")
+    reference = None
+    if reference_a2:
+        reference, ref = load_model(reference_a2, device)
+        if ckpt["variant"] != "a5_17" or ref["variant"] != "a2":
+            raise ValueError("H requires a calibrated A5-17 and its single-view A2 control")
+        for key in ("dataset", "seed", "partition", "normalization", "version", "run", "steps"):
+            if ckpt[key] != ref[key]:
+                raise ValueError(f"Unpaired A2 control: different {key}")
+        if ckpt.get("code_commit") != ref.get("code_commit"):
+            raise ValueError("Unpaired A2 control: different training commit")
+    data = ChangeDataset(data_root, ckpt["dataset"], "val", normalization=ckpt["normalization"])
+    # Reuse the exact same normalized patches for all four predictions.
+    offset = 0
+    a2_scores = None
+    for a, b, y in DataLoader(data, batch_size=batch_size):
+        if offset == 0:
+            shape = (len(data), *y.shape[-2:])
+            single, dual, control = (torch.empty(shape) for _ in range(3))
+            labels = torch.empty(shape, dtype=torch.bool)
+            if reference is not None:
+                a2_scores = torch.empty(shape)
+        a, b = a.to(device), b.to(device)
+        p, s, diff = model.paired_view_scores(a, b, alpha=ALPHA)
+        cells = F.pixel_unshuffle(p, 2)
+        spread = cells.amax(1, keepdim=True) - cells.amin(1, keepdim=True)
+        shift = 0.5 * (1 - spread).square() * diff
+        rows = slice(offset, offset + len(y))
+        single[rows], dual[rows], labels[rows] = p[:, 0], s[:, 0], y
+        control[rows] = (p + F.interpolate(shift, scale_factor=2, mode="nearest"))[:, 0]
+        if reference is not None:
+            a2_scores[rows] = reference(a, b)["logits"][:, 0].sigmoid()
+        offset += len(y)
+    report = {
+        "checkpoint": str(checkpoint), "variant": ckpt["variant"], "dataset": data.dataset,
+        **{k: ckpt.get(k) for k in ("seed", "version", "run", "step")},
+        "training_commit": ckpt.get("code_commit"),
+        "calibration": ckpt.get("calibration"),
+        "split": "val", "tiles": len(data), "alpha": ALPHA, "range_alpha": 0.5,
+        "decision": "score > threshold", "recall_pct": compare_views(single, dual, labels, control, a2_scores),
+    }
+    if reference_a2:
+        report.update(reference_a2=str(reference_a2), a2_step=ref["step"])
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--reference-a2", type=Path, help="Same-run paired A2 for A5-17 H retention")
+    parser.add_argument("--data-root", type=Path, default=Path("/share_datasets/CD"))
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument("--batch-size", type=int, default=8)
+    print(json.dumps(diagnose(**vars(parser.parse_args())), indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/freeze.py ===
+"""Freeze one deployment configuration and its weights before final evaluation."""
+
+import argparse
+import json
+import math
+from datetime import datetime
+from pathlib import Path
+
+import torch
+from torch.utils.data import DataLoader
+
+from models.build import load_model
+from models.data import ChangeDataset
+from models.data.dataset import read_names
+from models.data.split import levir_partition
+from models.experiment import code_commit
+from models.model import predict
+
+
+@torch.inference_mode()
+def select_dev_threshold(model, state, root, device, batch_size, dual_view, recall):
+    if state["dataset"] != "LEVIR-CD-256" or state["partition"] != "source80":
+        raise ValueError("Dev selection requires LEVIR-CD-256 with source80")
+    if not 0 < recall <= 1:
+        raise ValueError("Dev recall must be in (0, 1]")
+    data = ChangeDataset(root, state["dataset"], "train", normalization=state["normalization"])
+    data.train = False
+    data.names = levir_partition(data.names)["dev"]
+    positives = []
+    for a, b, y in DataLoader(data, batch_size=batch_size):
+        a, b = a.to(device), b.to(device)
+        scores = model.dual_view_scores(a, b) if dual_view else predict(model, a, b)["logits"].sigmoid()
+        positives.append(scores[:, 0][y.to(device).bool()].cpu().float())
+    scores = torch.cat(positives)
+    n = scores.numel()
+    if not n:
+        raise ValueError("No changed pixels on dev")
+    # Include all positives tied at the boundary under the strict > rule.
+    cut = scores.kthvalue(n - math.ceil(recall * n) + 1).values
+    threshold = torch.nextafter(cut, torch.tensor(-torch.inf)).item()
+    return threshold, {"source": "dev", "names": data.names, "target_recall": recall,
+                       "achieved_recall": int((scores > threshold).sum()) / n, "positives": n}
+
+
+def freeze(checkpoint, output, data_root, device="cpu", batch_size=8, dual_view=False,
+           threshold=None, dev_recall=None, training_commit=None):
+    checkpoint, output, data_root = (p.resolve() for p in (checkpoint, output, data_root))
+    mode = "dual" if dual_view else "single"
+    snapshot = checkpoint.with_name(f"{checkpoint.stem}.{mode}.frozen.pth")
+    if output.suffix != ".json" or output.exists() or snapshot.exists():
+        raise ValueError("Choose a new JSON path and an unfrozen checkpoint/view")
+    model, state = load_model(checkpoint, device)
+    if "freeze" in state:
+        raise ValueError("Checkpoint is already frozen")
+    if dual_view and not hasattr(model, "dual_view_scores"):
+        raise ValueError("Dual-view inference requires A2, A5 or A5-17")
+    version = state.get("code_commit") or training_commit
+    if not version or (training_commit and training_commit != version):
+        raise ValueError("Provide the original --training-commit for checkpoints without a recorded version")
+    if dev_recall is not None:
+        if threshold is not None:
+            raise ValueError("Choose either a fixed threshold or dev recall")
+        threshold, selection = select_dev_threshold(
+            model, state, data_root, device, batch_size, dual_view, dev_recall)
+    else:
+        threshold = 0.5 if threshold is None else threshold
+        if not math.isfinite(threshold):
+            raise ValueError("Threshold must be finite")
+        selection = {"source": "fixed"}
+
+    # Lock the split names after choosing the threshold. Test pixels are not needed.
+    directory = data_root / state["dataset"]
+    fields = ("version", "run", "variant", "dataset", "partition", "normalization", "seed", "step", "steps")
+    record = {
+        **{k: state[k] for k in fields},
+        "manifest": str(output), "checkpoint": str(snapshot), "source_checkpoint": str(checkpoint),
+        "training_commit": version, "freeze_commit": code_commit(),
+        "frozen_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "calibration": state.get("calibration"), "dual_view": dual_view,
+        "threshold": threshold, "decision": "score > threshold", "selection": selection,
+        "batch_size": batch_size, "data_root": str(data_root),
+        "splits": {s: read_names(directory, s) for s in ("val", "test")},
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with snapshot.open("xb") as stream:
+        torch.save({"variant": state["variant"], "model": state["model"], "freeze": record}, stream)
+    with output.open("x", encoding="utf-8") as stream:
+        json.dump(record, stream, indent=2, ensure_ascii=False, allow_nan=False)
+        stream.write("\n")
+    return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--data-root", type=Path, default=Path("/share_datasets/CD"))
+    parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--dual-view", action="store_true")
+    parser.add_argument("--training-commit", help="Training revision for an unversioned Run1 checkpoint")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--threshold", type=float, help="Fixed threshold (default 0.5)")
+    mode.add_argument("--dev-recall", type=float, help="Minimum recall on held-out LEVIR training sources")
+    record = freeze(**vars(parser.parse_args()))
+    print(json.dumps({k: record[k] for k in ("manifest", "checkpoint", "threshold", "dual_view")}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/queue_run.py ===
+"""Run a seed-major, single-GPU training queue and recover from saved artifacts."""
+
+import argparse
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import time
+
+from models.experiment import ROOT, code_commit, plan_seeds, run_path, save_json, training_spec
+
+
+def now():
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def lock_queue(stream):
+    """Hold one lock for the whole Run, including a surviving Linux trainer."""
+    try:
+        if os.name == "nt":
+            import msvcrt
+            stream.seek(0)
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            return ()
+        import fcntl
+        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return (stream.fileno(),)
+    except (BlockingIOError, PermissionError) as exc:
+        raise RuntimeError(f"Queue already active: {stream.name}") from exc
+
+
+def free_memory(gpu):
+    result = subprocess.check_output([
+        "nvidia-smi", "-i", str(gpu), "--query-gpu=memory.free", "--format=csv,noheader,nounits",
+    ], text=True)
+    return int(result.strip())
+
+
+def gpu_usage(gpu):
+    """Query the physical card before exposing its UUID to a worker."""
+    smi = ["nvidia-smi", "-i", str(gpu), "--format=csv,noheader,nounits"]
+    line = subprocess.check_output([*smi, "--query-gpu=uuid,memory.free,utilization.gpu"], text=True)
+    uuid, free, utilization = line.strip().split(",")
+    jobs = subprocess.check_output([*smi, "--query-compute-apps=pid"], text=True)
+    return {"gpu_uuid": uuid, "free_mib": int(free), "utilization_pct": int(utilization),
+            "compute_processes": len(jobs.strip().splitlines())}
+
+
+class Queue:
+    def __init__(self, args):
+        self.args = args
+        self.plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        self.screening = self.plan["run"] == "Run2-A"
+        self.gpu = self.plan.get("gpu", 0) if args.gpu is None else args.gpu
+        if self.screening and (self.gpu != 1 or self.plan.get("gpu") != 1):
+            raise ValueError("Run2-A requires physical GPU 1")
+        self.revision = code_commit()
+        self.root = args.output_root / self.plan["version"]
+        self.logs = self.root / (self.plan["run"] + "_logs")
+        self.state = self.root / (self.plan["run"] + "_queue_state.json")
+        self.jobs = [
+            (arm, seed, run_path(self.plan, arm, self.plan["dataset"], seed))
+            for seed in plan_seeds(self.plan) for arm in self.plan["variants"]
+        ]
+
+    def progress(self, arm, seed, rel):
+        out, weights = self.args.output_root / rel, self.args.checkpoint_root / rel
+        config = out / "config.json"
+        summary = out / "summary.json"
+        if config.is_file():
+            expected = training_spec(self.plan, arm, self.plan["dataset"], seed)
+            saved = json.loads(config.read_text(encoding="utf-8"))
+            if saved.get("code_commit") != self.revision:
+                return "revision-mismatch"
+            if any(saved.get(k) != v for k, v in expected.items()):
+                return "config-mismatch"
+        if (weights / "last.pth").is_file():
+            if (config.is_file() and summary.is_file() and (weights / "best.pth").is_file()
+                    and (out / "train_log.csv").is_file()):
+                result = json.loads(summary.read_text(encoding="utf-8"))
+                if any(result[k] != saved[k] for k in ("version", "run", "variant", "dataset", "seed",
+                                                        "steps", "code_commit")):
+                    return "summary-mismatch"
+                if result["step"] == self.plan["steps"]:
+                    return "completed"
+            return "resume"
+        if summary.exists() or (out / "train_log.csv").exists() or (weights / "best.pth").exists():
+            return "missing-last"
+        return "pending"
+
+    def command(self, arm, seed):
+        a = self.args
+        return [sys.executable, "-m", "models.train", "--plan", str(a.plan),
+                "--variant", arm, "--dataset", self.plan["dataset"], "--seed", str(seed),
+                "--resume", "auto", "--device", "cuda", "--data-root", str(a.data_root),
+                "--pretrained", str(a.pretrained), "--output-root", str(a.output_root),
+                "--checkpoint-root", str(a.checkpoint_root)]
+
+    def summarize(self):
+        if self.screening:
+            return [sys.executable, "-m", "tools.screen_run2a", "--plan", str(self.args.plan),
+                    "--outputs", str(self.args.output_root), "--checkpoints", str(self.args.checkpoint_root),
+                    "--data-root", str(self.args.data_root), "--device", "cuda"]
+        return [sys.executable, "-m", "tools.summarize", "--plan", str(self.args.plan),
+                "--outputs", str(self.args.output_root)]
+
+    def screen_progress(self):
+        path = self.root / "Run2-A_screen_report.json"
+        if not path.is_file():
+            return "pending"
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report.get("status") != "completed":
+            return "pending"
+        if report.get("code_commit") != self.revision or report.get("plan") != self.plan:
+            return "report-mismatch"
+        return "completed"
+
+    def preview(self):
+        print(f"{self.plan['run']} approved={self.plan.get('approved', False)} "
+              f"gpu={self.gpu} tasks={len(self.jobs)}")
+        if self.state.is_file():
+            print("Last update:", self.state.read_text(encoding="utf-8"))
+        for arm, seed, rel in self.jobs:
+            status = self.progress(arm, seed, rel)
+            print(rel.parent.name, status)
+            if self.args.dry_run and status in ("pending", "resume"):
+                print(shlex.join(self.command(arm, seed)))
+        screen = self.screen_progress() if self.screening else "pending"
+        if self.screening:
+            print("screen", screen)
+        if self.args.dry_run and screen == "pending":
+            print(shlex.join(self.summarize()))
+
+    def record(self, status, task, **details):
+        state = {**self.context, "updated": now(), "status": status, "task": task, **details}
+        save_json(self.state, state)
+        line = f"{state['updated']} {task} {status} {details}"
+        print(line, flush=True)
+        with (self.logs / "queue.log").open("a", encoding="utf-8") as stream:
+            print(line, file=stream)
+
+    def launch(self, task, cmd):
+        with (self.logs / f"{task}.log").open("a", encoding="utf-8") as log:
+            visible = self.context.get("gpu_uuid", str(self.gpu))
+            print(now(), f"CUDA_VISIBLE_DEVICES={visible}", shlex.join(cmd), file=log, flush=True)
+            result = subprocess.run(cmd, env={**os.environ, "CUDA_VISIBLE_DEVICES": visible},
+                                    stdout=log, stderr=subprocess.STDOUT, pass_fds=self.lock_fds)
+            return result.returncode
+
+    def prepare_gpu(self, task):
+        """Run2-A shares the card for training and measures latency on an idle card."""
+        idle_samples = 0
+        while True:
+            if self.screening:
+                usage = gpu_usage(self.gpu)
+                self.context["gpu_uuid"] = usage.pop("gpu_uuid")
+                if task != "screen":
+                    return usage
+                idle = not usage["compute_processes"] and usage["utilization_pct"] <= 5
+            else:
+                usage = {"free_mib": free_memory(self.gpu)}
+                idle = True
+            available = idle and usage["free_mib"] >= self.plan["min_free_mib"]
+            idle_samples = idle_samples + 1 if available else 0
+            if idle_samples >= (2 if self.screening else 1):
+                return usage
+            usage["idle_samples"] = idle_samples
+            self.record("waiting", task, **usage)
+            time.sleep(self.args.poll_seconds)
+
+    def run(self):
+        if self.plan.get("approved") is not True:
+            raise ValueError("Plan not approved. Only --dry-run and --status are available.")
+        if self.revision == "unversioned" or self.revision.endswith("-dirty"):
+            raise ValueError("Launch the paired queue from a committed revision")
+        self.logs.mkdir(parents=True, exist_ok=True)
+        with (self.logs / "queue.lock").open("a+b") as lock:
+            self.lock_fds = lock_queue(lock)
+            self.context = {"pid": os.getpid(), "gpu": self.gpu, "code_commit": self.revision,
+                            "completed": [], "total": len(self.jobs)}
+            task = "start"
+            try:
+                for arm, seed, rel in self.jobs:
+                    task = rel.parent.name
+                    progress = self.progress(arm, seed, rel)
+                    if progress == "completed":
+                        self.context["completed"].append(task)
+                        self.record("skipped", task)
+                        continue
+                    if progress not in ("pending", "resume"):
+                        raise RuntimeError(f"{task}: {progress}")
+                    for attempt in (1, 2):
+                        usage = self.prepare_gpu(task)
+                        self.record("running", task, attempt=attempt, start=progress, **usage)
+                        rc = self.launch(task, self.command(arm, seed))
+                        progress = self.progress(arm, seed, rel)
+                        if progress == "completed":
+                            break
+                        if attempt == 2 or progress not in ("pending", "resume"):
+                            raise RuntimeError(f"{task}: exit={rc}, artifacts={progress}")
+                        self.record("retrying", task, exit_code=rc)
+                    self.context["completed"].append(task)
+                    self.record("finished", task)
+                task = "screen" if self.screening else "summary"
+                if self.screening:
+                    status = self.screen_progress()
+                    if status == "completed":
+                        self.record("completed", task, skipped=True)
+                        return
+                    if status != "pending":
+                        raise RuntimeError(f"screen: {status}")
+                    self.prepare_gpu(task)
+                self.record("running", task)
+                rc = self.launch(task, self.summarize())
+                if rc or (self.screening and self.screen_progress() != "completed"):
+                    raise RuntimeError(f"{task} exit={rc}, see {self.logs / (task + '.log')}")
+                self.record("completed", task)
+            except (Exception, KeyboardInterrupt) as exc:
+                self.record("failed", task, error=str(exc))
+                raise
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, action="append", help="Repeat to chain distinct Run budgets")
+    parser.add_argument("--gpu", type=int, help="Physical card index, defaults to plan GPU or 0")
+    parser.add_argument("--poll-seconds", type=int, default=60)
+    parser.add_argument("--output-root", type=Path, default=Path("/home/yqwang/outputs/QuadTally-CD"))
+    parser.add_argument("--checkpoint-root", type=Path, default=Path("/share_datasets/yqwang/checkpoints/QuadTally-CD"))
+    parser.add_argument("--pretrained", type=Path)
+    parser.add_argument("--data-root", type=Path, default=Path("/share_datasets/CD"))
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--dry-run", action="store_true")
+    modes.add_argument("--status", action="store_true")
+    args = parser.parse_args(argv)
+    if args.poll_seconds < 1:
+        parser.error("Polling interval must be positive")
+    args.pretrained = args.pretrained or args.checkpoint_root / "pretrained/schanger_small_pretrain.pth"
+    plans = args.plan or [ROOT / "docs/experiments/v1_quadtally/Run2_plan.json"]
+    queues = [Queue(argparse.Namespace(**{**vars(args), "plan": path})) for path in plans]
+    if len({(q.plan["version"], q.plan["run"]) for q in queues}) != len(queues):
+        parser.error("Use a distinct Run name for each budget")
+    for queue in queues:
+        if args.status or args.dry_run:
+            queue.preview()
+        else:
+            queue.run()
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/run2a_decision.py ===
+"""Screen the seven Run2-A validation readouts at a single training seed."""
+
+from tools.summarize import COUNTS, SCORES
+
+CONTROLS = ("a0", "a1", "a2")
+CANDIDATES = ("a5", "a5_beta0", "a5_lambda", "a5_gate")
+ARMS = CONTROLS + CANDIDATES
+
+
+def differences(row, reference):
+    return {
+        **{k + "_pp": 100 * (row[k] - reference[k]) for k in SCORES},
+        **{k: row[k] - reference[k] for k in COUNTS + ("tp", "fp", "fn", "tn")},
+    }
+
+
+def comparable_timing(timing):
+    """Check the shared conditions of the interleaved GPU measurement."""
+    if not timing or any(arm not in timing for arm in ARMS):
+        return False
+    base = timing["a0"]
+    fields = ("device", "hardware", "visible_devices", "torch", "threads", "precision", "size",
+              "batch_size", "mode", "input", "schedule", "warmup", "runs")
+    return (base["device"].startswith("cuda") and bool(base["visible_devices"])
+            and base["mode"] == "single" and base["schedule"] == "interleaved"
+            and base["precision"] == "fp32" and base["size"] == 256 and base["batch_size"] == 1
+            and base["warmup"] >= 50 and base["runs"] >= 300
+            and all(timing[arm][key] == base[key] for arm in ARMS for key in fields))
+
+
+def decide(metrics, timing, gates):
+    """Keep accuracy and latency decisions separate for every candidate."""
+    measured = comparable_timing(timing)
+    candidates = {}
+    for arm in CANDIDATES:
+        delta = {other: differences(metrics[arm], metrics[other]) for other in ARMS if other != arm}
+        pure_reference = "a2" if arm == "a5" else "a5"
+        checks = {
+            "f1_floor_vs_a0": delta["a0"]["f1_pp"] >= gates["baseline_f1_floor_pp"] - 1e-12,
+            "f1_gain_vs_a1": delta["a1"]["f1_pp"] > 0,
+            "mixed_gain_vs_a1": delta["a1"]["mixed_f1_pp"] > 0,
+            "fewer_pure_bg_fp": delta[pure_reference]["pure_bg_fp"] < 0,
+            "fewer_pure_change_fn": delta[pure_reference]["pure_change_fn"] < 0,
+        }
+        if arm in ("a5_lambda", "a5_gate"):
+            direct = delta["a5_beta0"]
+            checks["f1_floor_vs_beta0"] = direct["f1_pp"] >= gates["blend_f1_floor_pp"] - 1e-12
+            checks["mixed_gain_vs_beta0"] = direct["mixed_f1_pp"] >= gates["blend_min_mixed_gain_pp"] - 1e-12
+        if arm == "a5_gate":
+            checks["f1_preserved_vs_lambda"] = delta["a5_lambda"]["f1_pp"] >= 0
+            checks["mixed_gain_vs_lambda"] = delta["a5_lambda"]["mixed_f1_pp"] > 0
+
+        reduction = 100 * (1 - timing[arm]["p50_ms"] / timing["a0"]["p50_ms"]) if measured else None
+        speed_pass = reduction >= gates["min_p50_reduction_pct"] - 1e-12 if measured else None
+        accuracy_pass = all(checks.values())
+        if not accuracy_pass:
+            action = "revise_readout"
+        elif not measured:
+            action = "measure_latency"
+        elif not speed_pass:
+            action = "optimize_latency"
+        else:
+            action = "confirm_candidate"
+        candidates[arm] = {
+            "action": action, "accuracy_pass": accuracy_pass, "checks": checks,
+            "pure_reference": pure_reference, "delta_vs": delta,
+            "speed": {"target_measurement": measured, "p50_reduction_pct": reduction,
+                      "meets_target": speed_pass},
+        }
+    return {"scope": "single_seed_screen", "controls": list(CONTROLS), "candidates": candidates}
+
+=== tools/run2a_readouts.py ===
+"""Fit the A5 mixed-cell gate on fit sources and lock readout strengths on dev."""
+
+import torch
+from torch.nn import functional as F
+from torch.utils.data import DataLoader
+
+from models.data import ChangeDataset
+from models.data.split import levir_partition
+from models.innovations.run2a import FrozenReadout, cell_gate, interpolate_logits
+from models.metrics import ChangeMetrics
+
+
+@torch.no_grad()
+def _fit_cells(model, loader, device):
+    offset = 0
+    for a, b, target in loader:
+        _, h, *_ = model.position_features(a.to(device), b.to(device))
+        k = F.pixel_unshuffle(target[:, None].to(device), 2).sum(1)
+        if not offset:
+            n = len(loader.dataset) * k.shape[1] * k.shape[2]
+            features = torch.empty(n, h.shape[1], dtype=torch.float64, device=device)
+            labels = torch.empty(n, dtype=torch.float64, device=device)
+        rows = slice(offset, offset + k.numel())
+        features[rows] = h.movedim(1, -1).reshape(-1, h.shape[1])
+        labels[rows] = ((k > 0) & (k < 4)).flatten()
+        offset += k.numel()
+    if not offset:
+        raise ValueError("The LEVIR fit partition is empty")
+    return features, labels
+
+
+@torch.enable_grad()
+def _fit_gate(features, mixed, settings):
+    """Class-balanced logistic regression on frozen cell features."""
+    positive = int(mixed.sum())
+    negative = len(mixed) - positive
+    if not positive or not negative:
+        raise ValueError("Gate fitting requires both pure and mixed cells")
+    weights = torch.where(mixed.bool(), mixed.new_tensor(.5 / positive), mixed.new_tensor(.5 / negative))
+    coeff = features.new_zeros(features.shape[1] + 1, requires_grad=True)
+    optimizer = torch.optim.LBFGS([coeff], max_iter=settings["gate_max_iter"], line_search_fn="strong_wolfe")
+
+    def closure():
+        optimizer.zero_grad()
+        logits = features @ coeff[:-1] + coeff[-1]
+        loss = F.binary_cross_entropy_with_logits(logits, mixed, weight=weights, reduction="sum")
+        loss = loss + settings["gate_l2"] * coeff[:-1].square().sum()
+        loss.backward()
+        return loss
+
+    optimizer.step(closure)
+    return coeff.detach().float().tolist(), positive
+
+
+@torch.no_grad()
+def _select_strengths(batches, projection, strengths):
+    candidates = sorted(strengths)
+    if candidates[0] != 0 or candidates[-1] != 1:
+        raise ValueError("Readout strengths must span [0, 1] with both endpoints")
+    metrics = {name: [ChangeMetrics() for _ in candidates] for name in ("a5_lambda", "a5_gate")}
+    for output, target in batches:
+        gate = projection(output["h"]).sigmoid()
+        for name, weight in (("a5_lambda", None), ("a5_gate", gate)):
+            for strength, meter in zip(candidates, metrics[name]):
+                z = interpolate_logits(output["u"], output["z"], strength, weight)
+                meter.update(F.pixel_shuffle(z, 2)[:, 0].sigmoid() > .5, target)
+    rows = [{"strength": value, **{key: meters[i].compute()["f1"] for key, meters in metrics.items()}}
+            for i, value in enumerate(candidates)]
+    result = {"dev_grid": rows}
+    for name in metrics:
+        best = max(rows, key=lambda row: row[name])
+        result[name] = {"strength": best["strength"], "dev_f1": best[name]}
+    return result
+
+
+def load_readouts(model, metadata):
+    """Reconstruct the three evaluation paths from a fixed A5 and its locked settings."""
+    if model.variant != "a5":
+        raise ValueError("Run2-A readouts require the uncalibrated A5 checkpoint")
+    return {
+        "a5_beta0": FrozenReadout(model, 0),
+        "a5_lambda": FrozenReadout(model, metadata["a5_lambda"]["strength"]),
+        "a5_gate": FrozenReadout(model, metadata["a5_gate"]["strength"], metadata["gate_weights"]),
+    }
+
+
+@torch.inference_mode(False)
+def fit_readouts(model, data_root, normalization, settings, device, batch_size):
+    if model.variant != "a5" or model.training:
+        raise ValueError("Use a frozen A5 in evaluation mode")
+    data = ChangeDataset(data_root, "LEVIR-CD-256", "train", normalization=normalization)
+    data.train = False
+    parts = levir_partition(data.names)
+    data.names = parts["fit"]
+    features, labels = _fit_cells(model, DataLoader(data, batch_size=batch_size), device)
+    coefficients, positive = _fit_gate(features, labels, settings)
+    metadata = {"fit_images": len(parts["fit"]), "dev_images": len(parts["dev"]),
+                "fit_cells": len(labels), "fit_mixed_cells": positive, "gate_weights": coefficients}
+    del features, labels
+    data.names = parts["dev"]
+
+    def dev_batches():
+        for a, b, target in DataLoader(data, batch_size=batch_size):
+            yield model(a.to(device), b.to(device)), target.to(device)
+
+    projection = cell_gate(coefficients).to(device)
+    metadata.update(_select_strengths(dev_batches(), projection, settings["strengths"]))
+    return load_readouts(model, metadata), metadata
+
+=== tools/screen_run2a.py ===
+"""Fit on held-out training sources and screen the seven Run2-A readouts."""
+
+import argparse
+import json
+from datetime import datetime
+from pathlib import Path
+
+import torch
+from torch.nn import functional as F
+from torch.utils.data import DataLoader
+
+from models.build import load_model
+from models.data import ChangeDataset
+from models.experiment import ROOT, check_plan_device, code_commit, run_path, save_json, training_spec
+from models.metrics import ChangeMetrics
+from models.model import TRAIN_VARIANTS, predict
+from models.resume import save_weights
+from models.train import CKPT_ROOT, OUTPUT_ROOT, configure_seed
+from tools.benchmark import inference_path, measure
+from tools.run2a_decision import ARMS, CANDIDATES, decide
+from tools.run2a_readouts import fit_readouts, load_readouts
+from tools.summarize import complete_runs
+
+PLAN = ROOT / "docs/experiments/v1_quadtally/Run2-A_plan.json"
+
+
+def load_training(plan, outputs, checkpoints, revision, device):
+    if (plan["run"] != "Run2-A" or plan["partition"] != "source80" or plan["dataset"] != "LEVIR-CD-256"
+            or len(plan["seeds"]) != 1 or tuple(plan["variants"]) != TRAIN_VARIANTS
+            or plan["threshold"] != 0.5 or plan["gpu"] != 1):
+        raise ValueError("Expected the single-seed Run2-A plan on physical GPU 1")
+    seed = plan["seeds"][0]
+    rows = complete_runs(outputs, plan)[seed]
+    models, normalization = {}, None
+    for arm in TRAIN_VARIANTS:
+        directory = run_path(plan, arm, plan["dataset"], seed)
+        path = checkpoints / directory / "last.pth"
+        models[arm], checkpoint = load_model(path, device)
+        expected = {**training_spec(plan, arm, plan["dataset"], seed),
+                    "code_commit": revision, "step": plan["steps"], "device": device.type}
+        if device.type == "cuda":
+            expected["physical_gpu"] = plan["gpu"]
+        if rows[arm]["code_commit"] != revision or any(checkpoint.get(k) != v for k, v in expected.items()):
+            raise ValueError(f"Use the matching training revision and final checkpoint: {path}")
+        if normalization is None:
+            normalization = checkpoint["normalization"]
+        elif normalization != checkpoint["normalization"]:
+            raise ValueError(f"Different normalization: {path}")
+        del checkpoint
+    return models, normalization, rows
+
+
+def freeze_readouts(model, plan, revision, destination, data_root, normalization, device):
+    """Persist the dev choices before validation, including across a screen restart."""
+    identity = {"plan": plan, "code_commit": revision, "source": "a5/last.pth"}
+    if destination.exists():
+        record = torch.load(destination, map_location="cpu", weights_only=True)
+        if any(record[k] != v for k, v in identity.items()):
+            raise ValueError("Frozen readouts belong to a different Run2-A plan")
+        meta = record["metadata"]
+        readouts = load_readouts(model, meta)
+    else:
+        readouts, meta = fit_readouts(model, data_root, normalization, plan["readouts"],
+                                      device, plan["batch_size"])
+        save_weights(destination, {**identity, "metadata": meta})
+    return readouts, {k: v for k, v in meta.items() if k != "gate_weights"}
+
+
+@torch.inference_mode()
+def validate(models, loader, device, threshold):
+    meters = {arm: ChangeMetrics() for arm in ARMS}
+    # Each K bin contains errors, corrected and newly broken pixels vs position-only.
+    bins = {arm: torch.zeros(5, 3, dtype=torch.int64, device=device) for arm in ARMS}
+    bands = {arm: torch.zeros(2, 3, dtype=torch.int64, device=device) for arm in ARMS}
+    count_error = {arm: torch.zeros((), dtype=torch.int64, device=device) for arm in ARMS}
+    mixed_cells = torch.zeros((), dtype=torch.int64, device=device)
+    for a, b, y in loader:
+        a, b, y = (x.to(device) for x in (a, b, y))
+        target = F.pixel_unshuffle(y[:, None], 2).bool()
+        k = target.sum(1)
+        mixed = (k > 0) & (k < 4)
+        mixed_cells += mixed.sum()
+        pair = torch.stack([y, 1 - y], dim=1)
+        distance = (F.max_pool2d(pair, 5, 1, 2).amin(1) == 0).float()
+        distance += (F.max_pool2d(pair, 17, 1, 8).amin(1) == 0).float()
+        distance = F.pixel_unshuffle(distance[:, None], 2)
+        wrong = {}
+        for arm in ARMS:
+            pred = predict(models[arm], a, b)["logits"].sigmoid() > threshold
+            meters[arm].update(pred[:, 0], y)
+            cells = F.pixel_unshuffle(pred.float(), 2).bool()
+            wrong[arm] = cells != target
+            count_error[arm] += ((cells.sum(1) - k).abs() * mixed).sum()
+        base = wrong["a5_beta0"]
+        for arm, errors in wrong.items():
+            for level in range(5):
+                region = (k == level)[:, None]
+                bins[arm][level] += torch.stack(((region & errors).sum(),
+                                                 (region & base & ~errors).sum(),
+                                                 (region & ~base & errors).sum()))
+            for band in range(3):
+                area = errors & (distance == band)
+                bands[arm][0, band] += (area & (k == 0)[:, None]).sum()
+                bands[arm][1, band] += (area & (k == 4)[:, None]).sum()
+    n = int(mixed_cells)
+    scores = {}
+    for arm in ARMS:
+        by_k = [{"k": i, "errors": total, "corrected": gained, "broken": lost,
+                 "net_corrected": gained - lost}
+                for i, (total, gained, lost) in enumerate(bins[arm].tolist())]
+        scores[arm] = {**meters[arm].compute(), "mixed_cells": n,
+                       "mixed_count_mae": int(count_error[arm]) / n if n else None,
+                       "by_k_vs_beta0": by_k, "pure_bg_fp_bands": bands[arm][0].tolist(),
+                       "pure_change_fn_bands": bands[arm][1].tolist()}
+    return scores
+
+
+def screen(plan, outputs, checkpoints, data_root, device):
+    check_plan_device(plan, device)
+    revision = code_commit()
+    models, stats, rows = load_training(plan, outputs, checkpoints, revision, device)
+    seed = plan["seeds"][0]
+    configure_seed(seed, True)
+    snapshot = checkpoints / run_path(plan, "a5", plan["dataset"], seed) / "readouts.pth"
+    print("Selecting readouts on fit/dev", flush=True)
+    extra, selection = freeze_readouts(models["a5"], plan, revision, snapshot, data_root, stats, device)
+    models.update(extra)
+    for model in models.values():
+        model.to(device).eval()
+    print("Locked readouts:", {k: selection[k]["strength"] for k in ("a5_lambda", "a5_gate")}, flush=True)
+    validation = ChangeDataset(data_root, plan["dataset"], "val", normalization=stats)
+    loader = DataLoader(validation, batch_size=plan["batch_size"], num_workers=2 if device.type == "cuda" else 0)
+    metrics = validate(models, loader, device, plan["threshold"])
+    for arm in TRAIN_VARIANTS:
+        if any(metrics[arm][k] != rows[arm]["last_val"][k] for k in ("tp", "fp", "fn", "tn")):
+            raise ValueError(f"{arm} validation differs from its final training record")
+    print("Timing all seven readouts", flush=True)
+    # Time the ordinary inference path after the deterministic training replay.
+    configure_seed(seed, False)
+    timing_plan = plan["benchmark"]
+    paths = [inference_path(models[arm], "single", timing_plan["size"], None) for arm in ARMS]
+    timing = dict(zip(ARMS, measure(paths, "single", device, **timing_plan)))
+    decision = decide(metrics, timing, plan["gates"])
+    report = {"status": "completed", "plan": plan, "code_commit": revision,
+              "completed_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+              "split": "val", "tiles": len(validation), "step": plan["steps"],
+              "selection": selection, "training": rows, "metrics": metrics,
+              "distance_bands": ["1-2", "3-8", ">8 or absent within tile"],
+              "timing": timing, "decision": decision}
+    save_json(outputs / plan["version"] / "Run2-A_screen_report.json", report)
+    for arm in ARMS:
+        action = decision["candidates"][arm]["action"] if arm in CANDIDATES else "control"
+        print(f"{arm}: F1={metrics[arm]['f1']:.4%} P50={timing[arm]['p50_ms']:.3f}ms {action}")
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, default=PLAN)
+    parser.add_argument("--outputs", type=Path, default=OUTPUT_ROOT)
+    parser.add_argument("--checkpoints", type=Path, default=CKPT_ROOT)
+    parser.add_argument("--data-root", type=Path, default=Path("/share_datasets/CD"))
+    parser.add_argument("--device", default="cuda")
+    args = parser.parse_args()
+    torch.set_num_threads(4)
+    screen(json.loads(args.plan.read_text(encoding="utf-8")), args.outputs, args.checkpoints,
+           args.data_root, torch.device(args.device))
+
+=== tools/server_sync.py ===
+"""Sync code and experiment records between the workstation and RSML-3."""
+
+import argparse
+import json
+import posixpath
+import shlex
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+import paramiko
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / ".vscode" / "sftp.json"
+UPLOAD = ("models", "tools", "tests", "docs", "train_scripts", "README.md", "AGENTS.md",
+          ".gitignore", ".gitattributes", "requirements.txt", ".vscode/sftp.example.json")
+SKIP = {".git", ".tmp", ".vscode", "__pycache__", ".pytest_cache", ".ipynb_checkpoints", "queue.lock"}
+BINARY = {".pyc", ".pth", ".pt", ".ckpt", ".safetensors", ".npz", ".npy", ".tmp", ".pid"}
+
+
+def ignored(name):
+    return name in SKIP or Path(name).suffix in BINARY or ".tfevents." in name
+
+
+def release_archive():
+    git = ["git", "-c", f"safe.directory={ROOT.as_posix()}", "-C", str(ROOT)]
+    if subprocess.check_output([*git, "status", "--porcelain", "--", *UPLOAD]):
+        raise ValueError("Commit project changes before publishing a release")
+    head = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+    return head, subprocess.check_output([*git, "archive", "--format=tar", head, "--", *UPLOAD])
+
+
+def publish(client, root):
+    """Install a Git revision without rewriting any running job's working tree."""
+    head, archive = release_archive()
+    target = f"releases/{head[:12]}"
+    script = f"""set -eu
+cd {shlex.quote(root)}
+mkdir -p releases
+if [ -f {target}/.commit ]; then
+    test "$(cat {target}/.commit)" = {head}
+    cat >/dev/null
+else
+    stage=$(mktemp -d releases/.upload.XXXXXX)
+    tar -xf - -C "$stage"
+    ln -s ../../outputs "$stage/outputs"
+    test -d "$stage/outputs"
+    echo {head} > "$stage/.commit"
+    mv -T "$stage" {target}
+fi
+ln -s {target} .current-$$
+mv -Tf .current-$$ current
+cd -P current
+pwd
+cat .commit
+"""
+    with client.get_transport().open_session() as channel:
+        channel.set_combine_stderr(True)
+        channel.exec_command(script)
+        channel.sendall(archive)
+        channel.shutdown_write()
+        print(channel.makefile("rb").read().decode(), end="")
+        return channel.recv_exit_status()
+
+
+def download(sftp, remote, local):
+    local.mkdir(parents=True, exist_ok=True)
+    count = 0
+    for item in sftp.listdir_attr(remote):
+        if ignored(item.filename):
+            continue
+        source, target = posixpath.join(remote, item.filename), local / item.filename
+        if stat.S_ISDIR(item.st_mode):
+            count += download(sftp, source, target)
+        elif stat.S_ISREG(item.st_mode):
+            sftp.get(source, str(target))
+            count += 1
+    return count
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("check", "upload", "download", "exec"))
+    parser.add_argument("args", nargs="*")
+    args = parser.parse_args()
+    if args.action != "exec" and args.args:
+        parser.error("Only exec accepts arguments. Upload publishes one complete Git revision.")
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8-sig"))
+    root = cfg["remotePath"].rstrip("/")
+    with paramiko.SSHClient() as client:
+        client.load_system_host_keys()
+        client.connect(cfg["host"], port=cfg["port"], username=cfg["username"],
+                       key_filename=str(Path(cfg["privateKeyPath"]).expanduser()), timeout=15)
+        if args.action == "upload":
+            return publish(client, root)
+        if args.action in ("check", "exec"):
+            command = ("hostname && pwd -P && readlink -f outputs && "
+                       "if [ -f .commit ]; then cat .commit; else echo 'No published revision'; fi"
+                       if args.action == "check" else " ".join(args.args))
+            if not command:
+                parser.error("exec requires a command")
+            with client.get_transport().open_session() as channel:
+                channel.set_combine_stderr(True)
+                channel.exec_command(f"cd {shlex.quote(root)} || exit 1\n"
+                                     f"if [ -L current ]; then cd -P current || exit 1; fi\n{command}")
+                for line in channel.makefile("rb"):
+                    sys.stdout.buffer.write(line)
+                    sys.stdout.buffer.flush()
+                return channel.recv_exit_status()
+        with client.open_sftp() as sftp:
+            count = download(sftp, root + "/outputs", ROOT / "outputs")
+            print(f"{args.action}: {count} files")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+=== tools/smoke_check.py ===
+"""Exercise the paired initialization and update each arm on a real training batch."""
+
+import argparse
+import json
+from pathlib import Path
+
+import torch
+from torch.utils.data import DataLoader
+
+from models.data import ChangeDataset
+from models.data.split import levir_partition
+from models.engine import train_batch
+from models.model import TRAIN_VARIANTS, build_model
+from models.train import CKPT_ROOT, configure_seed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", type=Path, default=Path("/share_datasets/CD"))
+    parser.add_argument("--pretrained", type=Path, default=CKPT_ROOT / "pretrained/schanger_small_pretrain.pth")
+    parser.add_argument("--device", default="cpu")
+    args = parser.parse_args()
+    torch.set_num_threads(1)
+    configure_seed(36, True)
+    data = ChangeDataset(args.data_root, "LEVIR", "train")
+    parts = levir_partition(data.names)
+    print("Training tiles:", {key: len(value) for key, value in parts.items()})
+    data.names = parts["main"]
+    batch = next(iter(DataLoader(data, batch_size=2)))
+    for variant in TRAIN_VARIANTS:
+        configure_seed(36, True)
+        model = build_model(variant, args.pretrained, paired_init=True)
+        trunk = getattr(model, "backbone", model)
+        if variant == "a0":
+            initial = {k: v.clone() for k, v in model.state_dict().items()}
+        for key, value in trunk.state_dict().items():
+            expected = initial[key]
+            if variant == "a1" and key == "head6.0.conv.weight":
+                expected = expected[:, :4]
+            torch.testing.assert_close(value, expected, rtol=0, atol=0, msg=key)
+        model.to(args.device)
+        optimizer = torch.optim.AdamW(model.parameters(), weight_decay=2e-4)
+        loss = train_batch(model, batch, optimizer, args.device, 5e-4, 0.1)
+        print(json.dumps({"variant": variant, **model.initialization, "loss": loss}), flush=True)
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/summarize.py ===
+"""Report paired validation differences and apply the thresholds in a Run plan."""
+
+import argparse
+import json
+import statistics
+from pathlib import Path
+
+from models.experiment import plan_seeds, run_path, save_json
+
+
+SCORES = ("recall", "precision", "oa", "f1", "iou", "kappa", "mixed_f1")
+COUNTS = ("pure_bg_fp", "pure_change_fn", "mixed_fp", "mixed_tp", "mixed_fn")
+
+
+def stats(values):
+    return {"mean": statistics.mean(values),
+            "std": statistics.stdev(values) if len(values) > 1 else None}
+
+
+def complete_runs(outputs, plan):
+    rows = {}
+    if not (plan.get("approved") and plan["paired_init"] and plan["deterministic"]):
+        raise ValueError("Paired confirmation requires an approved strict plan")
+    seeds = plan_seeds(plan)
+    minimum = 1 if plan["run"] == "Run2-A" else plan["gates"]["min_paired_wins"]
+    if len(set(seeds)) != len(seeds) or len(seeds) < minimum:
+        raise ValueError("Too few distinct paired seeds")
+    controls = None
+    for seed in seeds:
+        arms = {}
+        for arm in plan["variants"]:
+            directory = outputs / run_path(plan, arm, plan["dataset"], seed)
+            config = json.loads((directory / "config.json").read_text(encoding="utf-8"))
+            row = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
+            for key in ("partition", "steps", "batch_size", "warmup", "lr", "weight_decay",
+                        "mixed_after", "eval_every", "threshold", "paired_init", "deterministic"):
+                if config.get(key) != plan.get(key):
+                    raise ValueError(f"{directory}: {key} differs from plan")
+            settings = {k: config[k] for k in ("pretrained", "normalization", "workers", "device",
+                                               "training_pairs", "validation_pairs")}
+            if controls is None:
+                controls = settings
+            elif controls != settings:
+                raise ValueError(f"{directory}: different data, device or initialization settings")
+            expected = {"seed": seed, "dataset": plan["dataset"], "variant": arm, "steps": plan["steps"],
+                        "version": plan["version"], "run": plan["run"]}
+            if any(config[k] != v or row[k] != v for k, v in expected.items()):
+                raise ValueError(f"{directory}: run identity mismatch")
+            if row["step"] != plan["steps"] or row["code_commit"] != config["code_commit"]:
+                raise ValueError(f"{directory}: incomplete or mismatched result")
+            arms[arm] = row
+        rows[seed] = arms
+    commits = {r["code_commit"] for arms in rows.values() for r in arms.values()}
+    if len(commits) != 1 or "unversioned" in commits or any(c.endswith("-dirty") for c in commits):
+        raise ValueError("Paired experiments used different code revisions")
+    return rows
+
+
+def paired_results(rows, candidate, tag):
+    """Summarize within-seed differences, with fractions converted to points."""
+    variants = next(iter(rows.values()))
+    aggregate = {}
+    comparisons = {}
+    for arm in variants:
+        aggregate[arm] = {k: stats([group[arm][tag][k] for group in rows.values()])
+                          for k in SCORES + COUNTS}
+        if arm == candidate:
+            continue
+        differences = {}
+        for seed, group in rows.items():
+            a, b = group[candidate][tag], group[arm][tag]
+            differences[seed] = {**{k + "_pp": 100 * (a[k] - b[k]) for k in SCORES},
+                                 **{k: a[k] - b[k] for k in COUNTS}}
+        comparisons[arm] = {
+            "per_seed": differences,
+            "delta": {k: stats([d[k] for d in differences.values()])
+                      for k in next(iter(differences.values()))},
+            "f1_wins": sum(d["f1_pp"] > 0 for d in differences.values()),
+        }
+    return {"metrics": aggregate, "candidate_minus_control": comparisons}
+
+
+def training_decision(rows, comparisons, gate):
+    reference = comparisons[gate["baseline"]]["delta"]
+    simple = comparisons[gate["truncated"]]
+    independent = comparisons[gate["independent"]]
+    delta = independent["delta"]
+    checks = {
+        "parameter_budget": all(g[gate["candidate"]]["parameters"] < gate["max_parameters"]
+                                for g in rows.values()),
+        "vs_original": reference["f1_pp"]["mean"] >= gate["baseline_f1_floor_pp"] - 1e-12,
+        "beats_truncated": simple["delta"]["f1_pp"]["mean"] > 0,
+        "beats_independent": delta["f1_pp"]["mean"] > 0 and delta["iou_pp"]["mean"] > 0,
+        "repeated": min(simple["f1_wins"], independent["f1_wins"]) >= gate["min_paired_wins"],
+        "mixed_preserved": delta["mixed_f1_pp"]["mean"] >= 0,
+        "pure_errors_reduced": delta["pure_bg_fp"]["mean"] < 0 and delta["pure_change_fn"]["mean"] < 0,
+    }
+    if all(checks.values()):
+        action = "advance_to_diagnostics"
+    elif not checks["parameter_budget"] or not checks["vs_original"] or not checks["beats_independent"]:
+        action = "stop_candidate"
+    else:
+        action = "revise"
+    return {"action": action, "checks": checks,
+            "six_metrics_all_positive_vs_independent": all(delta[k + "_pp"]["mean"] > 0 for k in SCORES[:6])}
+
+
+def correction_decision(reports, gate):
+    points = [r["recall_pct"][str(gate["recall_pct"])] for r in reports]
+    if not all(p["exact"] and p.get("h_exact") and p.get("h_retention") is not None
+               and p.get("mixed_tp_retention") is not None for p in points):
+        return {"action": "inconclusive", "reason": "unattainable recall or empty reference set"}
+    def delta(key, control="single"):
+        return statistics.mean(p["asymmetric"][key] - p[control][key] for p in points)
+
+    checks = {
+        "f1_improved": delta("f1") > 0,
+        "mixed_preserved": delta("mixed_f1") >= 0,
+        "pure_errors_reduced": delta("pure_bg_fp") < 0 and delta("pure_change_fn") < 0,
+        "mixed_tp_retention": min(p["mixed_tp_retention"] for p in points) >= gate["min_mixed_tp_retention"],
+        "h_retention": min(p["h_retention"] for p in points) >= gate["min_h_retention"],
+        "beats_range": delta("f1", "range_squared") > 0,
+    }
+    return {"action": "retain_correction" if all(checks.values()) else "revise_correction",
+            "checks": checks, "strict_h": min(p["h_retention"] for p in points) >= gate["strict_h_retention"]}
+
+
+def speed_decision(baseline, candidate, gate):
+    for key in ("device", "visible_devices", "hardware", "precision", "size", "batch_size", "threads", "torch", "input",
+                "mode", "warmup", "runs", "code_commit", "schedule"):
+        if baseline[key] != candidate[key]:
+            raise ValueError(f"Benchmark mismatch: {key}")
+    if (baseline["variant"], candidate["variant"]) != (gate["baseline"], gate["candidate"]):
+        raise ValueError("Expected benchmark pair in baseline, candidate order")
+    reduction = 100 * (1 - candidate["p50_ms"] / baseline["p50_ms"])
+    measured = (baseline["device"].startswith("cuda") and baseline["size"] == 256
+                and baseline["schedule"] == "interleaved"
+                and baseline["batch_size"] == 1 and baseline["precision"] == "fp32"
+                and baseline["mode"] == "single" and baseline["warmup"] >= 50 and baseline["runs"] >= 300
+                and all(b.get("checkpoint") for b in (baseline, candidate)))
+    return {"p50_reduction_pct": reduction, "target_measurement": measured,
+            "meets_target": reduction >= gate["min_p50_reduction_pct"] - 1e-12 if measured else None}
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def summarize(plan, outputs, diagnostics=None, timing=None):
+    gate = plan["gates"]
+    rows = complete_runs(outputs, plan)
+    report = {"plan": plan, "arms_by_seed": rows}
+    for tag in ("last_val", "best_val"):
+        report[tag] = paired_results(rows, gate["candidate"], tag)
+    report["decision"] = training_decision(rows, report["last_val"]["candidate_minus_control"], gate)
+    revision = next(iter(rows.values()))[gate["candidate"]]["code_commit"]
+    evidence = {"dataset": plan["dataset"], "version": plan["version"], "run": plan["run"],
+                "training_commit": revision, "step": plan["steps"]}
+    if diagnostics:
+        if report["decision"]["action"] != "advance_to_diagnostics":
+            raise ValueError("Training criteria do not support a correction decision")
+        items = [read(path) for path in diagnostics]
+        match = {**evidence, "split": "val", "variant": "a5_17", "a2_step": plan["steps"],
+                 "alpha": 0.4, "range_alpha": 0.5}
+        if (sorted(r["seed"] for r in items) != sorted(rows)
+                or any(r.get(k) != v for r in items for k, v in match.items())):
+            raise ValueError("Supply one paired final-step A5-17 validation diagnosis per seed")
+        report["correction"] = correction_decision(items, gate["correction"])
+        report["calibration"] = {r["seed"]: r["calibration"] for r in items}
+        report["correction"]["per_seed"] = {
+            r["seed"]: r["recall_pct"][str(gate["correction"]["recall_pct"])] for r in items}
+    if timing:
+        pair = [read(path) for path in timing]
+        match = {**evidence, "seed": plan_seeds(plan)[0]}
+        if any(b.get(k) != v for b in pair for k, v in match.items()):
+            raise ValueError("Benchmark the final weights of the first planned seed")
+        report["speed"] = {**speed_decision(*pair, gate), "measurements": pair}
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--outputs", type=Path, default=Path("outputs"))
+    parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--diagnostics", type=Path, nargs="+")
+    parser.add_argument("--timing", type=Path, nargs=2, metavar=("BASELINE", "CANDIDATE"))
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--require-advance", action="store_true")
+    args = parser.parse_args()
+    plan = read(args.plan)
+    result = summarize(plan, args.outputs, args.diagnostics, args.timing)
+    print(json.dumps({k: result[k] for k in ("decision", "correction", "speed") if k in result}, indent=2))
+    if args.require_advance and result["decision"]["action"] != "advance_to_diagnostics":
+        parser.error("Training criteria do not support proceeding to diagnostics")
+    if not args.dry_run:
+        name = "_".join(k for k in ("correction", "speed") if k in result) or "main"
+        save_json(args.outputs / plan["version"] / f"{plan['run']}_{name}_report.json", result)
+
+
+if __name__ == "__main__":
+    main()
+
+=== tools/summarize_v1_val.py ===
+"""Summarize Run1 at equal update counts and report the best val step separately."""
+
+import argparse
+import json
+from pathlib import Path
+
+from models.experiment import run_path
+
+PLAN = Path(__file__).resolve().parents[1] / "docs/experiments/v1_quadtally/Run1_plan.json"
+
+
+def summarize(outputs):
+    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    rows = {}
+    root = outputs / plan["version"]
+    for arm in plan["variants"]:
+        path = outputs / run_path(plan, arm, plan["dataset"], plan["seed"]) / "summary.json"
+        if not path.exists():
+            print(arm, "pending")
+            continue
+        row = json.loads(path.read_text(encoding="utf-8"))
+        if row["step"] != plan["steps"]:
+            print(arm, row["step"], "of", plan["steps"])
+            continue
+        rows[arm] = row
+        print(f"{arm} last F1={row['last_val']['f1']:.4%} best F1={row['best_val']['f1']:.4%} "
+              f"at {row['best_step']}")
+    if len(rows) == len(plan["variants"]):
+        report = {"dataset": plan["dataset"], "steps": plan["steps"], "arms": rows}
+        report["a5_minus_control_pp"] = {
+            arm: {key: 100 * (rows["a5"]["last_val"][key] - row["last_val"][key])
+                  for key in ("recall", "precision", "oa", "f1", "iou", "kappa", "mixed_f1")}
+            for arm, row in rows.items() if arm != "a5"
+        }
+        (root / "Run1_screen_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--outputs", type=Path, default=Path("outputs"))
+    summarize(parser.parse_args().outputs)
+
+=== train_scripts/common.sh ===
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+PYTHON="${PYTHON:-/home/yqwang/miniforge3/envs/quadtallycd/bin/python}"
+if [[ "${DRY_RUN:-0}" == 1 && ! -x "$PYTHON" ]]; then PYTHON=python; fi
+CKPT_ROOT="${CKPT_ROOT:-/share_datasets/yqwang/checkpoints/QuadTally-CD}"
+OUTPUT_ROOT="${OUTPUT_ROOT:-/home/yqwang/outputs/QuadTally-CD}"
+DATA_ROOT="${DATA_ROOT:-/share_datasets/CD}"
+PRETRAINED="${PRETRAINED:-$CKPT_ROOT/pretrained/schanger_small_pretrain.pth}"
+export CUDA_VISIBLE_DEVICES="${GPU:-0}"
+
+run_python() {
+    if [[ "${DRY_RUN:-0}" == 1 ]]; then
+        printf '%q ' "$PYTHON" "$@"
+        printf '\n'
+    else
+        "$PYTHON" "$@"
+    fi
+}
+
+train_model() {
+    run_python -m models.train --plan "$1" --variant "$2" --dataset "$3" \
+        --data-root "$DATA_ROOT" --pretrained "$PRETRAINED" \
+        --output-root "$OUTPUT_ROOT" --checkpoint-root "$CKPT_ROOT" --device cuda
+}
+
+=== train_scripts/v1_quadtally/Run2-A/queue.sh ===
+#!/usr/bin/env bash
+set -euo pipefail
+GPU="${GPU:-1}"
+if [[ "$GPU" != 1 ]]; then
+    echo "Run2-A requires physical GPU 1" >&2
+    exit 2
+fi
+source "$(dirname "$0")/../../common.sh"
+# The queue exposes physical GPU 1 by UUID to each worker.
+export CUDA_VISIBLE_DEVICES=""
+plan=docs/experiments/v1_quadtally/Run2-A_plan.json
+queue=("$PYTHON" -m tools.queue_run --plan "$plan" --gpu 1
+       --output-root "$OUTPUT_ROOT" --checkpoint-root "$CKPT_ROOT"
+       --data-root "$DATA_ROOT" --pretrained "$PRETRAINED")
+if (( $# )); then
+    if [[ $# == 1 && ( "$1" == --status || "$1" == --dry-run ) ]]; then
+        exec "${queue[@]}" "$1"
+    fi
+    echo "Usage: GPU=1 bash $0 [--status|--dry-run]" >&2
+    exit 2
+fi
+if [[ "${DRY_RUN:-0}" == 1 ]]; then
+    exec "${queue[@]}" --dry-run
+fi
+if [[ "${BACKGROUND:-0}" == 1 ]]; then
+    "$PYTHON" -c 'import json, sys
+plan = json.load(open(sys.argv[1]))
+if plan.get("approved") is not True or plan["gpu"] != 1:
+    sys.exit("Run2-A requires approval and physical GPU 1")' "$plan"
+    log="$OUTPUT_ROOT/v1_quadtally/Run2-A_logs/launcher.log"
+    mkdir -p "$(dirname "$log")"
+    nohup setsid "${queue[@]}" </dev/null >>"$log" 2>&1 &
+    printf 'Run2-A queue pid=%s gpu=1 log=%s\n' "$!" "$log"
+else
+    exec "${queue[@]}"
+fi

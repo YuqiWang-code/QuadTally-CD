@@ -6,17 +6,21 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 [最新进展](docs/最新进展.md) · [13 份调研](docs/调研/README.md) · [Run1 设计与执行](docs/experiments/v1_quadtally/Run1_设计与执行记录.md) · [服务器与数据](docs/QuadTally-CD_服务器环境与数据说明.md) · [实验指标](docs/experiment_metrics.xlsx)
 
+## Run2-A 核心机制筛选
+
+**四组训练与七路末步筛选已于 2026-12-28 完成。** LEVIR-CD-256 验证集、种子 36、单视图、阈值 0.5。A1 的全图 F1 最高（91.9478%），A2 的混合格 F1 最高（73.6499%）。A5 位置直出保留了相对 A1 的 2.8223 个百分点混合格收益，全图 F1 为 91.9460%。固定强度和局部门控均在开发集选择了零修正。
+
+完整 A5 在同权重位置直出的基础上净纠正 25,540 个混合格像素，同时增加 55,254 个纯格错误。四个候选均未满足预设的精度与速度条件。[Run2-B](docs/experiments/v1_quadtally/Run2-B_实验方案.md)拟新增两次配对训练，检验额外混合格数量监督的作用，尚未启动。
+
+[最佳与末步六指标、七路复盘](docs/experiments/v1_quadtally/Run2-A_结果复盘.md) · [执行记录](docs/experiments/v1_quadtally/Run2-A_设计与执行记录.md) · [原始报告](outputs/v1_quadtally/Run2-A_screen_report.json) · [完整快照](docs/已归档的想法和快照/README.md)
+
+![Run2-A 验证曲线与配对分析](docs/experiments/v1_quadtally/Run2-A_机制筛选与配对分析.svg)
+
 ## Run1 正式训练
 
 **四组均已完成。** 2026-12-27 13:00:47 至 18:33:41（北京时间），RSML-3 GPU 0 在 LEVIR-CD-256 上完成 198,000 次更新和 72 次验证。A0、A1、A2、A5 的末步 F1 分别为 92.0894%、91.8846%、91.3481%、91.4295%。[六指标与训练记录](docs/experiments/v1_quadtally/Run1_设计与执行记录.md#已完成组别)
 
 A5 比 A1 的末步混合格 F1 高 9.5540 个百分点，全图 F1 低 0.4551 个百分点。对同一份 A5 末步权重的探索性验证显示，直接读取位置分数时全图 F1 为 92.0008%，混合格 F1 为 67.3357%。[数量偏置、误差分层与 GPU 测速](docs/experiments/v1_quadtally/Run1_结果复盘.md) · [实验与科研规范](docs/experiments/README.md)
-
-## Run2-A 核心机制筛选
-
-RSML-3 物理 GPU 1 上的 A0、A1 已完成，A2、A5 在同一卡上并行训练。两组各自保存断点，最终筛选（`screen`）在四组完成、连续两次确认卡 1 空闲后启动。[训练版本和实时查询入口](docs/experiments/v1_quadtally/Run2-A_设计与执行记录.md#后台提交记录)
-
-[Run2-A](docs/experiments/v1_quadtally/Run2-A_设计与执行记录.md) 在 LEVIR-CD-256 上用种子 36 严格配对重训 A0、A1、A2、A5，每组 49,500 步。固定 A5 末步特征，同时比较位置直出、全局固定强度和格级门控。门控只用 fit 拟合，强度由 dev 选定。七路按末步全图 F1、混合格定位、两类纯格错误和同卡实测时延筛选。
 
 [队列与恢复](train_scripts/v1_quadtally/Run2-A/README.md) · [分阶段方案](docs/experiments/v1_quadtally/Run2_设计与执行记录.md) · [候选冻结](tools/README.md#候选冻结与最终评测) · [推理效率](docs/experiments/v1_quadtally/推理效率.md) · [Run1 版本归档](docs/已归档的想法和快照/README.md)
 

@@ -2,6 +2,8 @@
 
 [实验计划](Run2-A_plan.json) · [Run1 记录](Run1_设计与执行记录.md) · [队列入口](../../../train_scripts/v1_quadtally/Run2-A/queue.sh) · [读出拟合](../../../tools/run2a_readouts.py) · [判定规则](../../../tools/run2a_decision.py)
 
+**已完成。** [最佳与末步六指标、七路复盘](Run2-A_结果复盘.md) · [训练曲线与误差分解](Run2-A_机制筛选与配对分析.svg) · [Run2-B 实验方案](Run2-B_实验方案.md)
+
 ## 研究问题
 
 Run1 在同一份 A5 权重上关闭数量偏置后，全图 F1 提高，混合格 F1 下降。开启数量偏置时，混合格的定位收益以两类纯格错误增加为代价。A5 相对 A1 新增的纯格错误集中在真值轮廓两侧 1–2 像素内。
@@ -75,6 +77,12 @@ A0 于 21:51:38 完成并交接给 A1。A1 于 23:26:26 完成，A2 同秒启动
 
 并行期间调度进程 `2568363` 暂停派发，A2（`246665`）和 A5（`299125`）继续训练。监护进程 `299119` 在 A5 退出后恢复调度，队列核对两组产物，跳过完整组并按需续训。调度恢复前，状态文件中的 `task` 保留 A2，`parallel_task` 记录 A5，实际步数和完成时间以分组日志为准。
 
+### 完成记录
+
+共完成 198,000 步和 72 次验证。A2 在 2026-12-28 02:10:36 记录第 49,500 步，02:10:43 写入末步摘要。A5 于 02:17:10 到达末步，02:17:14 正常退出。监护进程恢复调度后，队列确认 A2 已完成并跳过已有完整产物的 A5。队列中的 A2 完成事件是调度恢复时间。
+
+02:18:14 至 02:19:20 完成七路筛选。从首组启动到筛选结束共 6 小时 49 分 08 秒。四候选均为 `revise_readout`。冻结阈值为 0.5，λ 和 α 在 dev 上均选为 0。验证结果见[原始报告](../../../outputs/v1_quadtally/Run2-A_screen_report.json)和[机制复盘](Run2-A_结果复盘.md)。以评测版本 `4805723a0852` 追加的[来源配对重采样](../../../outputs/v1_quadtally/Run2-A_source_pairs.json)使用原训练末步权重，单列为探索性分析。test 保持封存。
+
 使用训练时的物理目录查询及恢复，后续文档发布沿用此训练版本。
 
 ```bash
@@ -97,3 +105,4 @@ tail -n 2 outputs/v1_quadtally/Run2-A_logs/Run2-A_A{2,5}_LEVIR_seed36_strict.log
 | 各训练组配置、曲线与摘要 | `outputs/v1_quadtally/Run2-A_<组别>_LEVIR_seed36_strict/LEVIR-CD-256/` |
 | 冻结读出 | 检查点根目录下的 `v1_quadtally/Run2-A_A5_LEVIR_seed36_strict/LEVIR-CD-256/readouts.pth` |
 | 七路筛选报告 | `outputs/v1_quadtally/Run2-A_screen_report.json` |
+| 末步来源配对分析 | `outputs/v1_quadtally/Run2-A_source_pairs.json` |

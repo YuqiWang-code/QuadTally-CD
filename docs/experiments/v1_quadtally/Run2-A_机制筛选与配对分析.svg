@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="890" viewBox="0 0 1340 890" role="img" aria-labelledby="title desc">
+<title id="title">Run2-A 训练曲线、校正代价和原图配对分析</title>
+<desc id="desc">A1 的末步全图 F1 最高，A2 的混合格 F1 最高。相对位置直出，完整联合读出净减少 25,540 个混合格错误，增加 55,254 个纯格错误。右下图展示配对重采样区间。</desc>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#122C44">
+<rect x="0" y="0" width="1340" height="890" rx="0" fill="#F1F5F8"/>
+<text x="34" y="42" font-size="28" fill="#122C44" font-weight="700" text-anchor="start">Run2-A   /   全图精度与混合格定位的取舍</text>
+<text x="35" y="73" font-size="17" fill="#436078" font-weight="400" text-anchor="start">LEVIR-CD-256 验证集     ·     种子 36     ·     单视图     ·     固定阈值 0.5</text>
+<line x1="895" y1="51" x2="929" y2="51" stroke="#55667C" stroke-width="3"/>
+<circle cx="912" cy="51" r="4" fill="#55667C"/>
+<text x="939" y="57" font-size="18" fill="#55667C" font-weight="700" text-anchor="start">A0</text>
+<line x1="1001" y1="51" x2="1035" y2="51" stroke="#245CC0" stroke-width="3"/>
+<circle cx="1018" cy="51" r="4" fill="#245CC0"/>
+<text x="1045" y="57" font-size="18" fill="#245CC0" font-weight="700" text-anchor="start">A1</text>
+<line x1="1107" y1="51" x2="1141" y2="51" stroke="#098276" stroke-width="3"/>
+<circle cx="1124" cy="51" r="4" fill="#098276"/>
+<text x="1151" y="57" font-size="18" fill="#098276" font-weight="700" text-anchor="start">A2</text>
+<line x1="1213" y1="51" x2="1247" y2="51" stroke="#C1521E" stroke-width="3"/>
+<circle cx="1230" cy="51" r="4" fill="#C1521E"/>
+<text x="1257" y="57" font-size="18" fill="#C1521E" font-weight="700" text-anchor="start">A5</text>
+<rect x="24" y="98" width="636" height="344" rx="12" fill="white"/>
+<rect x="24" y="460" width="636" height="372" rx="12" fill="white"/>
+<rect x="680" y="98" width="636" height="344" rx="12" fill="white"/>
+<rect x="680" y="460" width="636" height="372" rx="12" fill="white"/>
+<text x="55" y="137" font-size="21" fill="#122C44" font-weight="700" text-anchor="start">A    全图 F1  ·  后半程 10 次验证</text>
+<line x1="93" y1="376" x2="617" y2="376" stroke="#DAE4EC" stroke-width="1"/>
+<text x="83" y="381" font-size="15" fill="#436078" font-weight="400" text-anchor="end">91.1</text>
+<line x1="93" y1="336.2" x2="617" y2="336.2" stroke="#DAE4EC" stroke-width="1"/>
+<text x="83" y="341.2" font-size="15" fill="#436078" font-weight="400" text-anchor="end">91.3</text>
+<line x1="93" y1="296.4" x2="617" y2="296.4" stroke="#DAE4EC" stroke-width="1"/>
+<text x="83" y="301.4" font-size="15" fill="#436078" font-weight="400" text-anchor="end">91.5</text>
+<line x1="93" y1="256.6" x2="617" y2="256.6" stroke="#DAE4EC" stroke-width="1"/>
+<text x="83" y="261.6" font-size="15" fill="#436078" font-weight="400" text-anchor="end">91.7</text>
+<line x1="93" y1="216.8" x2="617" y2="216.8" stroke="#DAE4EC" stroke-width="1"/>
+<text x="83" y="221.8" font-size="15" fill="#436078" font-weight="400" text-anchor="end">91.9</text>
+<line x1="93" y1="177" x2="617" y2="177" stroke="#DAE4EC" stroke-width="1"/>
+<text x="83" y="182" font-size="15" fill="#436078" font-weight="400" text-anchor="end">92.1</text>
+<text x="68" y="164" font-size="14" fill="#60778A" font-weight="400" text-anchor="start">%</text>
+<line x1="93" y1="376" x2="93" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="93" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">24,750</text>
+<line x1="209.4" y1="376" x2="209.4" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="209.4" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">30,250</text>
+<line x1="325.9" y1="376" x2="325.9" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="325.9" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">35,750</text>
+<line x1="442.3" y1="376" x2="442.3" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="442.3" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">41,250</text>
+<line x1="617" y1="376" x2="617" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="617" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">49,500</text>
+<text x="617" y="428" font-size="15" fill="#60778A" font-weight="400" text-anchor="end">训练步数</text>
+<polyline points="93,235.4 151.2,254.4 209.4,280.5 267.7,269.9 325.9,238.4 384.1,263.8 442.3,288.1 500.6,251 558.8,216 617,254" stroke="#55667C" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="93" cy="235.4" r="3.4" fill="#55667C"/>
+<circle cx="151.2" cy="254.4" r="3.4" fill="#55667C"/>
+<circle cx="209.4" cy="280.5" r="3.4" fill="#55667C"/>
+<circle cx="267.7" cy="269.9" r="3.4" fill="#55667C"/>
+<circle cx="325.9" cy="238.4" r="3.4" fill="#55667C"/>
+<circle cx="384.1" cy="263.8" r="3.4" fill="#55667C"/>
+<circle cx="442.3" cy="288.1" r="3.4" fill="#55667C"/>
+<circle cx="500.6" cy="251" r="3.4" fill="#55667C"/>
+<circle cx="558.8" cy="216" r="3.4" fill="#55667C"/>
+<circle cx="617" cy="254" r="3.4" fill="#55667C"/>
+<polyline points="93,241.5 151.2,263 209.4,257.9 267.7,218.9 325.9,214 384.1,225.8 442.3,224.3 500.6,206.6 558.8,205 617,207.3" stroke="#245CC0" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="93" cy="241.5" r="3.4" fill="#245CC0"/>
+<circle cx="151.2" cy="263" r="3.4" fill="#245CC0"/>
+<circle cx="209.4" cy="257.9" r="3.4" fill="#245CC0"/>
+<circle cx="267.7" cy="218.9" r="3.4" fill="#245CC0"/>
+<circle cx="325.9" cy="214" r="3.4" fill="#245CC0"/>
+<circle cx="384.1" cy="225.8" r="3.4" fill="#245CC0"/>
+<circle cx="442.3" cy="224.3" r="3.4" fill="#245CC0"/>
+<circle cx="500.6" cy="206.6" r="3.4" fill="#245CC0"/>
+<circle cx="558.8" cy="205" r="3.4" fill="#245CC0"/>
+<circle cx="617" cy="207.3" r="3.4" fill="#245CC0"/>
+<polyline points="93,302 151.2,333.4 209.4,335.2 267.7,317.7 325.9,331.2 384.1,321.3 442.3,325 500.6,324.7 558.8,318.2 617,319.3" stroke="#098276" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="93" cy="302" r="3.4" fill="#098276"/>
+<circle cx="151.2" cy="333.4" r="3.4" fill="#098276"/>
+<circle cx="209.4" cy="335.2" r="3.4" fill="#098276"/>
+<circle cx="267.7" cy="317.7" r="3.4" fill="#098276"/>
+<circle cx="325.9" cy="331.2" r="3.4" fill="#098276"/>
+<circle cx="384.1" cy="321.3" r="3.4" fill="#098276"/>
+<circle cx="442.3" cy="325" r="3.4" fill="#098276"/>
+<circle cx="500.6" cy="324.7" r="3.4" fill="#098276"/>
+<circle cx="558.8" cy="318.2" r="3.4" fill="#098276"/>
+<circle cx="617" cy="319.3" r="3.4" fill="#098276"/>
+<polyline points="93,306.9 151.2,323.9 209.4,335.2 267.7,301.8 325.9,324.5 384.1,309 442.3,300 500.6,304.3 558.8,297.3 617,305.6" stroke="#C1521E" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="93" cy="306.9" r="3.4" fill="#C1521E"/>
+<circle cx="151.2" cy="323.9" r="3.4" fill="#C1521E"/>
+<circle cx="209.4" cy="335.2" r="3.4" fill="#C1521E"/>
+<circle cx="267.7" cy="301.8" r="3.4" fill="#C1521E"/>
+<circle cx="325.9" cy="324.5" r="3.4" fill="#C1521E"/>
+<circle cx="384.1" cy="309" r="3.4" fill="#C1521E"/>
+<circle cx="442.3" cy="300" r="3.4" fill="#C1521E"/>
+<circle cx="500.6" cy="304.3" r="3.4" fill="#C1521E"/>
+<circle cx="558.8" cy="297.3" r="3.4" fill="#C1521E"/>
+<circle cx="617" cy="305.6" r="3.4" fill="#C1521E"/>
+<text x="704" y="137" font-size="21" fill="#122C44" font-weight="700" text-anchor="start">B    混合格 F1  ·  全部 18 次验证</text>
+<line x1="742" y1="376" x2="1266" y2="376" stroke="#DAE4EC" stroke-width="1"/>
+<text x="732" y="381" font-size="15" fill="#436078" font-weight="400" text-anchor="end">52</text>
+<line x1="742" y1="326.3" x2="1266" y2="326.3" stroke="#DAE4EC" stroke-width="1"/>
+<text x="732" y="331.3" font-size="15" fill="#436078" font-weight="400" text-anchor="end">58</text>
+<line x1="742" y1="276.5" x2="1266" y2="276.5" stroke="#DAE4EC" stroke-width="1"/>
+<text x="732" y="281.5" font-size="15" fill="#436078" font-weight="400" text-anchor="end">64</text>
+<line x1="742" y1="226.8" x2="1266" y2="226.8" stroke="#DAE4EC" stroke-width="1"/>
+<text x="732" y="231.8" font-size="15" fill="#436078" font-weight="400" text-anchor="end">70</text>
+<line x1="742" y1="177" x2="1266" y2="177" stroke="#DAE4EC" stroke-width="1"/>
+<text x="732" y="182" font-size="15" fill="#436078" font-weight="400" text-anchor="end">76</text>
+<text x="717" y="164" font-size="14" fill="#60778A" font-weight="400" text-anchor="start">%</text>
+<line x1="742" y1="376" x2="742" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="742" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">2,750</text>
+<line x1="834.5" y1="376" x2="834.5" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="834.5" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">11,000</text>
+<line x1="957.8" y1="376" x2="957.8" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="957.8" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">22,000</text>
+<line x1="1081.1" y1="376" x2="1081.1" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="1081.1" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">33,000</text>
+<line x1="1173.5" y1="376" x2="1173.5" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="1173.5" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">41,250</text>
+<line x1="1266" y1="376" x2="1266" y2="382" stroke="#60778A" stroke-width="1"/>
+<text x="1266" y="402" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">49,500</text>
+<line x1="822.2" y1="177" x2="822.2" y2="376" stroke="#8797A3" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="830.2" y="197" font-size="15" fill="#60778A" font-weight="400" text-anchor="start">9,901 步起增加混合格监督</text>
+<text x="1266" y="428" font-size="15" fill="#60778A" font-weight="400" text-anchor="end">训练步数</text>
+<polyline points="742,276.8 772.8,283.3 803.6,275.5 834.5,280.7 865.3,276.3 896.1,267.8 926.9,273.1 957.8,278 988.6,272.1 1019.4,276.7 1050.2,279.2 1081.1,266.5 1111.9,266.9 1142.7,271.6 1173.5,262 1204.4,268.9 1235.2,269.5 1266,267.8" stroke="#55667C" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="742" cy="276.8" r="3.4" fill="#55667C"/>
+<circle cx="772.8" cy="283.3" r="3.4" fill="#55667C"/>
+<circle cx="803.6" cy="275.5" r="3.4" fill="#55667C"/>
+<circle cx="834.5" cy="280.7" r="3.4" fill="#55667C"/>
+<circle cx="865.3" cy="276.3" r="3.4" fill="#55667C"/>
+<circle cx="896.1" cy="267.8" r="3.4" fill="#55667C"/>
+<circle cx="926.9" cy="273.1" r="3.4" fill="#55667C"/>
+<circle cx="957.8" cy="278" r="3.4" fill="#55667C"/>
+<circle cx="988.6" cy="272.1" r="3.4" fill="#55667C"/>
+<circle cx="1019.4" cy="276.7" r="3.4" fill="#55667C"/>
+<circle cx="1050.2" cy="279.2" r="3.4" fill="#55667C"/>
+<circle cx="1081.1" cy="266.5" r="3.4" fill="#55667C"/>
+<circle cx="1111.9" cy="266.9" r="3.4" fill="#55667C"/>
+<circle cx="1142.7" cy="271.6" r="3.4" fill="#55667C"/>
+<circle cx="1173.5" cy="262" r="3.4" fill="#55667C"/>
+<circle cx="1204.4" cy="268.9" r="3.4" fill="#55667C"/>
+<circle cx="1235.2" cy="269.5" r="3.4" fill="#55667C"/>
+<circle cx="1266" cy="267.8" r="3.4" fill="#55667C"/>
+<polyline points="742,300.3 772.8,297 803.6,280.5 834.5,280.5 865.3,288.2 896.1,273.6 926.9,279.2 957.8,285.4 988.6,277.6 1019.4,280.7 1050.2,274.6 1081.1,267.9 1111.9,274.2 1142.7,279.3 1173.5,273.9 1204.4,278.8 1235.2,276 1266,274.9" stroke="#245CC0" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="742" cy="300.3" r="3.4" fill="#245CC0"/>
+<circle cx="772.8" cy="297" r="3.4" fill="#245CC0"/>
+<circle cx="803.6" cy="280.5" r="3.4" fill="#245CC0"/>
+<circle cx="834.5" cy="280.5" r="3.4" fill="#245CC0"/>
+<circle cx="865.3" cy="288.2" r="3.4" fill="#245CC0"/>
+<circle cx="896.1" cy="273.6" r="3.4" fill="#245CC0"/>
+<circle cx="926.9" cy="279.2" r="3.4" fill="#245CC0"/>
+<circle cx="957.8" cy="285.4" r="3.4" fill="#245CC0"/>
+<circle cx="988.6" cy="277.6" r="3.4" fill="#245CC0"/>
+<circle cx="1019.4" cy="280.7" r="3.4" fill="#245CC0"/>
+<circle cx="1050.2" cy="274.6" r="3.4" fill="#245CC0"/>
+<circle cx="1081.1" cy="267.9" r="3.4" fill="#245CC0"/>
+<circle cx="1111.9" cy="274.2" r="3.4" fill="#245CC0"/>
+<circle cx="1142.7" cy="279.3" r="3.4" fill="#245CC0"/>
+<circle cx="1173.5" cy="273.9" r="3.4" fill="#245CC0"/>
+<circle cx="1204.4" cy="278.8" r="3.4" fill="#245CC0"/>
+<circle cx="1235.2" cy="276" r="3.4" fill="#245CC0"/>
+<circle cx="1266" cy="274.9" r="3.4" fill="#245CC0"/>
+<polyline points="742,341.2 772.8,340.3 803.6,316.9 834.5,266.2 865.3,248.1 896.1,229.9 926.9,221.2 957.8,218.4 988.6,212.7 1019.4,206.3 1050.2,204.2 1081.1,200.2 1111.9,198.4 1142.7,199.6 1173.5,196.2 1204.4,197.6 1235.2,197 1266,196.5" stroke="#098276" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="742" cy="341.2" r="3.4" fill="#098276"/>
+<circle cx="772.8" cy="340.3" r="3.4" fill="#098276"/>
+<circle cx="803.6" cy="316.9" r="3.4" fill="#098276"/>
+<circle cx="834.5" cy="266.2" r="3.4" fill="#098276"/>
+<circle cx="865.3" cy="248.1" r="3.4" fill="#098276"/>
+<circle cx="896.1" cy="229.9" r="3.4" fill="#098276"/>
+<circle cx="926.9" cy="221.2" r="3.4" fill="#098276"/>
+<circle cx="957.8" cy="218.4" r="3.4" fill="#098276"/>
+<circle cx="988.6" cy="212.7" r="3.4" fill="#098276"/>
+<circle cx="1019.4" cy="206.3" r="3.4" fill="#098276"/>
+<circle cx="1050.2" cy="204.2" r="3.4" fill="#098276"/>
+<circle cx="1081.1" cy="200.2" r="3.4" fill="#098276"/>
+<circle cx="1111.9" cy="198.4" r="3.4" fill="#098276"/>
+<circle cx="1142.7" cy="199.6" r="3.4" fill="#098276"/>
+<circle cx="1173.5" cy="196.2" r="3.4" fill="#098276"/>
+<circle cx="1204.4" cy="197.6" r="3.4" fill="#098276"/>
+<circle cx="1235.2" cy="197" r="3.4" fill="#098276"/>
+<circle cx="1266" cy="196.5" r="3.4" fill="#098276"/>
+<polyline points="742,351.7 772.8,360.9 803.6,338.4 834.5,281.7 865.3,258.8 896.1,236 926.9,224.5 957.8,221.7 988.6,215.3 1019.4,209.9 1050.2,209 1081.1,204.3 1111.9,200.9 1142.7,204.5 1173.5,200.4 1204.4,202.1 1235.2,200.5 1266,200.2" stroke="#C1521E" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="742" cy="351.7" r="3.4" fill="#C1521E"/>
+<circle cx="772.8" cy="360.9" r="3.4" fill="#C1521E"/>
+<circle cx="803.6" cy="338.4" r="3.4" fill="#C1521E"/>
+<circle cx="834.5" cy="281.7" r="3.4" fill="#C1521E"/>
+<circle cx="865.3" cy="258.8" r="3.4" fill="#C1521E"/>
+<circle cx="896.1" cy="236" r="3.4" fill="#C1521E"/>
+<circle cx="926.9" cy="224.5" r="3.4" fill="#C1521E"/>
+<circle cx="957.8" cy="221.7" r="3.4" fill="#C1521E"/>
+<circle cx="988.6" cy="215.3" r="3.4" fill="#C1521E"/>
+<circle cx="1019.4" cy="209.9" r="3.4" fill="#C1521E"/>
+<circle cx="1050.2" cy="209" r="3.4" fill="#C1521E"/>
+<circle cx="1081.1" cy="204.3" r="3.4" fill="#C1521E"/>
+<circle cx="1111.9" cy="200.9" r="3.4" fill="#C1521E"/>
+<circle cx="1142.7" cy="204.5" r="3.4" fill="#C1521E"/>
+<circle cx="1173.5" cy="200.4" r="3.4" fill="#C1521E"/>
+<circle cx="1204.4" cy="202.1" r="3.4" fill="#C1521E"/>
+<circle cx="1235.2" cy="200.5" r="3.4" fill="#C1521E"/>
+<circle cx="1266" cy="200.2" r="3.4" fill="#C1521E"/>
+<text x="52" y="500" font-size="21" fill="#122C44" font-weight="700" text-anchor="start">C    同一权重开启数量偏置后，净改对多少像素？</text>
+<text x="52" y="531" font-size="16" fill="#436078" font-weight="400" text-anchor="start">完整 A5 相对 A5-β0，按每格真实变化像素数 K 划分</text>
+<line x1="426" y1="545" x2="426" y2="768" stroke="#B5C5D3" stroke-width="1.5"/>
+<text x="56" y="575" font-size="17" fill="#436078" font-weight="600" text-anchor="start">K = 0</text>
+<rect x="201.2572" y="558" width="224.7428" height="22" rx="3" fill="#BA4825"/>
+<text x="191.2572" y="575" font-size="17" fill="#BA4825" font-weight="700" text-anchor="end">−38,092</text>
+<text x="56" y="618" font-size="17" fill="#436078" font-weight="600" text-anchor="start">K = 1</text>
+<rect x="426" y="601" width="30.886499999999998" height="22" rx="3" fill="#0C8172"/>
+<text x="466.8865" y="618" font-size="17" fill="#0C8172" font-weight="700" text-anchor="start">+5,235</text>
+<text x="56" y="661" font-size="17" fill="#436078" font-weight="600" text-anchor="start">K = 2</text>
+<rect x="426" y="644" width="95.0431" height="22" rx="3" fill="#0C8172"/>
+<text x="531.0431" y="661" font-size="17" fill="#0C8172" font-weight="700" text-anchor="start">+16,109</text>
+<text x="56" y="704" font-size="17" fill="#436078" font-weight="600" text-anchor="start">K = 3</text>
+<rect x="426" y="687" width="24.7564" height="22" rx="3" fill="#0C8172"/>
+<text x="460.7564" y="704" font-size="17" fill="#0C8172" font-weight="700" text-anchor="start">+4,196</text>
+<text x="56" y="747" font-size="17" fill="#436078" font-weight="600" text-anchor="start">K = 4</text>
+<rect x="324.7442" y="730" width="101.2558" height="22" rx="3" fill="#BA4825"/>
+<text x="314.7442" y="747" font-size="17" fill="#BA4825" font-weight="700" text-anchor="end">−17,162</text>
+<text x="52" y="804" font-size="17" fill="#0C8172" font-weight="700" text-anchor="start">混合格  +25,540</text>
+<text x="248" y="804" font-size="17" fill="#BA4825" font-weight="700" text-anchor="start">纯格  −55,254</text>
+<text x="441" y="804" font-size="17" fill="#122C44" font-weight="700" text-anchor="start">合计  −29,714</text>
+<text x="710" y="500" font-size="21" fill="#122C44" font-weight="700" text-anchor="start">D    末步全图 F1 的配对差值</text>
+<text x="710" y="531" font-size="16" fill="#436078" font-weight="400" text-anchor="start">按 64 对原图配对重采样，横线为 95% 百分位区间（百分点）</text>
+<line x1="917.8" y1="546" x2="917.8" y2="777" stroke="#DAE4EC" stroke-width="1"/>
+<text x="917.8" y="803" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">-0.6</text>
+<line x1="984.4" y1="546" x2="984.4" y2="777" stroke="#DAE4EC" stroke-width="1"/>
+<text x="984.4" y="803" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">-0.3</text>
+<line x1="1051" y1="546" x2="1051" y2="777" stroke="#7A8FA3" stroke-width="1.8"/>
+<text x="1051" y="803" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">0</text>
+<line x1="1117.6" y1="546" x2="1117.6" y2="777" stroke="#DAE4EC" stroke-width="1"/>
+<text x="1117.6" y="803" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">+0.3</text>
+<line x1="1184.2" y1="546" x2="1184.2" y2="777" stroke="#DAE4EC" stroke-width="1"/>
+<text x="1184.2" y="803" font-size="15" fill="#436078" font-weight="400" text-anchor="middle">+0.6</text>
+<text x="710" y="570" font-size="16" fill="#122C44" font-weight="600" text-anchor="start">A1 − A0</text>
+<line x1="1045.9" y1="564" x2="1189.2" y2="564" stroke="#245CC0" stroke-width="2.8"/>
+<line x1="1045.9" y1="559" x2="1045.9" y2="569" stroke="#245CC0" stroke-width="2"/>
+<line x1="1189.2" y1="559" x2="1189.2" y2="569" stroke="#245CC0" stroke-width="2"/>
+<circle cx="1103.1" cy="564" r="5.3" fill="#245CC0"/>
+<text x="1291" y="570" font-size="16" fill="#245CC0" font-weight="600" text-anchor="end">+0.2346</text>
+<text x="710" y="609" font-size="16" fill="#122C44" font-weight="600" text-anchor="start">A2 − A1</text>
+<line x1="896.6" y1="603" x2="954.6" y2="603" stroke="#098276" stroke-width="2.8"/>
+<line x1="896.6" y1="598" x2="896.6" y2="608" stroke="#098276" stroke-width="2"/>
+<line x1="954.6" y1="598" x2="954.6" y2="608" stroke="#098276" stroke-width="2"/>
+<circle cx="926" cy="603" r="5.3" fill="#098276"/>
+<text x="1291" y="609" font-size="16" fill="#098276" font-weight="600" text-anchor="end">-0.5628</text>
+<text x="710" y="648" font-size="16" fill="#122C44" font-weight="600" text-anchor="start">A5 − A2</text>
+<line x1="1048.9" y1="642" x2="1086.1" y2="642" stroke="#C1521E" stroke-width="2.8"/>
+<line x1="1048.9" y1="637" x2="1048.9" y2="647" stroke="#C1521E" stroke-width="2"/>
+<line x1="1086.1" y1="637" x2="1086.1" y2="647" stroke="#C1521E" stroke-width="2"/>
+<circle cx="1066.3" cy="642" r="5.3" fill="#C1521E"/>
+<text x="1291" y="648" font-size="16" fill="#C1521E" font-weight="600" text-anchor="end">+0.0691</text>
+<text x="710" y="687" font-size="16" fill="#122C44" font-weight="600" text-anchor="start">A5 − A5-β0</text>
+<line x1="931.8" y1="681" x2="953.6" y2="681" stroke="#C1521E" stroke-width="2.8"/>
+<line x1="931.8" y1="676" x2="931.8" y2="686" stroke="#C1521E" stroke-width="2"/>
+<line x1="953.6" y1="676" x2="953.6" y2="686" stroke="#C1521E" stroke-width="2"/>
+<circle cx="941.8" cy="681" r="5.3" fill="#C1521E"/>
+<text x="1291" y="687" font-size="16" fill="#C1521E" font-weight="600" text-anchor="end">-0.4920</text>
+<text x="710" y="726" font-size="16" fill="#122C44" font-weight="600" text-anchor="start">A5-β0 − A1</text>
+<line x1="1024" y1="720" x2="1075.4" y2="720" stroke="#6B4AAC" stroke-width="2.8"/>
+<line x1="1024" y1="715" x2="1024" y2="725" stroke="#6B4AAC" stroke-width="2"/>
+<line x1="1075.4" y1="715" x2="1075.4" y2="725" stroke="#6B4AAC" stroke-width="2"/>
+<circle cx="1050.6" cy="720" r="5.3" fill="#6B4AAC"/>
+<text x="1291" y="726" font-size="16" fill="#6B4AAC" font-weight="600" text-anchor="end">-0.0018</text>
+<text x="710" y="765" font-size="16" fill="#122C44" font-weight="600" text-anchor="start">A5-β0 − A2</text>
+<line x1="1155.2" y1="759" x2="1196.4" y2="759" stroke="#6B4AAC" stroke-width="2.8"/>
+<line x1="1155.2" y1="754" x2="1155.2" y2="764" stroke="#6B4AAC" stroke-width="2"/>
+<line x1="1196.4" y1="754" x2="1196.4" y2="764" stroke="#6B4AAC" stroke-width="2"/>
+<circle cx="1175.6" cy="759" r="5.3" fill="#6B4AAC"/>
+<text x="1291" y="765" font-size="16" fill="#6B4AAC" font-weight="600" text-anchor="end">+0.5611</text>
+<text x="32" y="864" font-size="17" fill="#436078" font-weight="400" text-anchor="start">末步为第 49,500 步。强度与门控均在开发集选到 0，部署输出与 A5-β0 一致。配对区间只反映验证来源差异。</text>
+</g></svg>
