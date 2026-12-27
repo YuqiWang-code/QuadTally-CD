@@ -6,7 +6,7 @@ if [[ "$GPU" != 1 ]]; then
     exit 2
 fi
 source "$(dirname "$0")/../../common.sh"
-# Only a worker launched after the idle checks can see the selected GPU.
+# The queue exposes physical GPU 1 by UUID to each worker.
 export CUDA_VISIBLE_DEVICES=""
 plan=docs/experiments/v1_quadtally/Run2-A_plan.json
 queue=("$PYTHON" -m tools.queue_run --plan "$plan" --gpu 1

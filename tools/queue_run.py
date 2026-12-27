@@ -150,13 +150,15 @@ class Queue:
                                     stdout=log, stderr=subprocess.STDOUT, pass_fds=self.lock_fds)
             return result.returncode
 
-    def wait_for_gpu(self, task):
-        # A shared GPU can appear free between two jobs of another queue.
+    def prepare_gpu(self, task):
+        """Run2-A shares the card for training and measures latency on an idle card."""
         idle_samples = 0
         while True:
             if self.screening:
                 usage = gpu_usage(self.gpu)
                 self.context["gpu_uuid"] = usage.pop("gpu_uuid")
+                if task != "screen":
+                    return usage
                 idle = not usage["compute_processes"] and usage["utilization_pct"] <= 5
             else:
                 usage = {"free_mib": free_memory(self.gpu)}
@@ -164,7 +166,7 @@ class Queue:
             available = idle and usage["free_mib"] >= self.plan["min_free_mib"]
             idle_samples = idle_samples + 1 if available else 0
             if idle_samples >= (2 if self.screening else 1):
-                return
+                return usage
             usage["idle_samples"] = idle_samples
             self.record("waiting", task, **usage)
             time.sleep(self.args.poll_seconds)
@@ -191,8 +193,8 @@ class Queue:
                     if progress not in ("pending", "resume"):
                         raise RuntimeError(f"{task}: {progress}")
                     for attempt in (1, 2):
-                        self.wait_for_gpu(task)
-                        self.record("running", task, attempt=attempt, start=progress)
+                        usage = self.prepare_gpu(task)
+                        self.record("running", task, attempt=attempt, start=progress, **usage)
                         rc = self.launch(task, self.command(arm, seed))
                         progress = self.progress(arm, seed, rel)
                         if progress == "completed":
@@ -210,7 +212,7 @@ class Queue:
                         return
                     if status != "pending":
                         raise RuntimeError(f"screen: {status}")
-                    self.wait_for_gpu(task)
+                    self.prepare_gpu(task)
                 self.record("running", task)
                 rc = self.launch(task, self.summarize())
                 if rc or (self.screening and self.screen_progress() != "completed"):

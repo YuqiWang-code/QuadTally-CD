@@ -155,7 +155,7 @@ def test_run2a_is_pinned_even_in_preview(tmp_path, screening, capsys):
     assert not (tmp_path / "out").exists()
 
 
-def test_run2a_waits_for_two_idle_samples_and_resumes_screen(tmp_path, screening, monkeypatch):
+def test_run2a_shares_gpu_for_training_waits_only_for_screen_and_resumes(tmp_path, screening, monkeypatch):
     plan, args = screening
     for arm in plan["variants"][:-1]:
         store(tmp_path, plan, arm, 36, plan["steps"])
@@ -163,8 +163,8 @@ def test_run2a_waits_for_two_idle_samples_and_resumes_screen(tmp_path, screening
     report = root / "Run2-A_screen_report.json"
     status = root / "Run2-A_queue_state.json"
     idle = (30000, 0, "")
-    readings = iter([idle, (30000, 0, "789\n"), idle, (30000, 60, ""), (1200, 0, ""),
-                     idle, idle, idle, idle, idle, idle])
+    readings = iter([(21000, 80, "789\n"), idle, (30000, 0, "789\n"), idle, (30000, 60, ""),
+                     (1200, 0, ""), idle, idle, idle, idle])
     calls, sleeps = [], []
 
     def smi(cmd, **kwargs):
@@ -180,6 +180,10 @@ def test_run2a_waits_for_two_idle_samples_and_resumes_screen(tmp_path, screening
         assert cmd[cmd.index("--device") + 1] == "cuda"
         calls.append(cmd[2])
         if cmd[2] == "models.train":
+            assert not sleeps
+            state = json.loads(status.read_text())
+            assert state["compute_processes"] == 1 and state["utilization_pct"] == 80
+            assert state["free_mib"] == 21000 and state["status"] == "running"
             assert cmd[cmd.index("--variant") + 1] == "a5"
             store(tmp_path, plan, "a5", 36, plan["steps"])
             return SimpleNamespace(returncode=0)
@@ -197,13 +201,13 @@ def test_run2a_waits_for_two_idle_samples_and_resumes_screen(tmp_path, screening
     with pytest.raises(RuntimeError, match="screen exit=8"):
         queue_run.main(args)
     assert json.loads(status.read_text())["status"] == "failed"
-    assert sleeps == [60] * 7
+    assert sleeps == [60] * 6
     queue_run.main(args)
     queue_run.main(args)
     result = json.loads(status.read_text())
     assert result["status"] == "completed" and result["skipped"] and result["gpu"] == 1
     assert calls == ["models.train", "tools.screen_run2a", "tools.screen_run2a"]
-    assert sleeps == [60] * 8
+    assert sleeps == [60] * 7
     save_json(report, {"status": "completed", "plan": plan, "code_commit": "other"})
     with pytest.raises(RuntimeError, match="report-mismatch"):
         queue_run.main(args)
