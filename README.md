@@ -14,6 +14,8 @@ A5 比 A1 的末步混合格 F1 高 9.5540 个百分点，全图 F1 低 0.4551 �
 
 ## Run2-A 核心机制筛选
 
+2026-12-27 19:14:14（北京时间）已将队列提交至 RSML-3。初始状态为等待物理 GPU 1 空闲。[训练版本和实时查询入口](docs/experiments/v1_quadtally/Run2-A_设计与执行记录.md#后台提交记录)
+
 [Run2-A](docs/experiments/v1_quadtally/Run2-A_设计与执行记录.md) 在 LEVIR-CD-256 上用种子 36 严格配对重训 A0、A1、A2、A5，每组 49,500 步。固定 A5 末步特征，同时比较位置直出、全局固定强度和格级门控。门控只用 fit 拟合，强度由 dev 选定。七路按末步全图 F1、混合格定位、两类纯格错误和同卡实测时延筛选。仅使用 RSML-3 物理 GPU 1。
 
 [队列与恢复](train_scripts/v1_quadtally/Run2-A/README.md) · [分阶段方案](docs/experiments/v1_quadtally/Run2_设计与执行记录.md) · [候选冻结](tools/README.md#候选冻结与最终评测) · [推理效率](docs/experiments/v1_quadtally/推理效率.md) · [Run1 版本归档](docs/已归档的想法和快照/README.md)
