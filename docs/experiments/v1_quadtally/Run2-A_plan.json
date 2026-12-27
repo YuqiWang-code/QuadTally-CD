@@ -1,0 +1,55 @@
+{
+  "version": "v1_quadtally",
+  "run": "Run2-A",
+  "approved": true,
+  "variants": [
+    "a0",
+    "a1",
+    "a2",
+    "a5"
+  ],
+  "dataset": "LEVIR-CD-256",
+  "seeds": [
+    36
+  ],
+  "partition": "source80",
+  "paired_init": true,
+  "deterministic": true,
+  "batch_size": 8,
+  "steps": 49500,
+  "warmup": 2475,
+  "eval_every": 2750,
+  "save_every": 500,
+  "lr": 0.0005,
+  "weight_decay": 0.0002,
+  "mixed_after": 9900,
+  "threshold": 0.5,
+  "gpu": 1,
+  "min_free_mib": 24000,
+  "readouts": {
+    "strengths": [
+      0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1
+    ],
+    "gate_l2": 0.001,
+    "gate_max_iter": 50
+  },
+  "benchmark": {
+    "size": 256,
+    "warmup": 50,
+    "runs": 300
+  },
+  "gates": {
+    "baseline_f1_floor_pp": -0.3,
+    "min_p50_reduction_pct": 15,
+    "blend_f1_floor_pp": -0.1,
+    "blend_min_mixed_gain_pp": 1
+  }
+}

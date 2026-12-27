@@ -12,9 +12,11 @@
 | `python -m tools.calibrate --checkpoint … --output …` | 用 A5 的训练留出图拟合 A5-17 |
 | `python -m tools.diagnose_v1 --checkpoint … --reference-a2 … --output …` | A5-17 与同种子 A2 在验证集三档同召回下的 H 诊断 |
 | `python -m tools.summarize_v1_val` | 汇总四组完整 Run1 结果 |
-| `python -m tools.queue_run --dry-run` | 查看 Run2 计划与每组断点状态，支持多个独立预算 |
+| `bash train_scripts/v1_quadtally/Run2-A/queue.sh --status` | 查看 Run2-A 队列、卡 1 和断点状态，使用原训练发布目录 |
+| `python -m tools.queue_run --plan docs/experiments/v1_quadtally/Run2-A_plan.json --dry-run` | 预览四组训练及自动筛选 |
+| [screen_run2a.py](screen_run2a.py) | 队列在四组训练结束后拟合并锁定读出，比较七路验证与实测延迟，生成判定 |
 | `python -m tools.summarize --plan docs/experiments/v1_quadtally/Run2_plan.json --dry-run` | 预览严格配对差值与判定，去掉 dry-run 落盘 |
-| `python -m tools.benchmark --variant a5 --output .tmp/a5.json` | 本地结构测速，正式 GPU 交错计时见 [Run2](../train_scripts/v1_quadtally/Run2/README.md) |
+| `python -m tools.benchmark --variant a5 --output .tmp/a5.json` | 本地结构测速，正式 GPU 交错计时见 [Run2-A](../train_scripts/v1_quadtally/Run2-A/README.md) |
 | `python tools/collect_metrics.py --dry-run` | 预览正式记录，去掉 `--dry-run` 更新指标表 |
 | `python tools/build_snapshot.py --version v1.0-Run1 --run Run1 --revision f3233ea` | 按训练版本及已提交的完整摘要归档 |
 

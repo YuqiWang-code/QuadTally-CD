@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-from models.experiment import ROOT, code_commit, plan_seeds, run_path, save_json
+from models.experiment import ROOT, code_commit, plan_seeds, run_path, save_json, training_spec
 
 
 def now():
@@ -39,10 +39,24 @@ def free_memory(gpu):
     return int(result.strip())
 
 
+def gpu_usage(gpu):
+    """Query the physical card before exposing its UUID to a worker."""
+    smi = ["nvidia-smi", "-i", str(gpu), "--format=csv,noheader,nounits"]
+    line = subprocess.check_output([*smi, "--query-gpu=uuid,memory.free,utilization.gpu"], text=True)
+    uuid, free, utilization = line.strip().split(",")
+    jobs = subprocess.check_output([*smi, "--query-compute-apps=pid"], text=True)
+    return {"gpu_uuid": uuid, "free_mib": int(free), "utilization_pct": int(utilization),
+            "compute_processes": len(jobs.strip().splitlines())}
+
+
 class Queue:
     def __init__(self, args):
         self.args = args
         self.plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        self.screening = self.plan["run"] == "Run2-A"
+        self.gpu = self.plan.get("gpu", 0) if args.gpu is None else args.gpu
+        if self.screening and (self.gpu != 1 or self.plan.get("gpu") != 1):
+            raise ValueError("Run2-A requires physical GPU 1")
         self.revision = code_commit()
         self.root = args.output_root / self.plan["version"]
         self.logs = self.root / (self.plan["run"] + "_logs")
@@ -57,7 +71,6 @@ class Queue:
         config = out / "config.json"
         summary = out / "summary.json"
         if config.is_file():
-            from models.resume import training_spec
             expected = training_spec(self.plan, arm, self.plan["dataset"], seed)
             saved = json.loads(config.read_text(encoding="utf-8"))
             if saved.get("code_commit") != self.revision:
@@ -87,12 +100,27 @@ class Queue:
                 "--checkpoint-root", str(a.checkpoint_root)]
 
     def summarize(self):
+        if self.screening:
+            return [sys.executable, "-m", "tools.screen_run2a", "--plan", str(self.args.plan),
+                    "--outputs", str(self.args.output_root), "--checkpoints", str(self.args.checkpoint_root),
+                    "--data-root", str(self.args.data_root), "--device", "cuda"]
         return [sys.executable, "-m", "tools.summarize", "--plan", str(self.args.plan),
                 "--outputs", str(self.args.output_root)]
 
+    def screen_progress(self):
+        path = self.root / "Run2-A_screen_report.json"
+        if not path.is_file():
+            return "pending"
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report.get("status") != "completed":
+            return "pending"
+        if report.get("code_commit") != self.revision or report.get("plan") != self.plan:
+            return "report-mismatch"
+        return "completed"
+
     def preview(self):
         print(f"{self.plan['run']} approved={self.plan.get('approved', False)} "
-              f"gpu={self.args.gpu} tasks={len(self.jobs)}")
+              f"gpu={self.gpu} tasks={len(self.jobs)}")
         if self.state.is_file():
             print("Last update:", self.state.read_text(encoding="utf-8"))
         for arm, seed, rel in self.jobs:
@@ -100,7 +128,10 @@ class Queue:
             print(rel.parent.name, status)
             if self.args.dry_run and status in ("pending", "resume"):
                 print(shlex.join(self.command(arm, seed)))
-        if self.args.dry_run:
+        screen = self.screen_progress() if self.screening else "pending"
+        if self.screening:
+            print("screen", screen)
+        if self.args.dry_run and screen == "pending":
             print(shlex.join(self.summarize()))
 
     def record(self, status, task, **details):
@@ -113,10 +144,30 @@ class Queue:
 
     def launch(self, task, cmd):
         with (self.logs / f"{task}.log").open("a", encoding="utf-8") as log:
-            print(now(), shlex.join(cmd), file=log, flush=True)
-            result = subprocess.run(cmd, env={**os.environ, "CUDA_VISIBLE_DEVICES": str(self.args.gpu)},
+            visible = self.context.get("gpu_uuid", str(self.gpu))
+            print(now(), f"CUDA_VISIBLE_DEVICES={visible}", shlex.join(cmd), file=log, flush=True)
+            result = subprocess.run(cmd, env={**os.environ, "CUDA_VISIBLE_DEVICES": visible},
                                     stdout=log, stderr=subprocess.STDOUT, pass_fds=self.lock_fds)
             return result.returncode
+
+    def wait_for_gpu(self, task):
+        # A shared GPU can appear free between two jobs of another queue.
+        idle_samples = 0
+        while True:
+            if self.screening:
+                usage = gpu_usage(self.gpu)
+                self.context["gpu_uuid"] = usage.pop("gpu_uuid")
+                idle = not usage["compute_processes"] and usage["utilization_pct"] <= 5
+            else:
+                usage = {"free_mib": free_memory(self.gpu)}
+                idle = True
+            available = idle and usage["free_mib"] >= self.plan["min_free_mib"]
+            idle_samples = idle_samples + 1 if available else 0
+            if idle_samples >= (2 if self.screening else 1):
+                return
+            usage["idle_samples"] = idle_samples
+            self.record("waiting", task, **usage)
+            time.sleep(self.args.poll_seconds)
 
     def run(self):
         if self.plan.get("approved") is not True:
@@ -126,7 +177,7 @@ class Queue:
         self.logs.mkdir(parents=True, exist_ok=True)
         with (self.logs / "queue.lock").open("a+b") as lock:
             self.lock_fds = lock_queue(lock)
-            self.context = {"pid": os.getpid(), "gpu": self.args.gpu, "code_commit": self.revision,
+            self.context = {"pid": os.getpid(), "gpu": self.gpu, "code_commit": self.revision,
                             "completed": [], "total": len(self.jobs)}
             task = "start"
             try:
@@ -140,9 +191,7 @@ class Queue:
                     if progress not in ("pending", "resume"):
                         raise RuntimeError(f"{task}: {progress}")
                     for attempt in (1, 2):
-                        while (free := free_memory(self.args.gpu)) < self.plan["min_free_mib"]:
-                            self.record("waiting", task, free_mib=free)
-                            time.sleep(self.args.poll_seconds)
+                        self.wait_for_gpu(task)
                         self.record("running", task, attempt=attempt, start=progress)
                         rc = self.launch(task, self.command(arm, seed))
                         progress = self.progress(arm, seed, rel)
@@ -153,11 +202,19 @@ class Queue:
                         self.record("retrying", task, exit_code=rc)
                     self.context["completed"].append(task)
                     self.record("finished", task)
-                task = "summary"
+                task = "screen" if self.screening else "summary"
+                if self.screening:
+                    status = self.screen_progress()
+                    if status == "completed":
+                        self.record("completed", task, skipped=True)
+                        return
+                    if status != "pending":
+                        raise RuntimeError(f"screen: {status}")
+                    self.wait_for_gpu(task)
                 self.record("running", task)
                 rc = self.launch(task, self.summarize())
-                if rc:
-                    raise RuntimeError(f"summary exit={rc}")
+                if rc or (self.screening and self.screen_progress() != "completed"):
+                    raise RuntimeError(f"{task} exit={rc}, see {self.logs / (task + '.log')}")
                 self.record("completed", task)
             except (Exception, KeyboardInterrupt) as exc:
                 self.record("failed", task, error=str(exc))
@@ -167,7 +224,7 @@ class Queue:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, action="append", help="Repeat to chain distinct Run budgets")
-    parser.add_argument("--gpu", type=int, default=0)
+    parser.add_argument("--gpu", type=int, help="Physical card index, defaults to plan GPU or 0")
     parser.add_argument("--poll-seconds", type=int, default=60)
     parser.add_argument("--output-root", type=Path, default=Path("/home/yqwang/outputs/QuadTally-CD"))
     parser.add_argument("--checkpoint-root", type=Path, default=Path("/share_datasets/yqwang/checkpoints/QuadTally-CD"))
@@ -177,6 +234,8 @@ def main(argv=None):
     modes.add_argument("--dry-run", action="store_true")
     modes.add_argument("--status", action="store_true")
     args = parser.parse_args(argv)
+    if args.poll_seconds < 1:
+        parser.error("Polling interval must be positive")
     args.pretrained = args.pretrained or args.checkpoint_root / "pretrained/schanger_small_pretrain.pth"
     plans = args.plan or [ROOT / "docs/experiments/v1_quadtally/Run2_plan.json"]
     queues = [Queue(argparse.Namespace(**{**vars(args), "plan": path})) for path in plans]

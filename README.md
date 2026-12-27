@@ -12,11 +12,11 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 A5 比 A1 的末步混合格 F1 高 9.5540 个百分点，全图 F1 低 0.4551 个百分点。对同一份 A5 末步权重的探索性验证显示，直接读取位置分数时全图 F1 为 92.0008%，混合格 F1 为 67.3357%。[数量偏置、误差分层与 GPU 测速](docs/experiments/v1_quadtally/Run1_结果复盘.md) · [实验与科研规范](docs/experiments/README.md)
 
-## Run2 严格配对确认
+## Run2-A 核心机制筛选
 
-[Run2 设计与判定](docs/experiments/v1_quadtally/Run2_设计与执行记录.md)已列出 36、42、73 三个种子和四个对照，训练计划待批准。每个种子从同一份 A0 初始状态取公共参数，主比较使用固定末步，报告同种子差值。训练支持原子断点与队列恢复。A5-17 诊断另外统计相对 A2 新找回的混合格正像素保留率。
+[Run2-A](docs/experiments/v1_quadtally/Run2-A_设计与执行记录.md) 在 LEVIR-CD-256 上用种子 36 严格配对重训 A0、A1、A2、A5，每组 49,500 步。固定 A5 末步特征，同时比较位置直出、全局固定强度和格级门控。门控只用 fit 拟合，强度由 dev 选定。七路按末步全图 F1、混合格定位、两类纯格错误和同卡实测时延筛选。仅使用 RSML-3 物理 GPU 1。
 
-[队列与恢复](train_scripts/v1_quadtally/Run2/README.md) · [候选冻结](tools/README.md#候选冻结与最终评测) · [推理效率](docs/experiments/v1_quadtally/推理效率.md) · [Run1 版本归档](docs/已归档的想法和快照/README.md)
+[队列与恢复](train_scripts/v1_quadtally/Run2-A/README.md) · [分阶段方案](docs/experiments/v1_quadtally/Run2_设计与执行记录.md) · [候选冻结](tools/README.md#候选冻结与最终评测) · [推理效率](docs/experiments/v1_quadtally/推理效率.md) · [Run1 版本归档](docs/已归档的想法和快照/README.md)
 
 ## 冻结特征验证结果
 
@@ -61,7 +61,7 @@ python -m models.complexity
 ```bash
 cd -P /home/yqwang/projects/QuadTally-CD/current
 bash train_scripts/v1_quadtally/Run1/prepare_assets.sh
-DRY_RUN=1 bash train_scripts/v1_quadtally/Run2/queue.sh
+DRY_RUN=1 bash train_scripts/v1_quadtally/Run2-A/queue.sh
 ```
 
 [Run1 启动说明](train_scripts/v1_quadtally/Run1/README.md) 包括单组训练、校准、同召回诊断和评测。首轮按来源图划分 LEVIR 训练集，四组各训练 49,500 步，以相同步数比较并单列验证最佳检查点。

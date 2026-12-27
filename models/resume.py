@@ -6,14 +6,7 @@ import random
 import numpy as np
 import torch
 
-from .experiment import save_json
-
-
-def training_spec(plan, variant, dataset, seed):
-    fields = ("version", "run", "partition", "batch_size", "steps", "warmup",
-              "eval_every", "lr", "weight_decay", "mixed_after", "threshold")
-    return {**{k: plan[k] for k in fields}, "dataset": dataset, "variant": variant, "seed": seed,
-            "paired_init": plan.get("paired_init", False), "deterministic": plan.get("deterministic", False)}
+from .experiment import save_json, training_spec
 
 
 def rng_state(device):

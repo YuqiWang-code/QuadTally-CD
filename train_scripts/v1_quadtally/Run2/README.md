@@ -1,4 +1,6 @@
-# Run2 · 三种子确认
+# Run2 · 三种子确认草案（停用）
+
+当前入口为 [Run2-A](../Run2-A/README.md)，仅使用物理 GPU 1。此目录保留原三种子草案与配套脚本。
 
 [研究问题与判定](../../../docs/experiments/v1_quadtally/Run2_设计与执行记录.md) · [计划](../../../docs/experiments/v1_quadtally/Run2_plan.json)
 

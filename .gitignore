@@ -28,6 +28,9 @@ __pycache__/
 *.pth.tmp
 outputs/**/queue.lock
 outputs/**/*.tmp
+outputs/environment.log
+outputs/**/Run*_logs/*.log
+outputs/**/*_queue_state.json
 
 # ===== 训练输出：文本日志与指标入库；事件文件、二进制不入库 =====
 outputs/**/*.tfevents.*

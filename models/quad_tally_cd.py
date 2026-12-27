@@ -8,12 +8,11 @@ from .backbones import SChangerSmall
 from .innovations import JointReadout, MarginCalibration, asymmetric_shift, mixed_probability
 
 
-class QuadTallyCD(nn.Module):
-    def __init__(self, variant="a5"):
+class PositionPath(nn.Module):
+    """Shared feature extraction and four-position output before count bias."""
+
+    def __init__(self):
         super().__init__()
-        if variant not in ("a2", "a5", "a5_17"):
-            raise ValueError(f"Unknown QuadTally-CD variant: {variant}")
-        self.variant = variant
         self.backbone = SChangerSmall(full_resolution=False)
         self.detail = nn.Conv2d(16, 4, 1, bias=False)
         self.fusion = nn.Sequential(
@@ -21,15 +20,10 @@ class QuadTallyCD(nn.Module):
             nn.Conv2d(16, 16, 3, padding=1, groups=16, bias=False), nn.BatchNorm2d(16), nn.SiLU(),
         )
         self.position = nn.Conv2d(16, 4, 1)
-        self.count = nn.Conv2d(16, 3, 1) if variant != "a2" else None
-        for layer in (self.position, self.count):
-            if layer is not None:
-                nn.init.zeros_(layer.weight)
-                nn.init.zeros_(layer.bias)
-        self.readout = JointReadout()
-        self.calibration = MarginCalibration() if variant == "a5_17" else None
+        nn.init.zeros_(self.position.weight)
+        nn.init.zeros_(self.position.bias)
 
-    def forward(self, a, b):
+    def position_features(self, a, b):
         e1, e2, d1, d2, maps = self.backbone.forward_features(a, b)
         e = (e1 - e2).abs()
         d = torch.cat(((d1 - d2).abs(), (d1 + d2) * 0.5), dim=1)
@@ -37,6 +31,24 @@ class QuadTallyCD(nn.Module):
         h = self.fusion(torch.cat((d, detail), dim=1))
         maps = (*maps, F.pixel_shuffle(self.position(h), 2))
         raw = self.backbone.head6(torch.cat(maps, dim=1))
+        return raw, h, maps, e, d
+
+
+class QuadTallyCD(PositionPath):
+    def __init__(self, variant="a5"):
+        if variant not in ("a2", "a5", "a5_17"):
+            raise ValueError(f"Unknown QuadTally-CD variant: {variant}")
+        super().__init__()
+        self.variant = variant
+        self.count = nn.Conv2d(16, 3, 1) if variant != "a2" else None
+        if self.count is not None:
+            nn.init.zeros_(self.count.weight)
+            nn.init.zeros_(self.count.bias)
+        self.readout = JointReadout()
+        self.calibration = MarginCalibration() if variant == "a5_17" else None
+
+    def forward(self, a, b):
+        raw, h, maps, e, d = self.position_features(a, b)
         u = F.pixel_unshuffle(raw, 2)
         z, logq = self.readout(u, self.count(h) if self.count is not None else None)
         corrected = self.calibration(h, z) if self.calibration is not None else z

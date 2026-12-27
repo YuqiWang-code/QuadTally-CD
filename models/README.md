@@ -8,6 +8,7 @@
 | [quad_tally_cd.py](quad_tally_cd.py) | 浅层差分、第四级特征融合、四位置轻头、双视图推理 |
 | [innovations/quad.py](innovations/quad.py) | 16 个状态的精确边缘化、非对称修正、学生投影 |
 | [innovations/calibration.py](innovations/calibration.py) | 留出图上的最小余量保护与下调投影 |
+| [innovations/run2a.py](innovations/run2a.py) | A5 位置直出、固定插值和格级门控。强度为 0 时移除数量头及联合归约 |
 | [losses/change.py](losses/change.py) | 深监督及全格、混合格数量 NLL |
 | [data/](data/) | A/B/label 配对、训练增强、分时相归一化与来源划分 |
 | [metrics.py](metrics.py) | 全局六指标及真值格误差 |

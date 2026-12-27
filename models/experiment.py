@@ -1,6 +1,7 @@
 """Shared names and code provenance for an experiment."""
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -14,6 +15,25 @@ def run_path(plan, variant, dataset, seed):
 
 def plan_seeds(plan):
     return plan["seeds"] if "seeds" in plan else [plan["seed"]]
+
+
+def training_spec(plan, variant, dataset, seed):
+    fields = ("version", "run", "partition", "batch_size", "steps", "warmup",
+              "eval_every", "lr", "weight_decay", "mixed_after", "threshold")
+    return {**{k: plan[k] for k in fields}, "dataset": dataset, "variant": variant, "seed": seed,
+            "paired_init": plan.get("paired_init", False), "deterministic": plan.get("deterministic", False)}
+
+
+def check_plan_device(plan, device):
+    """Physical GPU IDs refer to nvidia-smi. The selected UUID is CUDA device zero."""
+    if "gpu" not in plan or device.type != "cuda":
+        return
+    uuid = subprocess.check_output(
+        ["nvidia-smi", "-i", str(plan["gpu"]), "--query-gpu=uuid", "--format=csv,noheader"],
+        text=True,
+    ).strip()
+    if device.index not in (None, 0) or not uuid or os.environ.get("CUDA_VISIBLE_DEVICES") != uuid:
+        raise ValueError(f"Use the {plan['run']} queue pinned to physical GPU {plan['gpu']}")
 
 
 def code_commit():

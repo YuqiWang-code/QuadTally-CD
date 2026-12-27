@@ -6,7 +6,7 @@
 
 - 全监督 RGB 二值变化检测。正式网络类为 `models.quad_tally_cd.QuadTallyCD`。A5 联合解码，A5-17 增加局部校准，双视图只改格均值。学生模块位于 `models/innovations/quad.py`。
 - 第一轮用 A0、A1、A2、A5 配对比较。按 `docs/experiments/v1_quadtally/Run1_plan.json` 固定种子、预算和划分。IAILD 初始化在 AdamW 创建前完成。A5-17 只用训练来源中的 fit 拟合、dev 选强度。
-- [Run2](docs/experiments/v1_quadtally/Run2_设计与执行记录.md)按计划中的种子复制公共参数，以末步配对差值判定，best 单列。修改预算使用独立轮次。确认实验按已批准的提交运行，训练和续训使用同一物理发布目录。
+- [Run2-A](docs/experiments/v1_quadtally/Run2-A_设计与执行记录.md)仅在 RSML-3 物理 GPU 1 上执行。按种子复制公共参数，四次训练、七路末步比较，best 单列。冻结读出只在 fit 拟合、dev 选强度。训练和续训使用同一物理发布目录，B、C 阶段独立安排。
 - 验证阶段报告全局混淆矩阵导出的六指标、混合格 F1、纯背景 FP 和纯变化 FN。固定阈值、按标签对齐召回、开发集锁定阈值三种口径分开报告。冻结模型和阈值后才用 test。
 - 调研窗口、冒烟结果和独立重训各自独立记录。保留全部对照组、种子和未改善的结果。
 

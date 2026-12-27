@@ -15,10 +15,9 @@ from .complexity import complexity
 from .data import ChangeDataset, canonical_dataset
 from .data.split import levir_partition
 from .engine import evaluate, learning_rate, train_batch
-from .experiment import code_commit, plan_seeds, run_path, save_json
+from .experiment import check_plan_device, code_commit, plan_seeds, run_path, save_json, training_spec
 from .model import TRAIN_VARIANTS, build_model
-from .resume import (publish_validation, restore_rng, resume_checkpoint, rng_state,
-                     save_weights, training_spec)
+from .resume import publish_validation, restore_rng, resume_checkpoint, rng_state, save_weights
 
 CKPT_ROOT = Path("/share_datasets/yqwang/checkpoints/QuadTally-CD")
 OUTPUT_ROOT = Path("/home/yqwang/outputs/QuadTally-CD")
@@ -58,8 +57,9 @@ def train(args):
     save_every = plan.get("save_every", plan["eval_every"])
     if min(save_every, plan["eval_every"], plan["steps"]) < 1:
         raise ValueError("steps, save_every and eval_every must be positive")
-    configure_seed(seed, spec["deterministic"])
     device = torch.device(args.device)
+    check_plan_device(plan, device)
+    configure_seed(seed, spec["deterministic"])
     model = build_model(variant, args.pretrained, paired_init=spec["paired_init"]).to(device)
     training = ChangeDataset(args.data_root, dataset, "train")
     if plan["partition"] == "source80":
@@ -76,6 +76,8 @@ def train(args):
               "pretrained": str(args.pretrained), "initialization": model.initialization,
               "normalization": training.normalization, "device": device.type, "workers": args.workers,
               "training_pairs": len(training), "validation_pairs": len(validation)}
+    if "gpu" in plan and device.type == "cuda":
+        config["physical_gpu"] = plan["gpu"]
     checkpoint = resume_checkpoint(out, weights, config, getattr(args, "resume", "never"))
     stats = complexity(model)
     out.mkdir(parents=True, exist_ok=True)

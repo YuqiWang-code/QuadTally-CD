@@ -1,6 +1,6 @@
 # 实验记录
 
-[Run0 全训练集基线](Run0_baseline.md) · [Run1 配对比较](v1_quadtally/Run1_设计与执行记录.md) · [Run2 预注册判定](v1_quadtally/Run2_设计与执行记录.md) · [长期指标表](../experiment_metrics.xlsx)
+[Run0 全训练集基线](Run0_baseline.md) · [Run1 配对比较](v1_quadtally/Run1_设计与执行记录.md) · [Run2-A 预注册判定](v1_quadtally/Run2-A_设计与执行记录.md) · [长期指标表](../experiment_metrics.xlsx)
 
 ## 实验设计与结论
 
@@ -34,6 +34,6 @@
 
 训练目录由计划中的轮次、数据集、组别与种子确定，归集以各组配置的总步数为准。不同预算使用独立轮次。严格配对汇总要求全部种子和对照在相同训练版本下完成。
 
-Run2 在第 0 步、每 500 步、每次验证和末步更新 `last.pth`，保留优化器、随机状态、数据进度、区间损失、历史验证及最佳模型。恢复时使用同一版本和工作进程数，从最近完整断点继续。`summary.json` 显示最近验证步。[队列说明](../../train_scripts/v1_quadtally/Run2/README.md)列出恢复和停止条件。
+Run2-A 在第 0 步、每 500 步、每次验证和末步更新 `last.pth`，保留优化器、随机状态、数据进度、区间损失、历史验证及最佳模型。恢复时使用同一版本和工作进程数，从最近完整断点继续。`summary.json` 显示最近验证步。[队列说明](../../train_scripts/v1_quadtally/Run2-A/README.md)列出恢复和停止条件。
 
 Run1 原始版本按验证间隔保存模型与配置，缺少精确续训所需的优化器和采样状态。保留该轮固定预算与原始验证口径。配对 H 诊断与候选冻结使用[评测入口](../../tools/README.md)。

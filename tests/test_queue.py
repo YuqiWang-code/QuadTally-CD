@@ -4,8 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from models.experiment import ROOT, run_path, save_json
-from models.resume import training_spec
+from models.experiment import ROOT, run_path, save_json, training_spec
 from tools import queue_run
 
 
@@ -130,3 +129,81 @@ def test_distinct_budgets_require_distinct_run_directories(tmp_path, queue, caps
     assert capsys.readouterr().out.count("--resume auto") == 8
     with pytest.raises(SystemExit):
         queue_run.main([*args, "--plan", args[1], "--dry-run"])
+
+
+@pytest.fixture
+def screening(queue):
+    _, args = queue
+    plan = json.loads((ROOT / "docs/experiments/v1_quadtally/Run2-A_plan.json").read_text(encoding="utf-8"))
+    plan["steps"] = 10
+    save_json(Path(args[1]), plan)
+    return plan, args[:-2]
+
+
+def test_run2a_is_pinned_even_in_preview(tmp_path, screening, capsys):
+    plan, args = screening
+    queue_run.main([*args, "--dry-run"])
+    preview = capsys.readouterr().out
+    assert "gpu=1 tasks=4" in preview
+    assert preview.count("models.train") == 4
+    assert "tools.screen_run2a" in preview and "tools.summarize" not in preview
+    with pytest.raises(ValueError, match="physical GPU 1"):
+        queue_run.main([*args, "--gpu", "0", "--dry-run"])
+    save_json(Path(args[1]), {**plan, "gpu": 0})
+    with pytest.raises(ValueError, match="physical GPU 1"):
+        queue_run.main([*args, "--gpu", "1"])
+    assert not (tmp_path / "out").exists()
+
+
+def test_run2a_waits_for_two_idle_samples_and_resumes_screen(tmp_path, screening, monkeypatch):
+    plan, args = screening
+    for arm in plan["variants"][:-1]:
+        store(tmp_path, plan, arm, 36, plan["steps"])
+    root = tmp_path / "out" / plan["version"]
+    report = root / "Run2-A_screen_report.json"
+    status = root / "Run2-A_queue_state.json"
+    idle = (30000, 0, "")
+    readings = iter([idle, (30000, 0, "789\n"), idle, (30000, 60, ""), (1200, 0, ""),
+                     idle, idle, idle, idle, idle, idle])
+    calls, sleeps = [], []
+
+    def smi(cmd, **kwargs):
+        nonlocal jobs
+        assert cmd[:3] == ["nvidia-smi", "-i", "1"]
+        if "--query-compute-apps=pid" in cmd:
+            return jobs
+        free, util, jobs = next(readings)
+        return f"GPU-card-one, {free}, {util}\n"
+
+    def launch(cmd, *, env, **kwargs):
+        assert env["CUDA_VISIBLE_DEVICES"] == "GPU-card-one"
+        assert cmd[cmd.index("--device") + 1] == "cuda"
+        calls.append(cmd[2])
+        if cmd[2] == "models.train":
+            assert cmd[cmd.index("--variant") + 1] == "a5"
+            store(tmp_path, plan, "a5", 36, plan["steps"])
+            return SimpleNamespace(returncode=0)
+        assert cmd[2] == "tools.screen_run2a"
+        assert cmd[cmd.index("--checkpoints") + 1] == str(tmp_path / "weights")
+        if calls.count("tools.screen_run2a") == 1:
+            return SimpleNamespace(returncode=8)
+        save_json(report, {"status": "completed", "plan": plan, "code_commit": "local"})
+        return SimpleNamespace(returncode=0)
+
+    jobs = ""
+    monkeypatch.setattr(queue_run.subprocess, "check_output", smi)
+    monkeypatch.setattr(queue_run.subprocess, "run", launch)
+    monkeypatch.setattr(queue_run.time, "sleep", sleeps.append)
+    with pytest.raises(RuntimeError, match="screen exit=8"):
+        queue_run.main(args)
+    assert json.loads(status.read_text())["status"] == "failed"
+    assert sleeps == [60] * 7
+    queue_run.main(args)
+    queue_run.main(args)
+    result = json.loads(status.read_text())
+    assert result["status"] == "completed" and result["skipped"] and result["gpu"] == 1
+    assert calls == ["models.train", "tools.screen_run2a", "tools.screen_run2a"]
+    assert sleeps == [60] * 8
+    save_json(report, {"status": "completed", "plan": plan, "code_commit": "other"})
+    with pytest.raises(RuntimeError, match="report-mismatch"):
+        queue_run.main(args)
