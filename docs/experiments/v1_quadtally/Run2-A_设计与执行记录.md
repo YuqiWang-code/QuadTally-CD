@@ -67,23 +67,23 @@ batch 8，峰值学习率 0.0005，权重衰减 0.0002，预热 2,475 步后余�
 
 ### 后台提交记录
 
-2026-12-27 19:14:14（北京时间），RSML-3 以独立会话提交 Run2-A 队列，PID 为 `2441556`。训练与筛选版本为 [a98986f](https://github.com/YuqiWang-code/QuadTally-CD/commit/a98986f56f2c28b72fc61b4087d4ddf25df46a51)，环境 `quadtallycd`，物理 GPU 1 为 NVIDIA GeForce RTX 5090。四组已在两对真实训练切片上通过 IAILD 初始化及 CPU 前反向检查。
+2026-12-27 19:30:12（北京时间），RSML-3 在物理 GPU 1（NVIDIA GeForce RTX 5090）启动 A0。首步于 19:30:16 完成。后台队列 PID 为 `2568363`，A0 训练 PID 为 `2568369`，环境为 `quadtallycd`。四组训练与筛选使用 [ad330e3](https://github.com/YuqiWang-code/QuadTally-CD/commit/ad330e3b2d79685db69815ed2d4ff9083bda6f18)。
 
-提交时卡上有两个计算进程，可用显存 23,177 MiB。队列首条状态为 `waiting`，首个任务为 A0。训练起点以 A0 的 `running` 事件和首步日志为准，等待时长单列。后续记录以服务器状态文件和各组日志为准。
+首次排队时间为 19:14:14，排队 15 分 58 秒。A0 启动时卡上已有两个计算进程，可用显存 23,255 MiB，利用率 95%。各组训练耗时从本组 `running` 事件起算。四组已在两对真实训练切片上通过 IAILD 初始化及 CPU 前反向检查。
 
 使用训练时的物理目录查询及恢复，后续文档发布沿用此训练版本。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/releases/a98986f56f2c
+cd -P /home/yqwang/projects/QuadTally-CD/releases/ad330e3b2d79
 bash train_scripts/v1_quadtally/Run2-A/queue.sh --status
 tail -n 5 outputs/v1_quadtally/Run2-A_logs/queue.log
 ```
 
 ### 资源与产物
 
-RSML-3 只使用物理 GPU 1。每组训练和最终筛选启动前，以 60 秒为间隔，连续两次确认无计算进程、利用率不超过 5%、空闲显存至少 24,000 MiB。卡忙时等待，按 UUID 绑定同一张卡。第 0 步、每 500 步、验证及末步保存断点。同版本中断组从 last 恢复，完整组跳过。训练异常退出后自动重试一次，持续失败或产物不匹配时停止并保留日志。
+四组训练按 UUID 绑定 RSML-3 物理 GPU 1，允许与其他进程共享，每组记录启动时的占用后直接训练。第 0 步、每 500 步、验证及末步保存断点。同版本中断组从 last 恢复，完整组跳过。训练异常退出后自动重试一次，持续失败或产物不匹配时停止并保留日志。
 
-四组训练完成后自动拟合读出、验证、计时并输出判定。本轮到筛选报告为止，后续阶段独立立项，test 保持封存。
+四组训练完成后，最终筛选为控制计时干扰，每 60 秒检查卡 1，连续两次确认无计算进程、利用率不超过 5%、可用显存至少 24,000 MiB 后自动拟合读出、验证、计时并输出判定。本轮到筛选报告为止，后续阶段独立立项，test 保持封存。
 
 | 产物 | 位置 |
 |---|---|

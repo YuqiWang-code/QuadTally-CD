@@ -4,10 +4,10 @@
 
 ## 队列
 
-在 RSML-3 上进入本轮训练的物理发布目录。首次启动从 current 进入，续训使用记录中的 releases 目录。物理 GPU 1 由队列按 UUID 绑定，工作进程只看到这一张卡。
+在 RSML-3 上使用本轮训练的物理发布目录查询状态和恢复训练。物理 GPU 1 由队列按 UUID 绑定，工作进程只看到这一张卡。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/current
+cd -P /home/yqwang/projects/QuadTally-CD/releases/ad330e3b2d79
 pwd -P
 cat .commit
 run=train_scripts/v1_quadtally/Run2-A
