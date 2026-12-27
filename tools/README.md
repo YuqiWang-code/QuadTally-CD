@@ -15,10 +15,21 @@
 | `bash train_scripts/v1_quadtally/Run2-A/queue.sh --status` | 查看 Run2-A 队列、卡 1 和断点状态，使用原训练发布目录 |
 | `python -m tools.queue_run --plan docs/experiments/v1_quadtally/Run2-A_plan.json --dry-run` | 预览四组训练及自动筛选 |
 | [screen_run2a.py](screen_run2a.py) | 队列在四组训练结束后拟合并锁定读出，比较七路验证与实测延迟，生成判定 |
+| [run2a_source_pairs.py](run2a_source_pairs.py) | 用 Run2-A 末步权重在验证集按原图配对重采样，估计全图及混合格 F1 差值的样本波动 |
 | `python -m tools.summarize --plan docs/experiments/v1_quadtally/Run2_plan.json --dry-run` | 预览严格配对差值与判定，去掉 dry-run 落盘 |
 | `python -m tools.benchmark --variant a5 --output .tmp/a5.json` | 本地结构测速，正式 GPU 交错计时见 [Run2-A](../train_scripts/v1_quadtally/Run2-A/README.md) |
 | `python tools/collect_metrics.py --dry-run` | 预览正式记录，去掉 `--dry-run` 更新指标表 |
 | `python tools/build_snapshot.py --version v1.0-Run1 --run Run1 --revision f3233ea` | 按训练版本及已提交的完整摘要归档 |
+
+## Run2-A 末步配对分析
+
+在 RSML-3 含分析脚本的发布目录中，检查卡 1 空闲后执行。读取已完成筛选报告标明的训练版本和末步权重。按 64 对来源图配对重采样，每次重新汇总像素混淆计数。探索性区间与预先确定的七路判定分开报告。
+
+```bash
+nvidia-smi -i 1
+CUDA_VISIBLE_DEVICES="$(nvidia-smi -i 1 --query-gpu=uuid --format=csv,noheader)" \
+    /home/yqwang/miniforge3/envs/quadtallycd/bin/python -m tools.run2a_source_pairs
+```
 
 ## 候选冻结与最终评测
 
