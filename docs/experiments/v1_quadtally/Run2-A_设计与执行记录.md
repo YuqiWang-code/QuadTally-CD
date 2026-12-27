@@ -69,7 +69,11 @@ batch 8，峰值学习率 0.0005，权重衰减 0.0002，预热 2,475 步后余�
 
 2026-12-27 19:30:12（北京时间），RSML-3 在物理 GPU 1（NVIDIA GeForce RTX 5090）启动 A0。首步于 19:30:16 完成。后台队列 PID 为 `2568363`，A0 训练 PID 为 `2568369`，环境为 `quadtallycd`。四组训练与筛选使用 [ad330e3](https://github.com/YuqiWang-code/QuadTally-CD/commit/ad330e3b2d79685db69815ed2d4ff9083bda6f18)。
 
-首次排队时间为 19:14:14，排队 15 分 58 秒。A0 启动时卡上已有两个计算进程，可用显存 23,255 MiB，利用率 95%。各组训练耗时从本组 `running` 事件起算。四组已在两对真实训练切片上通过 IAILD 初始化及 CPU 前反向检查。
+首次排队时间为 19:14:14，排队 15 分 58 秒。A0 启动时卡上已有两个计算进程，可用显存 23,255 MiB，利用率 95%。四组已在两对真实训练切片上通过 IAILD 初始化及 CPU 前反向检查。
+
+A0 于 21:51:38 完成并交接给 A1。A1 于 23:26:26 完成，A2 同秒启动。23:32:45，A5 在同一发布目录加入物理 GPU 1，与 A2 并行。A5 首步于 23:32:49 完成。两组均使用种子 36、批量 8、49,500 步，分目录保存训练记录和断点。A5 的 PyTorch 显存分配器上限为卡总显存的 48%。A5 耗时从 `parallel_running` 起算，整轮用时按自然时间计算，扣除两组重复计入的并行时段。
+
+并行期间调度进程 `2568363` 暂停派发，A2（`246665`）和 A5（`299125`）继续训练。监护进程 `299119` 在 A5 退出后恢复调度，队列核对两组产物，跳过完整组并按需续训。调度恢复前，状态文件中的 `task` 保留 A2，`parallel_task` 记录 A5，实际步数和完成时间以分组日志为准。
 
 使用训练时的物理目录查询及恢复，后续文档发布沿用此训练版本。
 
@@ -77,6 +81,8 @@ batch 8，峰值学习率 0.0005，权重衰减 0.0002，预热 2,475 步后余�
 cd -P /home/yqwang/projects/QuadTally-CD/releases/ad330e3b2d79
 bash train_scripts/v1_quadtally/Run2-A/queue.sh --status
 tail -n 5 outputs/v1_quadtally/Run2-A_logs/queue.log
+tail -n 3 outputs/v1_quadtally/Run2-A_logs/parallel.log
+tail -n 2 outputs/v1_quadtally/Run2-A_logs/Run2-A_A{2,5}_LEVIR_seed36_strict.log
 ```
 
 ### 资源与产物

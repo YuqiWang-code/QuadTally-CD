@@ -23,7 +23,9 @@ GPU=1 BACKGROUND=1 bash "$run/queue.sh"
 tail -f outputs/v1_quadtally/Run2-A_logs/queue.log
 ```
 
-训练直接共享物理 GPU 1，按 A0、A1、A2、A5 顺序串行执行，种子 36。每组启动时采集一次显存、利用率和计算进程数，随启动事件写入队列日志和 `Run2-A_queue_state.json`。这些数值是启动时的快照。各组日志为 `Run2-A_<组别>_LEVIR_seed36_strict.log`。
+队列默认在物理 GPU 1 上按 A0、A1、A2、A5 顺序串行执行，种子 36。每组启动时采集一次显存、利用率和计算进程数，随启动事件写入队列日志和 `Run2-A_queue_state.json`。这些数值是启动时的快照。各组日志为 `Run2-A_<组别>_LEVIR_seed36_strict.log`。
+
+本轮 A2 与 A5 在卡 1 上并行，详见[后台提交记录](../../../docs/experiments/v1_quadtally/Run2-A_设计与执行记录.md#后台提交记录)。`scheduler_paused` 为真时，监护进程负责在 A5 退出后恢复队列。按两组日志查看训练进度，避免重复启动。若监护进程意外退出，确认 A5 训练进程也已退出且原调度进程仍暂停，再向原调度进程单独发送 `SIGCONT`。
 
 ## 筛选与恢复
 
