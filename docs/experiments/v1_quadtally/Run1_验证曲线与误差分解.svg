@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="586" viewBox="0 0 1200 586">
+<title>Run1 后半程全图 F1 和 A5 末步分区错误差</title>
+<desc>左侧展示第 24750 步至 49500 步的四组全图 F1。右侧比较 A5 与三组对照在纯背景、纯变化和混合格中的错误数差。</desc>
+<rect width="1200" height="586" fill="#f8fafc"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142e44">
+<text x="34" y="44" font-size="26" fill="#142e44" font-weight="700" text-anchor="start">Run1    联合读出与简单轻量头的差距</text>
+<text x="1164" y="44" font-size="16" fill="#465e71" font-weight="400" text-anchor="end">LEVIR-CD-256   /   val     ·     seed 36     ·     阈值 0.5</text>
+<path d="M34 68L1166 68" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="34" y="107" font-size="20" fill="#142e44" font-weight="650" text-anchor="start">后半程全图 F1（%）</text>
+<text x="644" y="107" font-size="20" fill="#142e44" font-weight="650" text-anchor="start">末步错误像素差（A5 减对照）</text>
+<path d="M62 144L86 144" fill="none" stroke="#23496D" stroke-width="4"/>
+<text x="93" y="150" font-size="16" fill="#23496D" font-weight="600" text-anchor="start">A0</text>
+<path d="M177 144L201 144" fill="none" stroke="#00816C" stroke-width="4"/>
+<text x="208" y="150" font-size="16" fill="#00816C" font-weight="600" text-anchor="start">A1</text>
+<path d="M292 144L316 144" fill="none" stroke="#9761B0" stroke-width="4"/>
+<text x="323" y="150" font-size="16" fill="#9761B0" font-weight="600" text-anchor="start">A2</text>
+<path d="M407 144L431 144" fill="none" stroke="#CD5528" stroke-width="4"/>
+<text x="438" y="150" font-size="16" fill="#CD5528" font-weight="600" text-anchor="start">A5</text>
+<path d="M94 451.79999999999757L571 451.79999999999757" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="80" y="456.79999999999757" font-size="14" fill="#465e71" font-weight="400" text-anchor="end">91.2</text>
+<path d="M94 395.3999999999968L571 395.3999999999968" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="80" y="400.3999999999968" font-size="14" fill="#465e71" font-weight="400" text-anchor="end">91.4</text>
+<path d="M94 339L571 339" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="80" y="344" font-size="14" fill="#465e71" font-weight="400" text-anchor="end">91.6</text>
+<path d="M94 282.5999999999992L571 282.5999999999992" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="80" y="287.5999999999992" font-size="14" fill="#465e71" font-weight="400" text-anchor="end">91.8</text>
+<path d="M94 226.1999999999984L571 226.1999999999984" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="80" y="231.1999999999984" font-size="14" fill="#465e71" font-weight="400" text-anchor="end">92.0</text>
+<path d="M94 169.79999999999757L571 169.79999999999757" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="80" y="174.79999999999757" font-size="14" fill="#465e71" font-weight="400" text-anchor="end">92.2</text>
+<text x="94" y="505" font-size="14" fill="#465e71" font-weight="400" text-anchor="middle">24,750</text>
+<text x="253" y="505" font-size="14" fill="#465e71" font-weight="400" text-anchor="middle">33,000</text>
+<text x="412" y="505" font-size="14" fill="#465e71" font-weight="400" text-anchor="middle">41,250</text>
+<text x="571" y="505" font-size="14" fill="#465e71" font-weight="400" text-anchor="middle">49,500</text>
+<polyline stroke="#23496D" fill="none" stroke-width="3" stroke-linejoin="round" points="94,286.57 147,280.97 200,278.36 253,233.56 306,223.31 359,227.52 412,216.77 465,201.95 518,192.55 571,200.98"/>
+<circle cx="94" cy="286.57" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<circle cx="147" cy="280.97" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<circle cx="200" cy="278.36" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<circle cx="253" cy="233.56" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<circle cx="306" cy="223.31" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<circle cx="359" cy="227.52" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<circle cx="412" cy="216.77" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<circle cx="465" cy="201.95" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<circle cx="518" cy="192.55" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<circle cx="571" cy="200.98" r="4" fill="#23496D" stroke="#fff" stroke-width="1.3"/>
+<polyline stroke="#00816C" fill="none" stroke-width="3" stroke-linejoin="round" points="94,287.62 147,345.31 200,291.22 253,276.67 306,279.27 359,276.51 412,258.73 465,260.34 518,254.45 571,258.74"/>
+<circle cx="94" cy="287.62" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<circle cx="147" cy="345.31" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<circle cx="200" cy="291.22" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<circle cx="253" cy="276.67" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<circle cx="306" cy="279.27" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<circle cx="359" cy="276.51" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<circle cx="412" cy="258.73" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<circle cx="465" cy="260.34" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<circle cx="518" cy="254.45" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<circle cx="571" cy="258.74" r="4" fill="#00816C" stroke="#fff" stroke-width="1.3"/>
+<polyline stroke="#9761B0" fill="none" stroke-width="3" stroke-linejoin="round" points="94,373.77 147,453.56 200,426.24 253,435.03 306,403.88 359,399.42 412,394.01 465,411.42 518,393.26 571,410.04"/>
+<circle cx="94" cy="373.77" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<circle cx="147" cy="453.56" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<circle cx="200" cy="426.24" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<circle cx="253" cy="435.03" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<circle cx="306" cy="403.88" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<circle cx="359" cy="399.42" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<circle cx="412" cy="394.01" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<circle cx="465" cy="411.42" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<circle cx="518" cy="393.26" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<circle cx="571" cy="410.04" r="4" fill="#9761B0" stroke="#fff" stroke-width="1.3"/>
+<polyline stroke="#CD5528" fill="none" stroke-width="3" stroke-linejoin="round" points="94,400.74 147,438.26 200,420.4 253,417.64 306,385.45 359,385.08 412,394.25 465,389.4 518,383.27 571,387.09"/>
+<circle cx="94" cy="400.74" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<circle cx="147" cy="438.26" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<circle cx="200" cy="420.4" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<circle cx="253" cy="417.64" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<circle cx="306" cy="385.45" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<circle cx="359" cy="385.08" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<circle cx="412" cy="394.25" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<circle cx="465" cy="389.4" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<circle cx="518" cy="383.27" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<circle cx="571" cy="387.09" r="4" fill="#CD5528" stroke="#fff" stroke-width="1.3"/>
+<path d="M610 98L610 512" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<rect x="647" y="136" width="16" height="16" rx="2" fill="#00816C"/>
+<text x="672" y="150" font-size="15" fill="#142e44" font-weight="400" text-anchor="start">错误减少</text>
+<rect x="770" y="136" width="16" height="16" rx="2" fill="#CD5528"/>
+<text x="795" y="150" font-size="15" fill="#142e44" font-weight="400" text-anchor="start">错误增加</text>
+<text x="1164" y="150" font-size="14" fill="#465e71" font-weight="400" text-anchor="end">单位为像素</text>
+<path d="M926 166L926 506" fill="none" stroke="#879bad" stroke-width="1.5"/>
+<text x="645" y="228" font-size="18" fill="#23496D" font-weight="700" text-anchor="start">A0</text>
+<text x="695" y="197" font-size="14" fill="#465e71" font-weight="400" text-anchor="start">纯背景 FP</text>
+<rect x="926" y="183" width="145.33005000000003" height="18" rx="2" fill="#CD5528"/>
+<text x="1078.33005" y="197" font-size="14" fill="#CD5528" font-weight="600" text-anchor="start">+50,993</text>
+<text x="695" y="228" font-size="14" fill="#465e71" font-weight="400" text-anchor="start">纯变化 FN</text>
+<rect x="926" y="214" width="74.5503" height="18" rx="2" fill="#CD5528"/>
+<text x="1007.5503" y="228" font-size="14" fill="#CD5528" font-weight="600" text-anchor="start">+26,158</text>
+<text x="695" y="259" font-size="14" fill="#465e71" font-weight="400" text-anchor="start">混合 FP+FN</text>
+<rect x="819.3131" y="245" width="106.68690000000004" height="18" rx="2" fill="#00816C"/>
+<text x="873" y="259" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">−37,434</text>
+<path d="M644 282L1164 282" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="645" y="343" font-size="18" fill="#00816C" font-weight="700" text-anchor="start">A1</text>
+<text x="695" y="312" font-size="14" fill="#465e71" font-weight="400" text-anchor="start">纯背景 FP</text>
+<rect x="926" y="298" width="132.78719999999998" height="18" rx="2" fill="#CD5528"/>
+<text x="1065.7872" y="312" font-size="14" fill="#CD5528" font-weight="600" text-anchor="start">+46,592</text>
+<text x="695" y="343" font-size="14" fill="#465e71" font-weight="400" text-anchor="start">纯变化 FN</text>
+<rect x="926" y="329" width="62.55179999999996" height="18" rx="2" fill="#CD5528"/>
+<text x="995.5518" y="343" font-size="14" fill="#CD5528" font-weight="600" text-anchor="start">+21,948</text>
+<text x="695" y="374" font-size="14" fill="#465e71" font-weight="400" text-anchor="start">混合 FP+FN</text>
+<rect x="810.2728999999999" y="360" width="115.72710000000006" height="18" rx="2" fill="#00816C"/>
+<text x="868" y="374" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">−40,606</text>
+<path d="M644 397L1164 397" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="645" y="458" font-size="18" fill="#9761B0" font-weight="700" text-anchor="start">A2</text>
+<text x="695" y="427" font-size="14" fill="#465e71" font-weight="400" text-anchor="start">纯背景 FP</text>
+<rect x="926" y="413" width="16.56989999999996" height="18" rx="2" fill="#CD5528"/>
+<text x="949.5699" y="427" font-size="14" fill="#CD5528" font-weight="600" text-anchor="start">+5,814</text>
+<text x="695" y="458" font-size="14" fill="#465e71" font-weight="400" text-anchor="start">纯变化 FN</text>
+<rect x="896.2688" y="444" width="29.731199999999944" height="18" rx="2" fill="#00816C"/>
+<text x="889.2688" y="458" font-size="14" fill="#00816C" font-weight="600" text-anchor="end">-10,432</text>
+<text x="695" y="489" font-size="14" fill="#465e71" font-weight="400" text-anchor="start">混合 FP+FN</text>
+<rect x="926" y="475" width="4.3776000000000295" height="18" rx="2" fill="#CD5528"/>
+<text x="937.3776" y="489" font-size="14" fill="#CD5528" font-weight="600" text-anchor="start">+1,536</text>
+<path d="M34 528L1166 528" fill="none" stroke="#d7e1ea" stroke-width="1"/>
+<text x="34" y="561" font-size="16" fill="#344f62" font-weight="400" text-anchor="start">后 9 个验证点中，A5 全图 F1 有 8 次高于 A2，混合格 F1 仅 1 次高于 A2。</text>
+<text x="1164" y="561" font-size="15" fill="#465e71" font-weight="400" text-anchor="end">每组 49,500 步    ·    每 2,750 步验证</text>
+</g>
+</svg>
