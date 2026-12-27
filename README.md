@@ -1,0 +1,76 @@
+# QuadTally-CD
+
+**四像素格联合解码变化检测网络** · 全监督双时相 RGB 遥感图像二值变化检测
+
+QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。网络保留 [SChanger-small](https://github.com/zhouziyu-cn/SChanger) 的共享编码器和前四级交互解码，用四位置轻量头替换全分辨率双流末级。16 种二值排列共享一个联合分布，既能给出每个像素的变化概率，也能给出格内发生 0 至 4 个变化的概率。
+
+[最新进展](docs/最新进展.md) · [13 份调研](docs/调研/README.md) · [Run1 设计与执行](docs/experiments/v1_quadtally/Run1_设计与执行记录.md) · [服务器与数据](docs/QuadTally-CD_服务器环境与数据说明.md) · [实验指标](docs/experiment_metrics.xlsx)
+
+## 当前结果
+
+LEVIR-CD 冻结特征验证覆盖 64 对来源图、256 个 128×128 窗口。种子 36、42、73 分别训练轻头。在约 92% 的相同召回下，每组每个种子命中 174,697 个变化像素。表中 F1 为百分数，误报与漏检为三种子的平均像素数。
+
+| 解码与推理 | 全图 F1 | 混合格 F1 | 纯背景误报 ↓ | 纯变化漏检 ↓ |
+|---|---:|---:|---:|---:|
+| 普通四位置 A2 | 92.9801 | 60.0547 | 7,006.7 | **9,363.0** |
+| 联合解码 A5 | 93.0137 | 62.7331 | 7,250.7 | 9,678.3 |
+| A5-17 单视图 | 93.0219 | 63.1254 | 7,269.7 | 9,726.0 |
+| A5-17 非对称双视图 | 93.0573 | 63.1650 | 7,186.3 | 9,705.7 |
+| A5-17 极差平方双视图 | **93.1150** | **63.1853** | **6,940.0** | 9,715.7 |
+
+极差平方在验证窗口上的全图 F1 最高。非对称双视图相对 A5-17 在三个种子上都减少了纯背景误报和纯变化漏检。后续实验将比较两者对已找回混合格细节的保留能力。
+
+## 模型规模
+
+单次前向，输入为一对 256×256 RGB 切片。卷积乘加按实际调用次数累计，含共享层的两期调用。联合分布读出、重排及插值另计。
+
+| 编号 | 结构 | 参数量 | 卷积 GMAC |
+|---|---|---:|---:|
+| A0 | SChanger-small | 607,305 | 5.3584 |
+| A1 | 删除第五级，四路融合 | 591,967 | 3.8752 |
+| A2 | 四位置独立读出 | 593,076 | 3.8954 |
+| A5 | 四位置与数量联合读出 | 593,127 | 3.8962 |
+| A5-17 | A5 加单格下调投影 | 593,144 | 3.8965 |
+
+A5 比 A0 减少 27.29% 的卷积乘加。A5-17 的双视图推理需要两次网络前向。学生头增加 577 个参数，目标是用单次前向预测格级修正。
+
+## 运行
+
+在项目根目录执行。训练初始化使用 [IAILD 单时相预训练文件](https://huggingface.co/Zy-Zhou/schanger/blob/main/schanger_small_pretrain.pth)，数据按 `A/B/label/list` 摆放。[环境说明](docs/QuadTally-CD_服务器环境与数据说明.md) 给出路径与本地覆盖方式。
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest tests -q
+python -m models.complexity
+```
+
+在 RSML-3 上可以检查数据和权重，再预览 Run1 的四组命令。
+
+```bash
+cd /home/yqwang/projects/QuadTally-CD
+bash train_scripts/v1_quadtally/Run1/prepare_assets.sh
+DRY_RUN=1 bash train_scripts/v1_quadtally/Run1/train_screen.sh
+```
+
+[Run1 启动说明](train_scripts/v1_quadtally/Run1/README.md) 包括单组训练、校准、同召回诊断和评测。首轮按来源图划分 LEVIR 训练集，四组各训练 49,500 步，以相同步数比较并单列验证最佳检查点。
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| [models/](models/README.md) | 骨干、解码、配对数据、损失、训练与评测 |
+| [train_scripts/](train_scripts/README.md) | 按版本和轮次组织的启动脚本 |
+| [tools/](tools/README.md) | 同步、数据统计、校准、诊断、指标归集和快照 |
+| [tests/](tests/) | CPU 单元测试与短程训练集成测试 |
+| [docs/experiments/](docs/experiments/README.md) | 计划、执行记录与比较口径 |
+| [docs/参考文献/](docs/参考文献/文献索引.md) | 基础模型、训练配置与相关研究 |
+| [docs/已归档的想法和快照/](docs/已归档的想法和快照/README.md) | 初始化记录、历史方案与分版本快照 |
+| [outputs/](outputs/README.md) | 训练日志、指标和诊断报告 |
+
+## 已知限制
+
+调研结果使用作者的 LEVIR 检测权重提取冻结特征，阈值由验证标签对齐，不能直接作为独立端到端或测试集成绩。正式 Run0、Run1 和单次前向学生蒸馏尚未训练。服务器 WHU 划分与调研文献所用划分不同，结果须分表。
+
+## 来源
+
+[SChanger 原论文](https://arxiv.org/abs/2503.20734) · [模型实现与预训练来源](https://github.com/zhouziyu-cn/SChanger) · [SChanger 骨干许可](models/backbones/LICENSE-SChanger.txt)

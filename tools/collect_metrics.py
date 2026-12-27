@@ -1,0 +1,76 @@
+"""Collect completed validation summaries into docs/experiment_metrics.xlsx."""
+
+import argparse
+import json
+from copy import copy
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+ROOT = Path(__file__).resolve().parents[1]
+METRICS = (
+    "recall", "precision", "oa", "f1", "iou", "kappa", "mixed_f1",
+    "pure_bg_fp", "pure_change_fn", "mixed_fp", "mixed_tp", "mixed_fn",
+)
+
+
+def collect(outputs):
+    for path in sorted(outputs.glob("*/*/*/summary.json")):
+        version, run, dataset, _ = path.relative_to(outputs).parts
+        summary = json.loads(path.read_text(encoding="utf-8"))
+        if summary["step"] != 49_500:
+            print(f"跳过 {version}/{run}/{dataset}（{summary['step']:,} 步）")
+            continue
+        if summary["dataset"] != dataset:
+            raise ValueError(f"Dataset mismatch in {path}")
+        for tag, step in (("best", summary["best_step"]), ("last", summary["step"])):
+            scores = summary[f"{tag}_val"]
+            yield (
+                version, run, dataset, summary["variant"], summary["seed"], tag, step,
+                *(scores[key] for key in METRICS), summary["parameters"],
+            )
+
+
+def update(sheet, records):
+    # Version, run, dataset, variant, seed and checkpoint identify a row.
+    positions = {row[:6]: i for i, row in enumerate(sheet.iter_rows(min_row=2, values_only=True), 2)
+                 if row[0] is not None}
+    next_row = max(positions.values(), default=1) + 1
+    for row in records:
+        key = row[:6]
+        if key not in positions:
+            positions[key] = next_row
+            next_row += 1
+        index = positions[key]
+        for col, value in enumerate(row, 1):
+            cell = sheet.cell(index, col, value)
+            if index != 2:
+                source = sheet.cell(2, col)
+                cell.number_format = source.number_format
+                cell.font = copy(source.font)
+                cell.alignment = copy(source.alignment)
+        sheet.row_dimensions[index].height = sheet.row_dimensions[2].height
+
+    table = sheet.tables["ValidationMetrics"]
+    table.ref = table.autoFilter.ref = f"A1:T{sheet.max_row}"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--outputs", type=Path, default=ROOT / "outputs")
+    parser.add_argument("--xlsx", type=Path, default=ROOT / "docs" / "experiment_metrics.xlsx")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    records = list(collect(args.outputs))
+    for row in records:
+        print(*row[:7], f"F1={row[10]:.4%}")
+    print(f"完整验证记录 {len(records)} 行")
+    if args.dry_run or not records:
+        return
+    workbook = load_workbook(args.xlsx)
+    update(workbook["实验指标"], records)
+    workbook.save(args.xlsx)
+
+
+if __name__ == "__main__":
+    main()

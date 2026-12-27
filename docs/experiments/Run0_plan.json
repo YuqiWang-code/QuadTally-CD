@@ -1,0 +1,16 @@
+{
+  "version": "v0_baseline",
+  "run": "Run0",
+  "variants": ["a0"],
+  "dataset": "LEVIR-CD-256",
+  "seed": 36,
+  "partition": "full",
+  "batch_size": 8,
+  "steps": 49500,
+  "warmup": 2475,
+  "eval_every": 2750,
+  "lr": 0.0005,
+  "weight_decay": 0.0002,
+  "mixed_after": 9900,
+  "threshold": 0.5
+}
