@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from models.experiment import run_path
+
 PLAN = Path(__file__).resolve().parents[1] / "docs/experiments/v1_quadtally/Run1_plan.json"
 
 
@@ -12,8 +14,7 @@ def summarize(outputs):
     rows = {}
     root = outputs / plan["version"]
     for arm in plan["variants"]:
-        run = f"{plan['run']}_{arm.upper()}_LEVIR_seed{plan['seed']}_strict"
-        path = root / run / plan["dataset"] / "summary.json"
+        path = outputs / run_path(plan, arm, plan["dataset"], plan["seed"]) / "summary.json"
         if not path.exists():
             print(arm, "pending")
             continue

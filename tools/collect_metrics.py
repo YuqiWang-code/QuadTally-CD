@@ -18,11 +18,16 @@ def collect(outputs):
     for path in sorted(outputs.glob("*/*/*/summary.json")):
         version, run, dataset, _ = path.relative_to(outputs).parts
         summary = json.loads(path.read_text(encoding="utf-8"))
-        if summary["step"] != 49_500:
-            print(f"跳过 {version}/{run}/{dataset}（{summary['step']:,} 步）")
+        config = json.loads(path.with_name("config.json").read_text(encoding="utf-8"))
+        budget = config["steps"]
+        if (config["version"] != version or config["dataset"] != dataset
+                or any(config[key] != summary[key] for key in ("dataset", "variant", "seed"))
+                or any(summary[key] != config[key] for key in ("version", "run", "steps", "code_commit")
+                       if key in summary)):
+            raise ValueError(f"Experiment mismatch in {path}")
+        if summary["step"] != budget:
+            print(f"跳过 {version}/{run}/{dataset}（{summary['step']:,}/{budget:,} 步）")
             continue
-        if summary["dataset"] != dataset:
-            raise ValueError(f"Dataset mismatch in {path}")
         for tag, step in (("best", summary["best_step"]), ("last", summary["step"])):
             scores = summary[f"{tag}_val"]
             yield (

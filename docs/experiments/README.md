@@ -1,6 +1,6 @@
 # 实验记录
 
-[Run0 全训练集基线](Run0_baseline.md) · [Run1 配对比较](v1_quadtally/Run1_设计与执行记录.md) · [长期指标表](../experiment_metrics.xlsx)
+[Run0 全训练集基线](Run0_baseline.md) · [Run1 配对比较](v1_quadtally/Run1_设计与执行记录.md) · [Run2 预注册判定](v1_quadtally/Run2_设计与执行记录.md) · [长期指标表](../experiment_metrics.xlsx)
 
 ## 实验设计与结论
 
@@ -30,8 +30,10 @@
 
 完整组的文本结果保存在 `outputs/<version>/<run>/<dataset>/`。先运行 `python tools/collect_metrics.py --dry-run`，再用 `python tools/collect_metrics.py` 归集 best 与 last。未完成组的读数留在进度记录中。调研窗口的诊断结果单列于“目标与参考”。版本定稿后归档计划、源码、指标和结论。
 
-## 当前实现边界
+## 训练与恢复
 
-- Run1 脚本的输出路径按 seed 36 拼接，指标工具以 49,500 步识别完成组。后续变更种子或预算时需要同步调整。
-- `last.pth` 保存最近验证时的模型参数及配置，未保存优化器、随机状态和采样位置。中断后不能从该文件精确续训。队列按顺序执行，遇到失败即停止。
-- `tools/diagnose_v1.py` 统计原混合真阳性的保留率。H 需要另做 A2 与 A5-17 的逐像素配对。当前 `test_one.sh` 使用 0.5，其他已冻结阈值通过 `python -m models.test --threshold` 显式传入。
+训练目录由计划中的轮次、数据集、组别与种子确定，归集以各组配置的总步数为准。不同预算使用独立轮次。严格配对汇总要求全部种子和对照在相同训练版本下完成。
+
+Run2 在第 0 步、每 500 步、每次验证和末步更新 `last.pth`，保留优化器、随机状态、数据进度、区间损失、历史验证及最佳模型。恢复时使用同一版本和工作进程数，从最近完整断点继续。`summary.json` 显示最近验证步。[队列说明](../../train_scripts/v1_quadtally/Run2/README.md)列出恢复和停止条件。
+
+Run1 原始版本按验证间隔保存模型与配置，缺少精确续训所需的优化器和采样状态。保留该轮固定预算与原始验证口径。配对 H 诊断与候选冻结使用[评测入口](../../tools/README.md)。

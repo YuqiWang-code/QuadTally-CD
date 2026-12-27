@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../../common.sh"
-split="${1:-val}"
+if [[ "${1:-val}" != val ]]; then
+    echo "Use python -m models.test --split test --freeze <candidate.json> per frozen model." >&2
+    exit 2
+fi
 for dataset in LEVIR SYSU WHU CDD; do
-    rel="v0_baseline/Run0_A0_${dataset}_seed36_strict/${dataset}-CD-256"
+    rel=$("$PYTHON" -m models.experiment docs/experiments/Run0_plan.json a0 "${dataset}-CD-256")
     run_python -m models.test --checkpoint "$CKPT_ROOT/$rel/best.pth" --data-root "$DATA_ROOT" \
-        --split "$split" --output "$OUTPUT_ROOT/$rel/${split}_metrics.json"
+        --split val --output "$OUTPUT_ROOT/$rel/val_metrics.json"
 done

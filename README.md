@@ -12,6 +12,12 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 **已完成 A0、A1、A2，A5 于 17:20:37 启动。** 在 1,024 对验证切片上，前三组末步 F1 分别为 92.0894%、91.8846%、91.3481%，各自最佳 F1 为 92.1193%、91.8998%、91.4767%。A2 在混合格上提升明显，同时增加了纯背景误报和纯变化漏检。[六指标与误差分解](docs/experiments/v1_quadtally/Run1_设计与执行记录.md#已完成组别) · [实验与科研规范](docs/experiments/README.md)
 
+## Run2 严格配对确认
+
+[Run2 设计与判定](docs/experiments/v1_quadtally/Run2_设计与执行记录.md)已列出 36、42、73 三个种子和四个对照，训练计划待批准。每个种子从同一份 A0 初始状态取公共参数，主比较使用固定末步，报告同种子差值。训练支持原子断点与队列恢复。A5-17 诊断另外统计相对 A2 新找回的混合格正像素保留率。
+
+[队列与恢复](train_scripts/v1_quadtally/Run2/README.md) · [候选冻结](tools/README.md#候选冻结与最终评测) · [推理效率](docs/experiments/v1_quadtally/推理效率.md) · [Run1 版本归档](docs/已归档的想法和快照/README.md)
+
 ## 冻结特征验证结果
 
 LEVIR-CD 冻结特征验证覆盖 64 对来源图、256 个 128×128 窗口。种子 36、42、73 分别训练轻头。在约 92% 的相同召回下，每组每个种子命中 174,697 个变化像素。表中 F1 为百分数，误报与漏检为三种子的平均像素数。
@@ -50,12 +56,12 @@ python -m pytest tests -q
 python -m models.complexity
 ```
 
-在 RSML-3 上可以检查数据和权重，再预览 Run1 的四组命令。
+在 RSML-3 的发布目录检查数据和权重，预览严格配对队列。
 
 ```bash
-cd /home/yqwang/projects/QuadTally-CD
+cd -P /home/yqwang/projects/QuadTally-CD/current
 bash train_scripts/v1_quadtally/Run1/prepare_assets.sh
-DRY_RUN=1 bash train_scripts/v1_quadtally/Run1/train_screen.sh
+DRY_RUN=1 bash train_scripts/v1_quadtally/Run2/queue.sh
 ```
 
 [Run1 启动说明](train_scripts/v1_quadtally/Run1/README.md) 包括单组训练、校准、同召回诊断和评测。首轮按来源图划分 LEVIR 训练集，四组各训练 49,500 步，以相同步数比较并单列验证最佳检查点。
@@ -75,7 +81,7 @@ DRY_RUN=1 bash train_scripts/v1_quadtally/Run1/train_screen.sh
 
 ## 已知限制
 
-调研结果使用作者的 LEVIR 检测权重提取冻结特征，阈值由验证标签对齐，不能直接作为独立端到端或测试集成绩。Run0 和单次前向学生蒸馏尚未训练。服务器 WHU 划分与调研文献所用划分不同，结果须分表。
+调研结果使用作者的 LEVIR 检测权重提取冻结特征，阈值由验证标签对齐，不能直接作为独立端到端或测试集成绩。Run1 的旧权重仅供评测，无法恢复优化器和采样进度。其 A0、A1 对照包含时相融合层的初值差异。Run0 和单次前向学生蒸馏尚未训练。服务器 WHU 划分与调研文献所用划分不同，结果须分表。
 
 ## 来源
 

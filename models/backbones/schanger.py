@@ -156,7 +156,23 @@ def _map_pair(blocks, pair):
     return pair
 
 
+def _linear_axis(x, dim, length):
+    """Separable align_corners=True interpolation with deterministic gradients."""
+    n = x.size(dim)
+    if n == length:
+        return x
+    pos = torch.arange(length, device=x.device, dtype=x.dtype) * ((n - 1) / max(length - 1, 1))
+    left = pos.long()
+    shape = [1] * x.ndim
+    shape[dim] = length
+    return torch.lerp(x.index_select(dim, left), x.index_select(dim, (left + 1).clamp_max(n - 1)),
+                      (pos - left).view(shape))
+
+
 def _upsample(x, size):
+    # Native CUDA bilinear backward may use unordered atomic additions.
+    if torch.are_deterministic_algorithms_enabled() and torch.is_grad_enabled() and x.requires_grad:
+        return _linear_axis(_linear_axis(x, -1, size[1]), -2, size[0])
     return F.interpolate(x, size=size, mode="bilinear", align_corners=True)
 
 

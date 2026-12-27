@@ -5,12 +5,26 @@
 | 命令 | 用途 |
 |---|---|
 | `python tools/server_sync.py check` | 查看 RSML-3 主机、项目路径和输出链接 |
-| `python tools/server_sync.py upload` | 上传项目代码、脚本、测试与文档 |
+| `python tools/server_sync.py upload` | 按 Git 提交发布到独立目录，更新 current 与版本标记 |
 | `python tools/server_sync.py download` | 拉取 outputs 日志和指标 |
 | `python -m tools.dataset_stats --datasets LEVIR --splits train val` | 配对完整性与标签占比 |
 | `python -m tools.smoke_check` | 用真实训练切片检查四组模型的初始化与梯度更新 |
 | `python -m tools.calibrate --checkpoint … --output …` | 用 A5 的训练留出图拟合 A5-17 |
-| `python -m tools.diagnose_v1 --checkpoint … --output …` | 验证集三档同召回诊断 |
+| `python -m tools.diagnose_v1 --checkpoint … --reference-a2 … --output …` | A5-17 与同种子 A2 在验证集三档同召回下的 H 诊断 |
 | `python -m tools.summarize_v1_val` | 汇总四组完整 Run1 结果 |
+| `python -m tools.queue_run --dry-run` | 查看 Run2 计划与每组断点状态，支持多个独立预算 |
+| `python -m tools.summarize --plan docs/experiments/v1_quadtally/Run2_plan.json --dry-run` | 预览严格配对差值与判定，去掉 dry-run 落盘 |
+| `python -m tools.benchmark --variant a5 --output .tmp/a5.json` | 本地结构测速，正式 GPU 交错计时见 [Run2](../train_scripts/v1_quadtally/Run2/README.md) |
 | `python tools/collect_metrics.py --dry-run` | 预览正式记录，去掉 `--dry-run` 更新指标表 |
-| `python tools/build_snapshot.py --version v1.0` | 将模型源码、计划和当前指标写入归档区 |
+| `python tools/build_snapshot.py --version v1.0-Run1 --run Run1 --revision f3233ea` | 按训练版本及已提交的完整摘要归档 |
+
+## 候选冻结与最终评测
+
+确定候选后，使用同一物理发布目录冻结和评测。下例指定开发集至少达到 92% 召回的最大可用浮点阈值。预设固定阈值时将 `--dev-recall 0.92` 替换为 `--threshold 0.5`。双视图增加 `--dual-view`。原始 Run1 权重另传 `--training-commit f3233ea`。
+
+```bash
+python -m tools.freeze --checkpoint "$checkpoint" --dev-recall 0.92 --output "$candidate"
+python -m models.test --freeze "$candidate" --split val
+```
+
+`checkpoint` 为定版权重绝对路径，`candidate` 为独立输出目录中的新 JSON 路径。冻结后，检查点同目录保存权重副本，清单记录原始版本、评测版本、归一化、数据划分、校准参数、推理方式和阈值来源。冻结只读取 test 文件名。最终评测使用 `python -m models.test --freeze "$candidate" --split test`。写入同名的 `.val.json` 和 `.test.json`，同一冻结配置已有 test 结果时停止。

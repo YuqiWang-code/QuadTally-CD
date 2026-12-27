@@ -6,6 +6,7 @@
 
 - 全监督 RGB 二值变化检测。正式网络类为 `models.quad_tally_cd.QuadTallyCD`。A5 联合解码，A5-17 增加局部校准，双视图只改格均值。学生模块位于 `models/innovations/quad.py`。
 - 第一轮用 A0、A1、A2、A5 配对比较。按 `docs/experiments/v1_quadtally/Run1_plan.json` 固定种子、预算和划分。IAILD 初始化在 AdamW 创建前完成。A5-17 只用训练来源中的 fit 拟合、dev 选强度。
+- [Run2](docs/experiments/v1_quadtally/Run2_设计与执行记录.md)按计划中的种子复制公共参数，以末步配对差值判定，best 单列。修改预算使用独立轮次。确认实验按已批准的提交运行，训练和续训使用同一物理发布目录。
 - 验证阶段报告全局混淆矩阵导出的六指标、混合格 F1、纯背景 FP 和纯变化 FN。固定阈值、按标签对齐召回、开发集锁定阈值三种口径分开报告。冻结模型和阈值后才用 test。
 - 调研窗口、冒烟结果和独立重训各自独立记录。保留全部对照组、种子和未改善的结果。
 
@@ -16,3 +17,4 @@
 - 变更模型或训练代码时用 `python -m pytest tests -q` 检查对应行为。骨干或数据接口变化时，运行 `python -m tools.smoke_check` 检查真实输入与预训练载入。脚本变更用 `DRY_RUN=1` 确认组合命令。
 - 实验完成后下载 outputs 文本，运行 `python tools/collect_metrics.py --dry-run` 查看将归集的轮次，再更新指标表与对应实验记录。研究方向、进展或入口变化时同步更新 README。
 - GitHub 为 [YuqiWang-code/QuadTally-CD](https://github.com/YuqiWang-code/QuadTally-CD)，主分支 `main`。工作区、服务器与公开仓库使用同一份模型、计划和文档。
+- 用 `python tools/server_sync.py upload` 发布已提交版本，服务器新任务从 `/home/yqwang/projects/QuadTally-CD/current` 进入。检查 `.commit` 与训练记录。Run1 的原始运行目录单独保留。

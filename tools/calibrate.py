@@ -71,6 +71,7 @@ def calibrate(checkpoint, output, data_root, device, batch_size):
     report.update(fit_cells=len(cells), fit_images=len(splits["fit"]), dev_images=len(splits["dev"]))
     model.calibration = layer
     output.parent.mkdir(parents=True, exist_ok=True)
+    ckpt.pop("resume", None)
     torch.save({**ckpt, "variant": "a5_17", "model": model.state_dict(), "calibration": report}, output)
     return report
 

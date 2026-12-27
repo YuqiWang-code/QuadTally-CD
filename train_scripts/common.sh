@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 PYTHON="${PYTHON:-/home/yqwang/miniforge3/envs/quadtallycd/bin/python}"
+if [[ "${DRY_RUN:-0}" == 1 && ! -x "$PYTHON" ]]; then PYTHON=python; fi
 CKPT_ROOT="${CKPT_ROOT:-/share_datasets/yqwang/checkpoints/QuadTally-CD}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-/home/yqwang/outputs/QuadTally-CD}"
 DATA_ROOT="${DATA_ROOT:-/share_datasets/CD}"

@@ -6,7 +6,9 @@
 
 | 用途 | 路径 |
 |---|---|
-| 代码 | `/home/yqwang/projects/QuadTally-CD/` |
+| 项目根目录及 Run1 原始代码 | `/home/yqwang/projects/QuadTally-CD/` |
+| 新任务入口 | `/home/yqwang/projects/QuadTally-CD/current/` |
+| 按提交保留的运行目录 | `/home/yqwang/projects/QuadTally-CD/releases/<提交前12位>/` |
 | 输出 | `/home/yqwang/outputs/QuadTally-CD/` |
 | 检查点 | `/share_datasets/yqwang/checkpoints/QuadTally-CD/` |
 | IAILD 初始化 | `/share_datasets/yqwang/checkpoints/QuadTally-CD/pretrained/schanger_small_pretrain.pth` |
@@ -32,11 +34,13 @@ LEVIR 的 `train_<来源编号>_<切片编号>.png` 共有 445 个来源，每�
 
 本机 `.vscode/sftp.json` 使用 SSH 密钥。新机器可从 [连接模板](../.vscode/sftp.example.json) 填入本机地址与密钥路径，先用可信 SSH 连接登记主机。同步工具读取本地配置，上传源码和研究文档，下载输出目录中的文本记录。
 
+本机提交并推送后，`upload` 从 Git 版本提取模型、脚本、测试、文档、根目录说明和连接模板，在新目录完整解包，写入 `.commit` 和 `outputs` 链接，最后切换 `current`。已发布目录保留原样。远程执行和查询默认进入当前发布目录，`download` 始终从独立输出目录读取。直接登录后使用 `cd -P /home/yqwang/projects/QuadTally-CD/current`，保存 `pwd -P` 供中断恢复。Run1 原队列继续从项目根目录调用其原始汇总程序。
+
 ```powershell
-python tools/server_sync.py check
 python tools/server_sync.py upload
+python tools/server_sync.py check
 python tools/server_sync.py exec "nvidia-smi"
-python tools/server_sync.py exec "bash train_scripts/v1_quadtally/Run1/prepare_assets.sh"
+python tools/server_sync.py exec "DRY_RUN=1 bash train_scripts/v1_quadtally/Run2/queue.sh"
 python tools/server_sync.py download
 ```
 

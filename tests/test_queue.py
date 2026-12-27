@@ -1,0 +1,132 @@
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from models.experiment import ROOT, run_path, save_json
+from models.resume import training_spec
+from tools import queue_run
+
+
+@pytest.fixture
+def queue(tmp_path, monkeypatch):
+    path = ROOT / "docs/experiments/v1_quadtally/Run2_plan.json"
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    plan.update(run="Trial", approved=True, variants=["a2", "a5"], seeds=[36, 42], steps=10)
+    planfile = tmp_path / "trial.json"
+    save_json(planfile, plan)
+    args = ["--plan", str(planfile), "--output-root", str(tmp_path / "out"),
+            "--checkpoint-root", str(tmp_path / "weights"), "--gpu", "1"]
+    monkeypatch.setattr(queue_run, "code_commit", lambda: "local")
+    monkeypatch.setattr(queue_run, "free_memory", lambda gpu: 32000)
+    return plan, args
+
+
+def store(tmp_path, plan, arm, seed, step):
+    rel = run_path(plan, arm, plan["dataset"], seed)
+    out = tmp_path / "out" / rel
+    config = {**training_spec(plan, arm, plan["dataset"], seed), "code_commit": "local"}
+    save_json(out / "config.json", config)
+    save_json(out / "summary.json", {**config, "step": step})
+    (out / "train_log.csv").write_text("step\n" + str(step))
+    weights = tmp_path / "weights" / rel
+    weights.mkdir(parents=True, exist_ok=True)
+    for tag in ("best", "last"):
+        (weights / f"{tag}.pth").write_bytes(b"checkpoint")
+    return weights
+
+
+def test_status_and_dry_run_preview_unapproved_queue_without_writes(tmp_path, queue, capsys):
+    plan, args = queue
+    save_json(Path(args[1]), {**plan, "approved": False})
+    queue_run.main([*args, "--status"])
+    status = capsys.readouterr().out
+    assert "approved=False" in status and "tasks=4" in status
+    assert "models.train" not in status
+    queue_run.main([*args, "--dry-run"])
+    commands = capsys.readouterr().out
+    assert commands.count("--resume auto") == 4
+    assert "tools.summarize" in commands
+    with pytest.raises(ValueError, match="not approved"):
+        queue_run.main(args)
+    assert not (tmp_path / "out").exists()
+    assert not (tmp_path / "weights").exists()
+
+
+def test_queue_recovers_in_seed_order_waits_retries_then_summarizes(tmp_path, queue, monkeypatch):
+    plan, args = queue
+    root = tmp_path / "out" / plan["version"]
+    store(tmp_path, plan, "a2", 36, 10)
+    store(tmp_path, plan, "a5", 36, 5)
+    save_json(root / "Trial_queue_state.json", {"status": "running", "task": "stale"})
+    calls, sleeps = [], []
+    samples = iter([100, 32000, 32000, 32000, 32000])
+    monkeypatch.setattr(queue_run, "free_memory", lambda gpu: next(samples))
+    monkeypatch.setattr(queue_run.time, "sleep", sleeps.append)
+
+    def launch(cmd, *, env, **kwargs):
+        assert env["CUDA_VISIBLE_DEVICES"] == "1"
+        if "tools.summarize" in cmd:
+            calls.append("summary")
+            return SimpleNamespace(returncode=0)
+        assert cmd[cmd.index("--resume") + 1] == "auto"
+        arm, seed = cmd[cmd.index("--variant") + 1], int(cmd[cmd.index("--seed") + 1])
+        calls.append((arm, seed))
+        if len(calls) == 1:
+            return SimpleNamespace(returncode=1)
+        store(tmp_path, plan, arm, seed, 10)
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(queue_run.subprocess, "run", launch)
+    queue_run.main(args)
+    assert calls == [("a5", 36), ("a5", 36), ("a2", 42), ("a5", 42), "summary"]
+    assert sleeps == [60]
+    state = json.loads((root / "Trial_queue_state.json").read_text())
+    assert state["status"] == "completed" and len(state["completed"]) == 4
+    log = (root / "Trial_logs/queue.log").read_text()
+    assert "waiting" in log and "retrying" in log and "resume" in log
+
+
+def test_exhausted_retries_stop_before_next_task(tmp_path, queue, monkeypatch):
+    plan, args = queue
+    failed = []
+    monkeypatch.setattr(queue_run.Queue, "launch", lambda self, task, cmd: failed.append(task) or 9)
+    with pytest.raises(RuntimeError, match="exit=9"):
+        queue_run.main(args)
+    assert failed == ["Trial_A2_LEVIR_seed36_strict"] * 2
+    state = tmp_path / "out" / plan["version"] / "Trial_queue_state.json"
+    assert json.loads(state.read_text())["status"] == "failed"
+
+
+def test_missing_checkpoint_or_changed_plan_cannot_be_skipped(tmp_path, queue, monkeypatch):
+    plan, args = queue
+    monkeypatch.setattr(queue_run.Queue, "launch", lambda *args: pytest.fail("unexpected training"))
+    weights = store(tmp_path, plan, "a2", 36, 10)
+    (weights / "last.pth").unlink()
+    with pytest.raises(RuntimeError, match="missing-last"):
+        queue_run.main(args)
+    store(tmp_path, plan, "a2", 36, 10)
+    save_json(Path(args[1]), {**plan, "lr": 1e-5})
+    with pytest.raises(RuntimeError, match="config-mismatch"):
+        queue_run.main(args)
+
+
+def test_second_queue_cannot_start_during_same_run(tmp_path):
+    path = tmp_path / "queue.lock"
+    with path.open("a+b") as first, path.open("a+b") as second:
+        queue_run.lock_queue(first)
+        with pytest.raises(RuntimeError, match="already active"):
+            queue_run.lock_queue(second)
+    with path.open("a+b") as fresh:
+        queue_run.lock_queue(fresh)
+
+
+def test_distinct_budgets_require_distinct_run_directories(tmp_path, queue, capsys):
+    plan, args = queue
+    second = tmp_path / "long.json"
+    save_json(second, {**plan, "steps": 50, "run": "TrialLong"})
+    queue_run.main([*args, "--plan", str(second), "--dry-run"])
+    assert capsys.readouterr().out.count("--resume auto") == 8
+    with pytest.raises(SystemExit):
+        queue_run.main([*args, "--plan", args[1], "--dry-run"])

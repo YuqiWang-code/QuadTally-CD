@@ -1,8 +1,8 @@
 """Train one paired RGB model with the step budget specified by a Run plan."""
 
 import argparse
-import csv
 import json
+import os
 import random
 from datetime import datetime
 from pathlib import Path
@@ -15,51 +15,69 @@ from .complexity import complexity
 from .data import ChangeDataset, canonical_dataset
 from .data.split import levir_partition
 from .engine import evaluate, learning_rate, train_batch
+from .experiment import code_commit, plan_seeds, run_path, save_json
 from .model import TRAIN_VARIANTS, build_model
+from .resume import (publish_validation, restore_rng, resume_checkpoint, rng_state,
+                     save_weights, training_spec)
 
 CKPT_ROOT = Path("/share_datasets/yqwang/checkpoints/QuadTally-CD")
 OUTPUT_ROOT = Path("/home/yqwang/outputs/QuadTally-CD")
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "docs/experiments/v1_quadtally/Run1_plan.json"
 
 
-def save_json(path, obj):
-    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+def configure_seed(seed, deterministic):
+    if deterministic:
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+    torch.use_deterministic_algorithms(deterministic)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = deterministic
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
 
 
 def train(args):
     plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    if not plan.get("approved", True):
+        raise ValueError(f"{args.plan.name} is not approved for training")
     variant = args.variant
     if variant not in plan["variants"]:
         raise ValueError(f"{variant} is outside {args.plan.name}")
-    seed = plan["seed"]
+    seeds = plan_seeds(plan)
+    seed = seeds[0] if getattr(args, "seed", None) is None else args.seed
+    if seed not in seeds:
+        raise ValueError(f"Seed {seed} is outside {args.plan.name}")
     dataset = canonical_dataset(args.dataset or plan["dataset"])
+    if plan["run"] != "Run0" and dataset != canonical_dataset(plan["dataset"]):
+        raise ValueError(f"Dataset {dataset} is outside {args.plan.name}")
     if plan["partition"] == "source80" and dataset != "LEVIR-CD-256":
         raise ValueError("source80 requires LEVIR-CD-256 source identifiers")
-    run = f"{plan['run']}_{variant.upper()}_{dataset.split('-')[0]}_seed{seed}_strict"
-    rel = Path(plan["version"]) / run / dataset
+    rel = run_path(plan, variant, dataset, seed)
     out, weights = args.output_root / rel, args.checkpoint_root / rel
-    if (out / "train_log.csv").exists() or (weights / "best.pth").exists():
-        raise FileExistsError(f"Existing run: {rel}. Use distinct output and checkpoint roots.")
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
+    spec = training_spec(plan, variant, dataset, seed)
+    save_every = plan.get("save_every", plan["eval_every"])
+    if min(save_every, plan["eval_every"], plan["steps"]) < 1:
+        raise ValueError("steps, save_every and eval_every must be positive")
+    configure_seed(seed, spec["deterministic"])
     device = torch.device(args.device)
-    model = build_model(variant, args.pretrained).to(device)
+    model = build_model(variant, args.pretrained, paired_init=spec["paired_init"]).to(device)
     training = ChangeDataset(args.data_root, dataset, "train")
     if plan["partition"] == "source80":
         training.names = levir_partition(training.names)["main"]
     validation = ChangeDataset(args.data_root, dataset, "val", normalization=training.normalization)
     options = dict(batch_size=plan["batch_size"], num_workers=args.workers, pin_memory=device.type == "cuda")
-    # The paired arms consume the same image order, independent of head initialization.
     generator = torch.Generator().manual_seed(seed)
     train_loader = DataLoader(training, shuffle=True, generator=generator, drop_last=True, **options)
     val_loader = DataLoader(validation, **options)
     if not len(train_loader):
         raise ValueError("Training subset is smaller than one batch")
-    stats = complexity(model)
-    config = {**plan, "variant": variant, "dataset": dataset, "pretrained": str(args.pretrained),
-              "initialization": model.initialization, "normalization": training.normalization,
+
+    config = {**spec, "save_every": save_every, "code_commit": code_commit(),
+              "pretrained": str(args.pretrained), "initialization": model.initialization,
+              "normalization": training.normalization, "device": device.type, "workers": args.workers,
               "training_pairs": len(training), "validation_pairs": len(validation)}
+    checkpoint = resume_checkpoint(out, weights, config, getattr(args, "resume", "never"))
+    stats = complexity(model)
     out.mkdir(parents=True, exist_ok=True)
     weights.mkdir(parents=True, exist_ok=True)
     save_json(out / "config.json", config)
@@ -67,44 +85,80 @@ def train(args):
     print(json.dumps(config), flush=True)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=plan["lr"], weight_decay=plan["weight_decay"])
-    step, best, best_step = 0, None, None
-    total_loss, count = 0.0, 0
-    with (out / "train_log.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = None
-        while step < plan["steps"]:
-            for batch in train_loader:
-                step += 1
-                lr = learning_rate(step, plan["steps"], plan["warmup"], plan["lr"])
-                loss = train_batch(model, batch, optimizer, device, lr, 0.1 if step > plan["mixed_after"] else 0.)
-                total_loss += loss
-                count += 1
-                final = step == plan["steps"]
-                if step == 1 or step % 100 == 0 or final:
-                    now = datetime.now().astimezone().isoformat(timespec="seconds")
-                    print(f"{now} {variant.upper()} step={step}/{plan['steps']} "
-                          f"loss={loss:.6f} lr={lr:.8g}", flush=True)
-                if step % plan["eval_every"] and not final:
-                    continue
-                metrics = evaluate(model, val_loader, device, plan["threshold"])
-                row = {"step": step, "lr": lr, "loss": total_loss / count, **metrics}
-                if writer is None:
-                    writer = csv.DictWriter(stream, fieldnames=list(row))
-                    writer.writeheader()
-                writer.writerow(row)
-                stream.flush()
-                print(json.dumps(row), flush=True)
-                total_loss, count = 0., 0
-                checkpoint = {**config, "step": step, "model": model.state_dict()}
-                if best is None or metrics["f1"] > best["f1"]:
-                    best, best_step = metrics, step
-                    torch.save(checkpoint, weights / "best.pth")
-                torch.save(checkpoint, weights / "last.pth")
-                summary = {"variant": variant, "dataset": dataset, "seed": seed, "step": step,
-                           "best_step": best_step, "best_val": best, "last_val": metrics, **stats}
-                save_json(out / "summary.json", summary)
-                if final:
-                    return summary
-                model.train()
+    step = offset = count = 0
+    total_loss = 0.0
+    history, best_model = [], None
+    epoch_start = generator.get_state()
+
+    def save_last():
+        resume = {"optimizer": optimizer.state_dict(), "rng": rng_state(device),
+                  "epoch_start": epoch_start, "batch_in_epoch": offset,
+                  "loss_sum": total_loss, "loss_count": count,
+                  "history": history, "best_model": best_model}
+        save_weights(weights / "last.pth", {**config, "step": step, "model": model.state_dict(),
+                                            "resume": resume})
+
+    restore = None
+    if checkpoint is None:
+        if spec["paired_init"]:
+            torch.manual_seed(seed)
+        save_last()
+    else:
+        model.load_state_dict(checkpoint["model"])
+        state = checkpoint["resume"]
+        optimizer.load_state_dict(state["optimizer"])
+        step, offset = checkpoint["step"], state["batch_in_epoch"]
+        total_loss, count = state["loss_sum"], state["loss_count"]
+        history, best_model = state["history"], state["best_model"]
+        restore = state["rng"]
+        generator.set_state(state["epoch_start"])
+        print(f"Resuming {rel} at step {step}", flush=True)
+        # A crash may have occurred between publishing last.pth and the validation files.
+        summary = publish_validation(out, weights, config, stats, history, best_model, write_best=True)
+        if step == plan["steps"]:
+            return summary
+        del checkpoint, state
+
+    while step < plan["steps"]:
+        # Replaying the consumed prefix reconstructs each worker's augmentation RNG.
+        # It is the consumed batch count, independent of DataLoader prefetch depth.
+        epoch_start = generator.get_state()
+        batches = iter(train_loader)
+        for _ in range(offset):
+            next(batches)
+        if restore is not None:
+            restore_rng(restore, device)
+            restore = None
+        for batch in batches:
+            step += 1
+            offset += 1
+            lr = learning_rate(step, plan["steps"], plan["warmup"], plan["lr"])
+            loss = train_batch(model, batch, optimizer, device, lr, 0.1 if step > plan["mixed_after"] else 0.)
+            total_loss += loss
+            count += 1
+            final = step == plan["steps"]
+            if step == 1 or step % 100 == 0 or final:
+                now = datetime.now().astimezone().isoformat(timespec="seconds")
+                print(f"{now} {variant.upper()} step={step}/{plan['steps']} "
+                      f"loss={loss:.6f} lr={lr:.8g}", flush=True)
+            if step % plan["eval_every"] and not final:
+                if step % save_every == 0:
+                    save_last()
+                continue
+            metrics = evaluate(model, val_loader, device, plan["threshold"])
+            row = {"step": step, "lr": lr, "loss": total_loss / count, **metrics}
+            print(json.dumps(row), flush=True)
+            improved = not history or metrics["f1"] > max(record["f1"] for record in history)
+            if improved:
+                best_model = {key: value.detach().to("cpu", copy=True) for key, value in model.state_dict().items()}
+            history.append(row)
+            total_loss, count = 0., 0
+            save_last()
+            summary = publish_validation(out, weights, config, stats, history, best_model, improved)
+            if final:
+                return summary
+            model.train()
+        offset = 0
 
 
 def main():
@@ -118,6 +172,8 @@ def main():
     parser.add_argument("--pretrained", type=Path, default=CKPT_ROOT / "pretrained/schanger_small_pretrain.pth")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--seed", type=int, help="Select a registered seed from this plan")
+    parser.add_argument("--resume", choices=("never", "auto"), default="never")
     train(parser.parse_args())
 
 

@@ -5,7 +5,7 @@
 在 RSML-3 的项目根目录执行。先确认共享卡空闲情况。下例用物理卡 0。
 
 ```bash
-cd /home/yqwang/projects/QuadTally-CD
+cd -P /home/yqwang/projects/QuadTally-CD/current
 run=train_scripts/v1_quadtally/Run1
 nvidia-smi
 bash "$run/prepare_assets.sh"
@@ -25,4 +25,4 @@ for arm in a2 a5 a5_17; do
 done
 ```
 
-诊断阈值由 val 标签计算，仅作误差分析。部署阈值应在开发集上确定。
+诊断阈值由 val 标签计算，仅作误差分析。A5-17 诊断使用配对 A2 最佳检查点计算 H 保留率。普通验证允许用第四个参数指定阈值，如 `bash "$run/test_one.sh" a5_17 val dual 0.52`。正式候选先按[工具说明](../../../tools/README.md)冻结，随后通过 `bash "$run/test_one.sh" --freeze candidate.json val` 评测。Run1 原队列及其末步汇总继续使用训练时的版本。

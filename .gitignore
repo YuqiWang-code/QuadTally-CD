@@ -24,6 +24,10 @@ __pycache__/
 .codex/
 .claude/
 .dsh-*/
+.commit
+*.pth.tmp
+outputs/**/queue.lock
+outputs/**/*.tmp
 
 # ===== 训练输出：文本日志与指标入库；事件文件、二进制不入库 =====
 outputs/**/*.tfevents.*
