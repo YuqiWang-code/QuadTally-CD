@@ -20,6 +20,8 @@ def plan_seeds(plan):
 def training_spec(plan, variant, dataset, seed):
     fields = ("version", "run", "partition", "batch_size", "steps", "warmup",
               "eval_every", "lr", "weight_decay", "mixed_after", "threshold")
+    if "mixed_weight" in plan:
+        fields += ("mixed_weight",)
     return {**{k: plan[k] for k in fields}, "dataset": dataset, "variant": variant, "seed": seed,
             "paired_init": plan.get("paired_init", False), "deterministic": plan.get("deterministic", False)}
 

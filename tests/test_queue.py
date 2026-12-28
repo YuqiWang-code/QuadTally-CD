@@ -239,17 +239,22 @@ def test_run2b_preview_pins_gpu_zero_and_orders_off_arms(tmp_path, ablation, cap
     assert not (tmp_path / "out").exists()
 
 
-def test_run2b_checks_reference_before_training_and_resumes_own_screen(tmp_path, ablation, monkeypatch):
-    plan, args = ablation
+@pytest.mark.parametrize("run", ["Run2-B", "Run3-A"])
+def test_ablation_checks_reference_and_resumes_own_screen(tmp_path, queue, monkeypatch, run):
+    _, args = queue
+    args = args[:-2]
+    plan = json.loads((ROOT / f"docs/experiments/v1_quadtally/{run}_plan.json").read_text(encoding="utf-8"))
+    save_json(Path(args[1]), plan)
+    module = "tools.screen_run2b" if run == "Run2-B" else "tools.screen_run3a"
     root = tmp_path / "out" / plan["version"]
-    status = root / "Run2-B_queue_state.json"
-    report = root / "Run2-B_screen_report.json"
+    status = root / f"{run}_queue_state.json"
+    report = root / f"{run}_screen_report.json"
     events = []
     blocked = True
 
     def reference(current, outputs, checkpoints):
         assert current == plan and outputs == tmp_path / "out" and checkpoints == tmp_path / "weights"
-        assert (root / "Run2-B_logs/queue.lock").is_file()
+        assert (root / f"{run}_logs/queue.lock").is_file()
         events.append("reference")
         if blocked:
             raise ValueError("missing Run2-A")
@@ -270,12 +275,12 @@ def test_run2b_checks_reference_before_training_and_resumes_own_screen(tmp_path,
             events.append(arm)
             store(tmp_path, plan, arm, 36, plan["steps"])
         else:
-            assert cmd[2] == "tools.screen_run2b"
+            assert cmd[2] == module
             events.append("screen")
             save_json(report, {"status": "completed", "plan": plan, "code_commit": "local"})
         return SimpleNamespace(returncode=0)
 
-    monkeypatch.setitem(sys.modules, "tools.screen_run2b", SimpleNamespace(check_reference=reference))
+    monkeypatch.setitem(sys.modules, module, SimpleNamespace(check_reference=reference))
     monkeypatch.setattr(queue_run, "gpu_usage", usage)
     monkeypatch.setattr(queue_run.subprocess, "run", launch)
     monkeypatch.setattr(queue_run.time, "sleep", events.append)

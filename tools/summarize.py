@@ -22,7 +22,7 @@ def complete_runs(outputs, plan):
     if not (plan.get("approved") and plan["paired_init"] and plan["deterministic"]):
         raise ValueError("Paired confirmation requires an approved strict plan")
     seeds = plan_seeds(plan)
-    minimum = 1 if plan["run"] in ("Run2-A", "Run2-B") else plan["gates"]["min_paired_wins"]
+    minimum = 1 if plan["run"] in ("Run2-A", "Run2-B", "Run3-A") else plan["gates"]["min_paired_wins"]
     if len(set(seeds)) != len(seeds) or len(seeds) < minimum:
         raise ValueError("Too few distinct paired seeds")
     controls = None
@@ -33,7 +33,7 @@ def complete_runs(outputs, plan):
             config = json.loads((directory / "config.json").read_text(encoding="utf-8"))
             row = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
             for key in ("partition", "steps", "batch_size", "warmup", "lr", "weight_decay",
-                        "mixed_after", "eval_every", "threshold", "paired_init", "deterministic"):
+                        "mixed_after", "mixed_weight", "eval_every", "threshold", "paired_init", "deterministic"):
                 if config.get(key) != plan.get(key):
                     raise ValueError(f"{directory}: {key} differs from plan")
             settings = {k: config[k] for k in ("pretrained", "normalization", "workers", "device",

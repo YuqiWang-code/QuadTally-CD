@@ -48,9 +48,9 @@ def _measures(row):
     return measures
 
 
-def comparable_timing(timing):
-    """Require one shared, interleaved GPU measurement of all eight paths."""
-    if not timing or any(arm not in timing for arm in ARMS):
+def comparable_timing(timing, arms=ARMS):
+    """Require one shared, interleaved GPU measurement of all paths."""
+    if not timing or any(arm not in timing for arm in arms):
         return False
     base = timing["a0"]
     settings = dict(mode="single", schedule="interleaved", input="synthetic_resident_rgb_pair",
@@ -59,7 +59,7 @@ def comparable_timing(timing):
     return (base["device"].startswith("cuda") and bool(base["visible_devices"])
             and all(all(timing[arm][k] == v for k, v in settings.items())
                     and all(timing[arm][k] == base[k] for k in common)
-                    and 0 < timing[arm]["p50_ms"] < math.inf for arm in ARMS))
+                    and 0 < timing[arm]["p50_ms"] < math.inf for arm in arms))
 
 
 def decide(metrics, timing, gates, paired):
@@ -124,18 +124,18 @@ def _pooled_f1(tp, fp, fn):
     return np.divide(200 * tp, denominator, out=np.zeros_like(tp, dtype=float), where=denominator > 0)
 
 
-def paired_intervals(rows, seed=36, draws=10000):
+def paired_intervals(rows, seed=36, draws=10000, comparisons=_contrasts):
     """Sample original image pairs jointly before taking differences or interactions."""
     n = len(rows["a1"])
     weights = np.random.default_rng(seed).multinomial(n, np.full(n, 1 / n), size=draws)
     weights = np.vstack((np.ones(n, dtype=np.int64), weights))
     stats = {}
-    for arm in ARMS:
+    for arm in rows:
         tp, fp, fn, mtp, mfp, mfn, bg, change = (weights @ np.asarray(rows[arm])).T
         stats[arm] = {"f1_pp": _pooled_f1(tp, fp, fn), "mixed_f1_pp": _pooled_f1(mtp, mfp, mfn),
                       "pure_bg_fp": bg, "pure_change_fn": change}
     contrasts = {}
-    for name, fields in _contrasts(stats).items():
+    for name, fields in comparisons(stats).items():
         contrasts[name] = {
             key: {"delta": values[0].item(), "percentile_95": np.quantile(values[1:], [.025, .975]).tolist()}
             for key, values in fields.items()

@@ -54,6 +54,7 @@ def train(args):
     rel = run_path(plan, variant, dataset, seed)
     out, weights = args.output_root / rel, args.checkpoint_root / rel
     spec = training_spec(plan, variant, dataset, seed)
+    mixed_weight = spec.get("mixed_weight", 0.1)
     save_every = plan.get("save_every", plan["eval_every"])
     if min(save_every, plan["eval_every"], plan["steps"]) < 1:
         raise ValueError("steps, save_every and eval_every must be positive")
@@ -135,7 +136,8 @@ def train(args):
             step += 1
             offset += 1
             lr = learning_rate(step, plan["steps"], plan["warmup"], plan["lr"])
-            loss = train_batch(model, batch, optimizer, device, lr, 0.1 if step > plan["mixed_after"] else 0.)
+            weight = mixed_weight if step > spec["mixed_after"] else 0.
+            loss = train_batch(model, batch, optimizer, device, lr, weight)
             total_loss += loss
             count += 1
             final = step == plan["steps"]

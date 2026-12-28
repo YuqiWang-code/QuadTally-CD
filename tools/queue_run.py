@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime
+from importlib import import_module
 import json
 import os
 from pathlib import Path
@@ -12,7 +13,8 @@ import time
 
 from models.experiment import ROOT, code_commit, plan_seeds, run_path, save_json, training_spec
 
-SCREENS = {"Run2-A": (1, "tools.screen_run2a"), "Run2-B": (0, "tools.screen_run2b")}
+SCREENS = {"Run2-A": (1, "tools.screen_run2a"), "Run2-B": (0, "tools.screen_run2b"),
+           "Run3-A": (0, "tools.screen_run3a")}
 
 
 def now():
@@ -159,7 +161,7 @@ class Queue:
         measure = task == "screen"
         minimum = self.plan["min_free_mib"]
         if self.screening and not measure:
-            minimum = self.plan["train_min_free_mib"] if self.plan["run"] == "Run2-B" else 0
+            minimum = self.plan.get("train_min_free_mib", 0)
         idle_samples = 0
         while True:
             if self.screening:
@@ -189,9 +191,9 @@ class Queue:
                             "completed": [], "total": len(self.jobs)}
             task = "start"
             try:
-                if self.plan["run"] == "Run2-B":
-                    from tools.screen_run2b import check_reference
-                    check_reference(self.plan, self.args.output_root, self.args.checkpoint_root)
+                if self.plan["run"] in ("Run2-B", "Run3-A"):
+                    import_module(self.screen_module).check_reference(
+                        self.plan, self.args.output_root, self.args.checkpoint_root)
                 for arm, seed, rel in self.jobs:
                     task = rel.parent.name
                     progress = self.progress(arm, seed, rel)
