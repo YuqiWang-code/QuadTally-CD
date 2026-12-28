@@ -24,6 +24,10 @@
 | `python tools/collect_metrics.py --dry-run` | 预览正式记录，去掉 `--dry-run` 更新指标表 |
 | `python tools/build_snapshot.py --version v1.0-Run1 --run Run1 --revision f3233ea` | 按训练版本及已提交的完整摘要归档 |
 
+## Run3-A 三种监督强度比较
+
+在[训练发布目录](../docs/experiments/v1_quadtally/Run3-A_执行记录.md)运行 `python -m tools.screen_run3a --check-reference`，用 CPU 载入 Run2-A 与 Run2-B 的六份末步权重。两组低权重训练结束后，队列自动调用[跨阶段汇总](screen_run3a.py)，使用[十四路重评](run2b_eval.py)和[配对判定](run3a_decision.py)。主结果见报告中的 `pairing`、`metrics`、`source_pairs` 和 `decision.candidates`。
+
 ## Run2-A 末步配对分析
 
 在 RSML-3 含分析脚本的发布目录中，检查卡 1 空闲后执行。读取已完成筛选报告标明的训练版本和末步权重。按 64 对来源图配对重采样，每次重新汇总像素混淆计数。探索性区间与预先确定的七路判定分开报告。

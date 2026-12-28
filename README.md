@@ -6,6 +6,12 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 [最新进展](docs/最新进展.md) · [13 份调研](docs/调研/README.md) · [Run1 设计与执行](docs/experiments/v1_quadtally/Run1_设计与执行记录.md) · [服务器与数据](docs/QuadTally-CD_服务器环境与数据说明.md) · [实验指标](docs/experiment_metrics.xlsx)
 
+## Run3-A 低权重监督与格内定位
+
+**2026-12-28 23:55，RSML-3 物理 GPU 0 启动 A2-low → A5-low 串行训练。** 两组各 49,500 步，从第 9,901 步起将额外混合格数量损失权重设为 0.01。与 Run2 的 0、0.1 同期对照，另对 A5 去掉整格共同偏移，比较格内相对位置修正对纯格与混合格的影响。训练后在卡 0 统一评测十四条路径。
+
+[实验方案与判定](docs/experiments/v1_quadtally/Run3-A_实验方案.md) · [执行记录](docs/experiments/v1_quadtally/Run3-A_执行记录.md) · [训练计划](docs/experiments/v1_quadtally/Run3-A_plan.json) · [队列与恢复](train_scripts/v1_quadtally/Run3-A/README.md)
+
 ## Run2-B 混合格数量监督消融
 
 **2026-12-28，RSML-3 物理 GPU 0 完成两组训练和八路重评。** 保留 0.2 全格数量损失、关闭额外混合格项后，A2、A5 末步全图 F1 分别提高 0.5433、0.2588 个百分点，混合格 F1 分别下降 8.9779、14.5160 个百分点。A2-off 末步全图 F1 达到 91.9282%，低于 A1 0.0195 个百分点。三个候选均未达到独立确认条件。
@@ -68,12 +74,12 @@ python -m pytest tests -q
 python -m models.complexity
 ```
 
-在 RSML-3 的 Run2-B 原始发布目录检查数据和权重，预览严格配对队列。
+在 RSML-3 的 Run3-A 原始发布目录检查数据和权重，预览严格配对队列。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/releases/b9c30ed70ab7
+cd -P /home/yqwang/projects/QuadTally-CD/releases/4398ce180da3
 bash train_scripts/v1_quadtally/Run1/prepare_assets.sh
-DRY_RUN=1 bash train_scripts/v1_quadtally/Run2-B/queue.sh
+DRY_RUN=1 bash train_scripts/v1_quadtally/Run3-A/queue.sh
 ```
 
 [Run1 启动说明](train_scripts/v1_quadtally/Run1/README.md) 包括单组训练、校准、同召回诊断和评测。首轮按来源图划分 LEVIR 训练集，四组各训练 49,500 步，以相同步数比较并单列验证最佳检查点。

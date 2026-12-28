@@ -2,9 +2,10 @@
 
 [实验方案](../../../docs/experiments/v1_quadtally/Run3-A_实验方案.md) · [冻结计划](../../../docs/experiments/v1_quadtally/Run3-A_plan.json) · [队列](queue.sh)
 
-首次从 RSML-3 的 `/home/yqwang/projects/QuadTally-CD/current` 进入，记录 `pwd -P` 和 `.commit`，之后始终回到原训练发布目录。核对 Run2 两轮的六份末步权重时只使用 CPU。
+本轮查询和恢复固定使用[原训练发布目录](../../../docs/experiments/v1_quadtally/Run3-A_执行记录.md)。核对 Run2 两轮的六份末步权重时只使用 CPU。
 
 ```bash
+cd -P /home/yqwang/projects/QuadTally-CD/releases/4398ce180da3
 nvidia-smi -i 0
 cat .commit
 DRY_RUN=1 bash train_scripts/v1_quadtally/Run3-A/queue.sh
