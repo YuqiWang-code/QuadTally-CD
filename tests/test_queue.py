@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -208,6 +209,87 @@ def test_run2a_shares_gpu_for_training_waits_only_for_screen_and_resumes(tmp_pat
     assert result["status"] == "completed" and result["skipped"] and result["gpu"] == 1
     assert calls == ["models.train", "tools.screen_run2a", "tools.screen_run2a"]
     assert sleeps == [60] * 7
+    save_json(report, {"status": "completed", "plan": plan, "code_commit": "other"})
+    with pytest.raises(RuntimeError, match="report-mismatch"):
+        queue_run.main(args)
+
+
+@pytest.fixture
+def ablation(queue):
+    _, args = queue
+    plan = json.loads((ROOT / "docs/experiments/v1_quadtally/Run2-B_plan.json").read_text(encoding="utf-8"))
+    save_json(Path(args[1]), plan)
+    return plan, args[:-2]
+
+
+def test_run2b_preview_pins_gpu_zero_and_orders_off_arms(tmp_path, ablation, capsys):
+    plan, args = ablation
+    assert plan["approved"] and plan["steps"] == plan["mixed_after"] == 49500
+    assert plan["train_min_free_mib"] == 16384
+    queue_run.main([*args, "--dry-run"])
+    preview = capsys.readouterr().out
+    assert "gpu=0 tasks=2" in preview
+    assert preview.index("--variant a2") < preview.index("--variant a5") < preview.index("tools.screen_run2b")
+    assert preview.count("--resume auto") == 2
+    with pytest.raises(ValueError, match="physical GPU 0"):
+        queue_run.main([*args, "--gpu", "1", "--status"])
+    save_json(Path(args[1]), {**plan, "gpu": 1})
+    with pytest.raises(ValueError, match="physical GPU 0"):
+        queue_run.main([*args, "--gpu", "0"])
+    assert not (tmp_path / "out").exists()
+
+
+def test_run2b_checks_reference_before_training_and_resumes_own_screen(tmp_path, ablation, monkeypatch):
+    plan, args = ablation
+    root = tmp_path / "out" / plan["version"]
+    status = root / "Run2-B_queue_state.json"
+    report = root / "Run2-B_screen_report.json"
+    events = []
+    blocked = True
+
+    def reference(current, outputs, checkpoints):
+        assert current == plan and outputs == tmp_path / "out" and checkpoints == tmp_path / "weights"
+        assert (root / "Run2-B_logs/queue.lock").is_file()
+        events.append("reference")
+        if blocked:
+            raise ValueError("missing Run2-A")
+
+    # Busy during both training launches, then two consecutive idle samples for measurement.
+    samples = iter([(16383, 0), (16384, 1), (17000, 1), (32000, 1), (32000, 0), (32000, 0)])
+
+    def usage(gpu):
+        assert gpu == 0
+        free, jobs = next(samples)
+        return dict(gpu_uuid="GPU-card-zero", free_mib=free, compute_processes=jobs,
+                    utilization_pct=99 if jobs else 0)
+
+    def launch(cmd, *, env, **kwargs):
+        assert env["CUDA_VISIBLE_DEVICES"] == "GPU-card-zero"
+        if cmd[2] == "models.train":
+            arm = cmd[cmd.index("--variant") + 1]
+            events.append(arm)
+            store(tmp_path, plan, arm, 36, plan["steps"])
+        else:
+            assert cmd[2] == "tools.screen_run2b"
+            events.append("screen")
+            save_json(report, {"status": "completed", "plan": plan, "code_commit": "local"})
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setitem(sys.modules, "tools.screen_run2b", SimpleNamespace(check_reference=reference))
+    monkeypatch.setattr(queue_run, "gpu_usage", usage)
+    monkeypatch.setattr(queue_run.subprocess, "run", launch)
+    monkeypatch.setattr(queue_run.time, "sleep", events.append)
+    with pytest.raises(ValueError, match="missing Run2-A"):
+        queue_run.main(args)
+    assert json.loads(status.read_text())["status"] == "failed"
+    blocked = False
+    save_json(root / "Run2-A_screen_report.json", {"status": "completed", "code_commit": "other"})
+    queue_run.main(args)
+    assert events == ["reference", "reference", 60, "a2", "a5", 60, 60, "screen"]
+    queue_run.main(args)
+    state = json.loads(status.read_text())
+    assert state["status"] == "completed" and state["skipped"] and state["gpu"] == 0
+    assert len(state["completed"]) == 2 and events[-1] == "reference"
     save_json(report, {"status": "completed", "plan": plan, "code_commit": "other"})
     with pytest.raises(RuntimeError, match="report-mismatch"):
         queue_run.main(args)

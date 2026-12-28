@@ -12,6 +12,8 @@ import time
 
 from models.experiment import ROOT, code_commit, plan_seeds, run_path, save_json, training_spec
 
+SCREENS = {"Run2-A": (1, "tools.screen_run2a"), "Run2-B": (0, "tools.screen_run2b")}
+
 
 def now():
     return datetime.now().astimezone().isoformat(timespec="seconds")
@@ -53,10 +55,12 @@ class Queue:
     def __init__(self, args):
         self.args = args
         self.plan = json.loads(args.plan.read_text(encoding="utf-8"))
-        self.screening = self.plan["run"] == "Run2-A"
+        self.screening = self.plan["run"] in SCREENS
         self.gpu = self.plan.get("gpu", 0) if args.gpu is None else args.gpu
-        if self.screening and (self.gpu != 1 or self.plan.get("gpu") != 1):
-            raise ValueError("Run2-A requires physical GPU 1")
+        if self.screening:
+            required, self.screen_module = SCREENS[self.plan["run"]]
+            if self.gpu != required or self.plan.get("gpu") != required:
+                raise ValueError(f"{self.plan['run']} requires physical GPU {required}")
         self.revision = code_commit()
         self.root = args.output_root / self.plan["version"]
         self.logs = self.root / (self.plan["run"] + "_logs")
@@ -101,14 +105,14 @@ class Queue:
 
     def summarize(self):
         if self.screening:
-            return [sys.executable, "-m", "tools.screen_run2a", "--plan", str(self.args.plan),
+            return [sys.executable, "-m", self.screen_module, "--plan", str(self.args.plan),
                     "--outputs", str(self.args.output_root), "--checkpoints", str(self.args.checkpoint_root),
                     "--data-root", str(self.args.data_root), "--device", "cuda"]
         return [sys.executable, "-m", "tools.summarize", "--plan", str(self.args.plan),
                 "--outputs", str(self.args.output_root)]
 
     def screen_progress(self):
-        path = self.root / "Run2-A_screen_report.json"
+        path = self.root / (self.plan["run"] + "_screen_report.json")
         if not path.is_file():
             return "pending"
         report = json.loads(path.read_text(encoding="utf-8"))
@@ -151,21 +155,23 @@ class Queue:
             return result.returncode
 
     def prepare_gpu(self, task):
-        """Run2-A shares the card for training and measures latency on an idle card."""
+        """Allow shared training, reserving two idle samples for the latency screen."""
+        measure = task == "screen"
+        minimum = self.plan["min_free_mib"]
+        if self.screening and not measure:
+            minimum = self.plan["train_min_free_mib"] if self.plan["run"] == "Run2-B" else 0
         idle_samples = 0
         while True:
             if self.screening:
                 usage = gpu_usage(self.gpu)
                 self.context["gpu_uuid"] = usage.pop("gpu_uuid")
-                if task != "screen":
-                    return usage
-                idle = not usage["compute_processes"] and usage["utilization_pct"] <= 5
             else:
                 usage = {"free_mib": free_memory(self.gpu)}
-                idle = True
-            available = idle and usage["free_mib"] >= self.plan["min_free_mib"]
+            available = usage["free_mib"] >= minimum
+            if measure:
+                available = available and not usage["compute_processes"] and usage["utilization_pct"] <= 5
             idle_samples = idle_samples + 1 if available else 0
-            if idle_samples >= (2 if self.screening else 1):
+            if idle_samples >= (2 if measure else 1):
                 return usage
             usage["idle_samples"] = idle_samples
             self.record("waiting", task, **usage)
@@ -183,6 +189,9 @@ class Queue:
                             "completed": [], "total": len(self.jobs)}
             task = "start"
             try:
+                if self.plan["run"] == "Run2-B":
+                    from tools.screen_run2b import check_reference
+                    check_reference(self.plan, self.args.output_root, self.args.checkpoint_root)
                 for arm, seed, rel in self.jobs:
                     task = rel.parent.name
                     progress = self.progress(arm, seed, rel)
