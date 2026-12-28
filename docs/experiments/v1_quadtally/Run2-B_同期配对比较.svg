@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="528" viewBox="0 0 1320 528" role="img" aria-labelledby="title desc">
+<title id="title">Run2-B 对比 Run2-A 的 18 次同期验证</title>
+<desc id="desc">第 9,901 步起，两阶段的混合格额外监督不同。A2 和 A5 关闭该项后的全图 F1 在后半程上升，混合格 F1 下降。A5 的混合格 F1 降幅更大。</desc>
+<rect width="1320" height="528" fill="#F3F6F9"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32.0" y="43.0" fill="#142F48" font-size="26" font-weight="700" text-anchor="start">关闭额外混合格监督后，全图与混合格 F1 的变化方向相反</text>
+<text x="32.0" y="78.0" fill="#47637A" font-size="17" font-weight="400" text-anchor="start">LEVIR-CD-256 验证集    /    种子 36    /    同一步数下 off 减 on，单位为百分点</text>
+<line x1="1002.0" y1="48.0" x2="1044.0" y2="48.0" stroke="#007867" stroke-width="4" />
+<text x="1053.0" y="55.0" fill="#007867" font-size="20" font-weight="700" text-anchor="start">A2</text>
+<line x1="1146.0" y1="48.0" x2="1188.0" y2="48.0" stroke="#A8411A" stroke-width="4" stroke-dasharray="8 4"/>
+<text x="1197.0" y="55.0" fill="#A8411A" font-size="20" font-weight="700" text-anchor="start">A5</text>
+<rect x="24" y="104" width="626" height="406" fill="white" rx="12"/>
+<text x="48.0" y="141.0" fill="#142F48" font-size="21" font-weight="700" text-anchor="start">全图 F1 差值</text>
+<line x1="87.0" y1="168.0" x2="546.0" y2="168.0" stroke="#DCE5ED" stroke-width="1" />
+<text x="74.0" y="173.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">+0.6</text>
+<line x1="87.0" y1="228.0" x2="546.0" y2="228.0" stroke="#DCE5ED" stroke-width="1" />
+<text x="74.0" y="233.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">+0.3</text>
+<line x1="87.0" y1="288.0" x2="546.0" y2="288.0" stroke="#8EA4B6" stroke-width="1.6" />
+<text x="74.0" y="293.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">0</text>
+<line x1="87.0" y1="348.0" x2="546.0" y2="348.0" stroke="#DCE5ED" stroke-width="1" />
+<text x="74.0" y="353.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">-0.3</text>
+<line x1="87.0" y1="408.0" x2="546.0" y2="408.0" stroke="#DCE5ED" stroke-width="1" />
+<text x="74.0" y="413.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">-0.6</text>
+<text x="87.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">2.75</text>
+<text x="168.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">11</text>
+<text x="276.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">22</text>
+<text x="384.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">33</text>
+<text x="492.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">44</text>
+<text x="546.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">49.5</text>
+<line x1="157.2" y1="165.0" x2="157.2" y2="408.0" stroke="#889BAB" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="166.2" y="192.0" fill="#47637A" font-size="14" font-weight="500" text-anchor="start">9,901 步</text>
+<text x="317.0" y="480.0" fill="#47637A" font-size="16" font-weight="400" text-anchor="middle">训练步数（千步）</text>
+<polyline points="87.0,288.0 114.0,288.0 141.0,288.0 168.0,324.6 195.0,256.6 222.0,277.1 249.0,235.1 276.0,206.3 303.0,211.0 330.0,209.5 357.0,202.2 384.0,198.9 411.0,177.7 438.0,191.2 465.0,188.9 492.0,175.4 519.0,173.3 546.0,179.3" fill="none" stroke="#007867" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="87.0" cy="288.0" r="4.2" fill="#007867"><title>A2 · 第 2750 步 · 0.0000 个百分点</title></circle>
+<circle cx="114.0" cy="288.0" r="4.2" fill="#007867"><title>A2 · 第 5500 步 · 0.0000 个百分点</title></circle>
+<circle cx="141.0" cy="288.0" r="4.2" fill="#007867"><title>A2 · 第 8250 步 · 0.0000 个百分点</title></circle>
+<circle cx="168.0" cy="324.6" r="4.2" fill="#007867"><title>A2 · 第 11000 步 · -0.1831 个百分点</title></circle>
+<circle cx="195.0" cy="256.6" r="4.2" fill="#007867"><title>A2 · 第 13750 步 · 0.1572 个百分点</title></circle>
+<circle cx="222.0" cy="277.1" r="4.2" fill="#007867"><title>A2 · 第 16500 步 · 0.0543 个百分点</title></circle>
+<circle cx="249.0" cy="235.1" r="4.2" fill="#007867"><title>A2 · 第 19250 步 · 0.2645 个百分点</title></circle>
+<circle cx="276.0" cy="206.3" r="4.2" fill="#007867"><title>A2 · 第 22000 步 · 0.4084 个百分点</title></circle>
+<circle cx="303.0" cy="211.0" r="4.2" fill="#007867"><title>A2 · 第 24750 步 · 0.3850 个百分点</title></circle>
+<circle cx="330.0" cy="209.5" r="4.2" fill="#007867"><title>A2 · 第 27500 步 · 0.3925 个百分点</title></circle>
+<circle cx="357.0" cy="202.2" r="4.2" fill="#007867"><title>A2 · 第 30250 步 · 0.4291 个百分点</title></circle>
+<circle cx="384.0" cy="198.9" r="4.2" fill="#007867"><title>A2 · 第 33000 步 · 0.4455 个百分点</title></circle>
+<circle cx="411.0" cy="177.7" r="4.2" fill="#007867"><title>A2 · 第 35750 步 · 0.5517 个百分点</title></circle>
+<circle cx="438.0" cy="191.2" r="4.2" fill="#007867"><title>A2 · 第 38500 步 · 0.4839 个百分点</title></circle>
+<circle cx="465.0" cy="188.9" r="4.2" fill="#007867"><title>A2 · 第 41250 步 · 0.4953 个百分点</title></circle>
+<circle cx="492.0" cy="175.4" r="4.2" fill="#007867"><title>A2 · 第 44000 步 · 0.5628 个百分点</title></circle>
+<circle cx="519.0" cy="173.3" r="4.2" fill="#007867"><title>A2 · 第 46750 步 · 0.5735 个百分点</title></circle>
+<circle cx="546.0" cy="179.3" r="4.2" fill="#007867"><title>A2 · 第 49500 步 · 0.5433 个百分点</title></circle>
+<text x="557.0" y="185.3" fill="#007867" font-size="17" font-weight="700" text-anchor="start">+0.5433</text>
+<polyline points="87.0,288.0 114.0,288.0 141.0,288.0 168.0,327.9 195.0,404.3 222.0,334.8 249.0,266.3 276.0,277.4 303.0,264.7 330.0,247.8 357.0,245.1 384.0,241.8 411.0,214.1 438.0,231.5 465.0,236.1 492.0,230.8 519.0,225.8 546.0,236.2" fill="none" stroke="#A8411A" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 4"/>
+<rect x="83.5" y="284.5" width="7" height="7" fill="#A8411A"><title>A5 · 第 2750 步 · 0.0000 个百分点</title></rect>
+<rect x="110.5" y="284.5" width="7" height="7" fill="#A8411A"><title>A5 · 第 5500 步 · 0.0000 个百分点</title></rect>
+<rect x="137.5" y="284.5" width="7" height="7" fill="#A8411A"><title>A5 · 第 8250 步 · 0.0000 个百分点</title></rect>
+<rect x="164.5" y="324.4" width="7" height="7" fill="#A8411A"><title>A5 · 第 11000 步 · -0.1993 个百分点</title></rect>
+<rect x="191.5" y="400.8" width="7" height="7" fill="#A8411A"><title>A5 · 第 13750 步 · -0.5814 个百分点</title></rect>
+<rect x="218.5" y="331.3" width="7" height="7" fill="#A8411A"><title>A5 · 第 16500 步 · -0.2340 个百分点</title></rect>
+<rect x="245.5" y="262.8" width="7" height="7" fill="#A8411A"><title>A5 · 第 19250 步 · 0.1084 个百分点</title></rect>
+<rect x="272.5" y="273.9" width="7" height="7" fill="#A8411A"><title>A5 · 第 22000 步 · 0.0528 个百分点</title></rect>
+<rect x="299.5" y="261.2" width="7" height="7" fill="#A8411A"><title>A5 · 第 24750 步 · 0.1163 个百分点</title></rect>
+<rect x="326.5" y="244.3" width="7" height="7" fill="#A8411A"><title>A5 · 第 27500 步 · 0.2008 个百分点</title></rect>
+<rect x="353.5" y="241.6" width="7" height="7" fill="#A8411A"><title>A5 · 第 30250 步 · 0.2144 个百分点</title></rect>
+<rect x="380.5" y="238.3" width="7" height="7" fill="#A8411A"><title>A5 · 第 33000 步 · 0.2312 个百分点</title></rect>
+<rect x="407.5" y="210.6" width="7" height="7" fill="#A8411A"><title>A5 · 第 35750 步 · 0.3697 个百分点</title></rect>
+<rect x="434.5" y="228.0" width="7" height="7" fill="#A8411A"><title>A5 · 第 38500 步 · 0.2825 个百分点</title></rect>
+<rect x="461.5" y="232.6" width="7" height="7" fill="#A8411A"><title>A5 · 第 41250 步 · 0.2595 个百分点</title></rect>
+<rect x="488.5" y="227.3" width="7" height="7" fill="#A8411A"><title>A5 · 第 44000 步 · 0.2858 个百分点</title></rect>
+<rect x="515.5" y="222.3" width="7" height="7" fill="#A8411A"><title>A5 · 第 46750 步 · 0.3112 个百分点</title></rect>
+<rect x="542.5" y="232.7" width="7" height="7" fill="#A8411A"><title>A5 · 第 49500 步 · 0.2588 个百分点</title></rect>
+<text x="557.0" y="242.2" fill="#A8411A" font-size="17" font-weight="700" text-anchor="start">+0.2588</text>
+<rect x="670" y="104" width="626" height="406" fill="white" rx="12"/>
+<text x="694.0" y="141.0" fill="#142F48" font-size="21" font-weight="700" text-anchor="start">混合格 F1 差值</text>
+<line x1="733.0" y1="168.0" x2="1192.0" y2="168.0" stroke="#8EA4B6" stroke-width="1.6" />
+<text x="720.0" y="173.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">0</text>
+<line x1="733.0" y1="228.0" x2="1192.0" y2="228.0" stroke="#DCE5ED" stroke-width="1" />
+<text x="720.0" y="233.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">-4</text>
+<line x1="733.0" y1="288.0" x2="1192.0" y2="288.0" stroke="#DCE5ED" stroke-width="1" />
+<text x="720.0" y="293.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">-8</text>
+<line x1="733.0" y1="348.0" x2="1192.0" y2="348.0" stroke="#DCE5ED" stroke-width="1" />
+<text x="720.0" y="353.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">-12</text>
+<line x1="733.0" y1="408.0" x2="1192.0" y2="408.0" stroke="#DCE5ED" stroke-width="1" />
+<text x="720.0" y="413.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="end">-16</text>
+<text x="733.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">2.75</text>
+<text x="814.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">11</text>
+<text x="922.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">22</text>
+<text x="1030.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">33</text>
+<text x="1138.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">44</text>
+<text x="1192.0" y="435.0" fill="#47637A" font-size="15" font-weight="400" text-anchor="middle">49.5</text>
+<line x1="803.2" y1="165.0" x2="803.2" y2="408.0" stroke="#889BAB" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="812.2" y="202.0" fill="#47637A" font-size="14" font-weight="500" text-anchor="start">9,901 步</text>
+<text x="963.0" y="480.0" fill="#47637A" font-size="16" font-weight="400" text-anchor="middle">训练步数（千步）</text>
+<polyline points="733.0,168.0 760.0,168.0 787.0,168.0 814.0,237.0 841.0,274.3 868.0,256.5 895.0,272.5 922.0,282.9 949.0,293.9 976.0,306.1 1003.0,294.5 1030.0,293.4 1057.0,304.2 1084.0,307.4 1111.0,302.3 1138.0,308.5 1165.0,304.8 1192.0,302.7" fill="none" stroke="#007867" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="733.0" cy="168.0" r="4.2" fill="#007867"><title>A2 · 第 2750 步 · 0.0000 个百分点</title></circle>
+<circle cx="760.0" cy="168.0" r="4.2" fill="#007867"><title>A2 · 第 5500 步 · 0.0000 个百分点</title></circle>
+<circle cx="787.0" cy="168.0" r="4.2" fill="#007867"><title>A2 · 第 8250 步 · 0.0000 个百分点</title></circle>
+<circle cx="814.0" cy="237.0" r="4.2" fill="#007867"><title>A2 · 第 11000 步 · -4.5978 个百分点</title></circle>
+<circle cx="841.0" cy="274.3" r="4.2" fill="#007867"><title>A2 · 第 13750 步 · -7.0866 个百分点</title></circle>
+<circle cx="868.0" cy="256.5" r="4.2" fill="#007867"><title>A2 · 第 16500 步 · -5.9020 个百分点</title></circle>
+<circle cx="895.0" cy="272.5" r="4.2" fill="#007867"><title>A2 · 第 19250 步 · -6.9644 个百分点</title></circle>
+<circle cx="922.0" cy="282.9" r="4.2" fill="#007867"><title>A2 · 第 22000 步 · -7.6591 个百分点</title></circle>
+<circle cx="949.0" cy="293.9" r="4.2" fill="#007867"><title>A2 · 第 24750 步 · -8.3955 个百分点</title></circle>
+<circle cx="976.0" cy="306.1" r="4.2" fill="#007867"><title>A2 · 第 27500 步 · -9.2047 个百分点</title></circle>
+<circle cx="1003.0" cy="294.5" r="4.2" fill="#007867"><title>A2 · 第 30250 步 · -8.4366 个百分点</title></circle>
+<circle cx="1030.0" cy="293.4" r="4.2" fill="#007867"><title>A2 · 第 33000 步 · -8.3603 个百分点</title></circle>
+<circle cx="1057.0" cy="304.2" r="4.2" fill="#007867"><title>A2 · 第 35750 步 · -9.0782 个百分点</title></circle>
+<circle cx="1084.0" cy="307.4" r="4.2" fill="#007867"><title>A2 · 第 38500 步 · -9.2946 个百分点</title></circle>
+<circle cx="1111.0" cy="302.3" r="4.2" fill="#007867"><title>A2 · 第 41250 步 · -8.9526 个百分点</title></circle>
+<circle cx="1138.0" cy="308.5" r="4.2" fill="#007867"><title>A2 · 第 44000 步 · -9.3685 个百分点</title></circle>
+<circle cx="1165.0" cy="304.8" r="4.2" fill="#007867"><title>A2 · 第 46750 步 · -9.1222 个百分点</title></circle>
+<circle cx="1192.0" cy="302.7" r="4.2" fill="#007867"><title>A2 · 第 49500 步 · -8.9779 个百分点</title></circle>
+<text x="1203.0" y="308.7" fill="#007867" font-size="17" font-weight="700" text-anchor="start">-8.9779</text>
+<polyline points="733.0,168.0 760.0,168.0 787.0,168.0 814.0,299.4 841.0,320.2 868.0,363.5 895.0,390.5 922.0,394.8 949.0,375.4 976.0,398.7 1003.0,384.4 1030.0,377.0 1057.0,395.1 1084.0,395.5 1111.0,382.0 1138.0,392.3 1165.0,389.4 1192.0,385.7" fill="none" stroke="#A8411A" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 4"/>
+<rect x="729.5" y="164.5" width="7" height="7" fill="#A8411A"><title>A5 · 第 2750 步 · 0.0000 个百分点</title></rect>
+<rect x="756.5" y="164.5" width="7" height="7" fill="#A8411A"><title>A5 · 第 5500 步 · 0.0000 个百分点</title></rect>
+<rect x="783.5" y="164.5" width="7" height="7" fill="#A8411A"><title>A5 · 第 8250 步 · 0.0000 个百分点</title></rect>
+<rect x="810.5" y="295.9" width="7" height="7" fill="#A8411A"><title>A5 · 第 11000 步 · -8.7590 个百分点</title></rect>
+<rect x="837.5" y="316.7" width="7" height="7" fill="#A8411A"><title>A5 · 第 13750 步 · -10.1449 个百分点</title></rect>
+<rect x="864.5" y="360.0" width="7" height="7" fill="#A8411A"><title>A5 · 第 16500 步 · -13.0337 个百分点</title></rect>
+<rect x="891.5" y="387.0" width="7" height="7" fill="#A8411A"><title>A5 · 第 19250 步 · -14.8332 个百分点</title></rect>
+<rect x="918.5" y="391.3" width="7" height="7" fill="#A8411A"><title>A5 · 第 22000 步 · -15.1221 个百分点</title></rect>
+<rect x="945.5" y="371.9" width="7" height="7" fill="#A8411A"><title>A5 · 第 24750 步 · -13.8258 个百分点</title></rect>
+<rect x="972.5" y="395.2" width="7" height="7" fill="#A8411A"><title>A5 · 第 27500 步 · -15.3801 个百分点</title></rect>
+<rect x="999.5" y="380.9" width="7" height="7" fill="#A8411A"><title>A5 · 第 30250 步 · -14.4278 个百分点</title></rect>
+<rect x="1026.5" y="373.5" width="7" height="7" fill="#A8411A"><title>A5 · 第 33000 步 · -13.9355 个百分点</title></rect>
+<rect x="1053.5" y="391.6" width="7" height="7" fill="#A8411A"><title>A5 · 第 35750 步 · -15.1430 个百分点</title></rect>
+<rect x="1080.5" y="392.0" width="7" height="7" fill="#A8411A"><title>A5 · 第 38500 步 · -15.1689 个百分点</title></rect>
+<rect x="1107.5" y="378.5" width="7" height="7" fill="#A8411A"><title>A5 · 第 41250 步 · -14.2648 个百分点</title></rect>
+<rect x="1134.5" y="388.8" width="7" height="7" fill="#A8411A"><title>A5 · 第 44000 步 · -14.9525 个百分点</title></rect>
+<rect x="1161.5" y="385.9" width="7" height="7" fill="#A8411A"><title>A5 · 第 46750 步 · -14.7605 个百分点</title></rect>
+<rect x="1188.5" y="382.2" width="7" height="7" fill="#A8411A"><title>A5 · 第 49500 步 · -14.5160 个百分点</title></rect>
+<text x="1203.0" y="391.7" fill="#A8411A" font-size="17" font-weight="700" text-anchor="start">-14.5160</text>
+</g></svg>

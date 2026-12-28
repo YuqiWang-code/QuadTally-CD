@@ -2,7 +2,7 @@
 
 [Run0 全训练集基线](Run0_baseline.md) · [Run1 配对比较](v1_quadtally/Run1_设计与执行记录.md) · [Run2-A 预注册判定](v1_quadtally/Run2-A_设计与执行记录.md) · [长期指标表](../experiment_metrics.xlsx)
 
-[Run2-A 七路机制复盘](v1_quadtally/Run2-A_结果复盘.md) · [Run2-B 损失消融方案](v1_quadtally/Run2-B_实验方案.md) · [Run2-B 执行记录](v1_quadtally/Run2-B_执行记录.md)
+[Run2-A 七路机制复盘](v1_quadtally/Run2-A_结果复盘.md) · [Run2-B 损失消融方案](v1_quadtally/Run2-B_实验方案.md) · [Run2-B 执行记录](v1_quadtally/Run2-B_执行记录.md) · [Run2-B 同期比较与八路复盘](v1_quadtally/Run2-B_结果复盘.md)
 
 ## 实验设计与结论
 

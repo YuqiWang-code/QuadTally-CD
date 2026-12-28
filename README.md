@@ -8,9 +8,9 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 ## Run2-B 混合格数量监督消融
 
-**2026-12-28 16:43，RSML-3 物理 GPU 0 已启动 A2-off → A5-off 串行队列。** 两组各训练 49,500 步，保留权重 0.2 的全格数量损失，关闭额外混合格项。复用 Run2-A 的四组末步权重，在同一卡上比较八条路径，区分训练监督与推理读出对纯格错误、混合格定位和全图 F1 的影响。
+**2026-12-28，RSML-3 物理 GPU 0 完成两组训练和八路重评。** 保留 0.2 全格数量损失、关闭额外混合格项后，A2、A5 末步全图 F1 分别提高 0.5433、0.2588 个百分点，混合格 F1 分别下降 8.9779、14.5160 个百分点。A2-off 末步全图 F1 达到 91.9282%，低于 A1 0.0195 个百分点。三个候选均未达到独立确认条件。
 
-[执行记录](docs/experiments/v1_quadtally/Run2-B_执行记录.md) · [实验方案与判定](docs/experiments/v1_quadtally/Run2-B_实验方案.md) · [训练计划](docs/experiments/v1_quadtally/Run2-B_plan.json) · [队列与恢复](train_scripts/v1_quadtally/Run2-B/README.md)
+[最佳六指标、同期曲线与末步八路复盘](docs/experiments/v1_quadtally/Run2-B_结果复盘.md) · [执行记录](docs/experiments/v1_quadtally/Run2-B_执行记录.md) · [实验方案与判定](docs/experiments/v1_quadtally/Run2-B_实验方案.md) · [训练计划](docs/experiments/v1_quadtally/Run2-B_plan.json) · [队列与恢复](train_scripts/v1_quadtally/Run2-B/README.md)
 
 ## Run2-A 核心机制筛选
 
