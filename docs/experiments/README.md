@@ -2,7 +2,7 @@
 
 [Run0 全训练集基线](Run0_baseline.md) · [Run1 配对比较](v1_quadtally/Run1_设计与执行记录.md) · [Run2-A 预注册判定](v1_quadtally/Run2-A_设计与执行记录.md) · [长期指标表](../experiment_metrics.xlsx)
 
-[Run2-A 七路机制复盘](v1_quadtally/Run2-A_结果复盘.md) · [Run2-B 损失消融方案](v1_quadtally/Run2-B_实验方案.md)
+[Run2-A 七路机制复盘](v1_quadtally/Run2-A_结果复盘.md) · [Run2-B 损失消融方案](v1_quadtally/Run2-B_实验方案.md) · [Run2-B 执行记录](v1_quadtally/Run2-B_执行记录.md)
 
 ## 实验设计与结论
 
@@ -34,7 +34,9 @@
 
 ## 训练与恢复
 
-训练目录由计划中的轮次、数据集、组别与种子确定，归集以各组配置的总步数为准。不同预算使用独立轮次。严格配对汇总要求全部种子和对照在相同训练版本下完成。
+训练目录由计划中的轮次、数据集、组别与种子确定，归集以各组配置的总步数为准。不同预算使用独立轮次。阶段内严格配对要求全部种子和对照在相同训练版本下完成。
+
+Run2-B 复用 Run2-A 末步权重，分别固定两个阶段的训练版本。跨阶段按同架构核对初始化、采样、训练配置和干预前验证计数，再在卡 0 统一重评两阶段的末步权重。[配对规则](v1_quadtally/Run2-B_实验方案.md)与[队列说明](../../train_scripts/v1_quadtally/Run2-B/README.md)分别规定判定条件和恢复路径。
 
 Run2-A 在第 0 步、每 500 步、每次验证和末步更新 `last.pth`，保留优化器、随机状态、数据进度、区间损失、历史验证及最佳模型。恢复时使用同一版本和工作进程数，从最近完整断点继续。`summary.json` 显示最近验证步。[队列说明](../../train_scripts/v1_quadtally/Run2-A/README.md)列出恢复和停止条件。
 

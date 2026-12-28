@@ -5,3 +5,5 @@
 Run2-A 的队列状态、日志与实验报告分别位于版本目录下的 `Run2-A_queue_state.json`、`Run2-A_logs/` 与 `Run2-A_screen_report.json`。中断期间的 summary 对应最近验证，续训步数以独立权重目录的 last 为准。机器环境日志、实时进程状态与调度日志保存在本地和服务器，公开实验记录单列提交与启动信息。
 
 [七路报告](v1_quadtally/Run2-A_screen_report.json)记录 dev 强度、末步六指标、分区错误和延迟判定。[来源配对报告](v1_quadtally/Run2-A_source_pairs.json)按相同顺序保存五种不同预测在 64 对验证原图上的混淆计数及重采样区间。解释见[Run2-A 复盘](../docs/experiments/v1_quadtally/Run2-A_结果复盘.md)。
+
+[Run2-B](../docs/experiments/v1_quadtally/Run2-B_执行记录.md) 的 A2-off、A5-off 对应 `Run2-B_A2_LEVIR_seed36_strict` 和 `Run2-B_A5_LEVIR_seed36_strict`。队列状态与日志在 `v1_quadtally/Run2-B_queue_state.json` 和 `v1_quadtally/Run2-B_logs/`。两组完成并重评后，`v1_quadtally/Run2-B_screen_report.json` 汇总六组训练的最佳与末步指标、八路重评、配对差值及判定。

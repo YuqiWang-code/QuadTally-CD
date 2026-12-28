@@ -4,10 +4,10 @@
 
 ## 启动与续训
 
-首次发布后从 RSML-3 的 current 进入，记录物理目录和版本。检查 Run2-A 的末步数据与权重时只用 CPU。
+[本轮队列](../../../docs/experiments/v1_quadtally/Run2-B_执行记录.md)固定在 RSML-3 发布目录 `b9c30ed70ab7`。状态查询和续训均使用该目录。检查 Run2-A 的末步数据与权重时只用 CPU。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/current
+cd -P /home/yqwang/projects/QuadTally-CD/releases/b9c30ed70ab7
 pwd -P
 cat .commit
 run=train_scripts/v1_quadtally/Run2-B
@@ -35,7 +35,7 @@ tail -n 3 "$root/Run2-B_logs/Run2-B_A2_LEVIR_seed36_strict.log"
 tail -n 3 "$root/Run2-B_logs/Run2-B_A5_LEVIR_seed36_strict.log"
 ```
 
-状态文件中的显存、利用率均为启动或等待快照。实时情况以 `nvidia-smi -i 0` 为准。权重保存在 `/share_datasets/yqwang/checkpoints/QuadTally-CD/v1_quadtally/Run2-B_<组别>_LEVIR_seed36_strict/LEVIR-CD-256/`。
+状态文件中的显存、利用率均为启动或等待快照。实时情况以 `nvidia-smi -i 0` 为准。`--status` 中的 `resume` 表示已有未完成组的断点，运行状态见队列记录和最新日志。权重保存在 `/share_datasets/yqwang/checkpoints/QuadTally-CD/v1_quadtally/Run2-B_<组别>_LEVIR_seed36_strict/LEVIR-CD-256/`。
 
 ## 自动重评
 

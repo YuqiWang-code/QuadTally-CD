@@ -40,7 +40,7 @@ LEVIR 的 `train_<来源编号>_<切片编号>.png` 共有 445 个来源，每�
 python tools/server_sync.py upload
 python tools/server_sync.py check
 python tools/server_sync.py exec "nvidia-smi"
-python tools/server_sync.py exec "DRY_RUN=1 bash train_scripts/v1_quadtally/Run2-A/queue.sh"
+python tools/server_sync.py exec "cd -P /home/yqwang/projects/QuadTally-CD/releases/b9c30ed70ab7 && bash train_scripts/v1_quadtally/Run2-B/queue.sh --status"
 python tools/server_sync.py download
 ```
 

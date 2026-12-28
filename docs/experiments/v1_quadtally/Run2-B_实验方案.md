@@ -1,6 +1,6 @@
 # Run2-B · 额外混合格数量监督的配对消融
 
-**已批准，固定 RSML-3 物理 GPU 0。** [训练计划](Run2-B_plan.json) · [队列与恢复](../../../train_scripts/v1_quadtally/Run2-B/README.md) · [Run2-A 结果](Run2-A_结果复盘.md) · [阶段安排](Run2_设计与执行记录.md)
+**已批准，固定 RSML-3 物理 GPU 0。** [训练计划](Run2-B_plan.json) · [执行记录](Run2-B_执行记录.md) · [队列与恢复](../../../train_scripts/v1_quadtally/Run2-B/README.md) · [Run2-A 结果](Run2-A_结果复盘.md) · [阶段安排](Run2_设计与执行记录.md)
 
 核心问题是，取消第 9,901 步开始的混合格额外损失，能否减少轮廓附近的纯格错误，同时保留联合训练给位置直出带来的定位收益？本轮保留 A1 作为实际部署参照，A2 作为独立位置对照，完整 A5 用于量化同一权重上的读出效应。
 

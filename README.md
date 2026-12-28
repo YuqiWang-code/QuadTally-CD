@@ -6,11 +6,17 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 [最新进展](docs/最新进展.md) · [13 份调研](docs/调研/README.md) · [Run1 设计与执行](docs/experiments/v1_quadtally/Run1_设计与执行记录.md) · [服务器与数据](docs/QuadTally-CD_服务器环境与数据说明.md) · [实验指标](docs/experiment_metrics.xlsx)
 
+## Run2-B 混合格数量监督消融
+
+**2026-12-28 16:43，RSML-3 物理 GPU 0 已启动 A2-off → A5-off 串行队列。** 两组各训练 49,500 步，保留权重 0.2 的全格数量损失，关闭额外混合格项。复用 Run2-A 的四组末步权重，在同一卡上比较八条路径，区分训练监督与推理读出对纯格错误、混合格定位和全图 F1 的影响。
+
+[执行记录](docs/experiments/v1_quadtally/Run2-B_执行记录.md) · [实验方案与判定](docs/experiments/v1_quadtally/Run2-B_实验方案.md) · [训练计划](docs/experiments/v1_quadtally/Run2-B_plan.json) · [队列与恢复](train_scripts/v1_quadtally/Run2-B/README.md)
+
 ## Run2-A 核心机制筛选
 
 **四组训练与七路末步筛选已于 2026-12-28 完成。** LEVIR-CD-256 验证集、种子 36、单视图、阈值 0.5。A1 的全图 F1 最高（91.9478%），A2 的混合格 F1 最高（73.6499%）。A5 位置直出保留了相对 A1 的 2.8223 个百分点混合格收益，全图 F1 为 91.9460%。固定强度和局部门控均在开发集选择了零修正。
 
-完整 A5 在同权重位置直出的基础上净纠正 25,540 个混合格像素，同时增加 55,254 个纯格错误。四个候选均未满足预设的精度与速度条件。[Run2-B](docs/experiments/v1_quadtally/Run2-B_实验方案.md)拟新增两次配对训练，检验额外混合格数量监督的作用，尚未启动。
+完整 A5 在同权重位置直出的基础上净纠正 25,540 个混合格像素，同时增加 55,254 个纯格错误。四个候选均未满足预设的精度与速度条件。
 
 [最佳与末步六指标、七路复盘](docs/experiments/v1_quadtally/Run2-A_结果复盘.md) · [执行记录](docs/experiments/v1_quadtally/Run2-A_设计与执行记录.md) · [原始报告](outputs/v1_quadtally/Run2-A_screen_report.json) · [完整快照](docs/已归档的想法和快照/README.md)
 
@@ -62,12 +68,12 @@ python -m pytest tests -q
 python -m models.complexity
 ```
 
-在 RSML-3 的发布目录检查数据和权重，预览严格配对队列。
+在 RSML-3 的 Run2-B 原始发布目录检查数据和权重，预览严格配对队列。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/current
+cd -P /home/yqwang/projects/QuadTally-CD/releases/b9c30ed70ab7
 bash train_scripts/v1_quadtally/Run1/prepare_assets.sh
-DRY_RUN=1 bash train_scripts/v1_quadtally/Run2-A/queue.sh
+DRY_RUN=1 bash train_scripts/v1_quadtally/Run2-B/queue.sh
 ```
 
 [Run1 启动说明](train_scripts/v1_quadtally/Run1/README.md) 包括单组训练、校准、同召回诊断和评测。首轮按来源图划分 LEVIR 训练集，四组各训练 49,500 步，以相同步数比较并单列验证最佳检查点。
