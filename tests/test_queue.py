@@ -298,3 +298,41 @@ def test_ablation_checks_reference_and_resumes_own_screen(tmp_path, queue, monke
     save_json(report, {"status": "completed", "plan": plan, "code_commit": "other"})
     with pytest.raises(RuntimeError, match="report-mismatch"):
         queue_run.main(args)
+
+
+def test_run3a_screen_only_on_card_one(tmp_path, queue, monkeypatch, capsys):
+    _, args = queue
+    plan = json.loads((ROOT / "docs/experiments/v1_quadtally/Run3-A_plan.json").read_text())
+    save_json(Path(args[1]), plan)
+    monkeypatch.setattr(queue_run, "code_commit", lambda: "screen-rev")
+    with pytest.raises(ValueError, match="physical GPU 0"):
+        queue_run.main([*args, "--dry-run"])
+    args += ["--screen-from", "local"]
+    root = tmp_path / "out" / plan["version"]
+    monkeypatch.setitem(sys.modules, "tools.screen_run3a", SimpleNamespace(check_reference=lambda *args: None))
+    store(tmp_path, plan, "a2", 36, plan["steps"])
+    with pytest.raises(RuntimeError, match="pending"):
+        queue_run.main(args)
+    store(tmp_path, plan, "a5", 36, plan["steps"])
+    queue_run.main([*args, "--dry-run"])
+    preview = capsys.readouterr().out
+    assert "models.train" not in preview and "--training-commit local --screen-gpu 1" in preview
+    cards = []
+
+    def usage(gpu):
+        cards.append(gpu)
+        return dict(gpu_uuid="card-1", free_mib=31000, compute_processes=0, utilization_pct=0)
+
+    def launch(cmd, *, env, **kwargs):
+        assert cmd[2] == "tools.screen_run3a" and env["CUDA_VISIBLE_DEVICES"] == "card-1"
+        save_json(root / "Run3-A_screen_report.json", dict(status="completed", plan=plan,
+                  training_commit="local", code_commit="screen-rev", screen_gpu=1))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(queue_run, "gpu_usage", usage)
+    monkeypatch.setattr(queue_run.subprocess, "run", launch)
+    monkeypatch.setattr(queue_run.time, "sleep", lambda delay: None)
+    queue_run.main(args)
+    assert cards == [1, 1]
+    state = json.loads((root / "Run3-A_queue_state.json").read_text())
+    assert state["status"] == "completed" and state["gpu"] == 1 and state["training_gpu"] == 0

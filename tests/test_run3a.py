@@ -60,7 +60,13 @@ def test_three_phase_screen(tmp_path, monkeypatch):
             train.train(args)
             if phase is screen_run3a:
                 assert weights == [0, 0, .01, .01]
-        report = phase.screen(plan, *params)
+        if phase is screen_run3a:
+            monkeypatch.setattr(phase, "code_commit", lambda: "evaluation")
+            report = phase.screen(plan, *params, training_commit=rev, screen_gpu=1)
+            assert report["code_commit"] == "evaluation" and report["training_commit"] == "third"
+            assert report["training_gpu"] == report["plan"]["gpu"] == 0
+        else:
+            report = phase.screen(plan, *params)
     assert len(report["training"]) == 8
     assert report["pairing"]["passed"]
     assert set(report["metrics"]) == set(report["timing"]) == set(ARMS)

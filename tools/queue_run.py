@@ -59,11 +59,14 @@ class Queue:
         self.plan = json.loads(args.plan.read_text(encoding="utf-8"))
         self.screening = self.plan["run"] in SCREENS
         self.gpu = self.plan.get("gpu", 0) if args.gpu is None else args.gpu
+        if args.screen_from and self.plan["run"] != "Run3-A":
+            raise ValueError("--screen-from requires Run3-A")
         if self.screening:
             required, self.screen_module = SCREENS[self.plan["run"]]
-            if self.gpu != required or self.plan.get("gpu") != required:
+            if self.plan.get("gpu") != required or (not args.screen_from and self.gpu != required):
                 raise ValueError(f"{self.plan['run']} requires physical GPU {required}")
         self.revision = code_commit()
+        self.training_revision = args.screen_from or self.revision
         self.root = args.output_root / self.plan["version"]
         self.logs = self.root / (self.plan["run"] + "_logs")
         self.state = self.root / (self.plan["run"] + "_queue_state.json")
@@ -79,7 +82,7 @@ class Queue:
         if config.is_file():
             expected = training_spec(self.plan, arm, self.plan["dataset"], seed)
             saved = json.loads(config.read_text(encoding="utf-8"))
-            if saved.get("code_commit") != self.revision:
+            if saved.get("code_commit") != self.training_revision:
                 return "revision-mismatch"
             if any(saved.get(k) != v for k, v in expected.items()):
                 return "config-mismatch"
@@ -107,9 +110,11 @@ class Queue:
 
     def summarize(self):
         if self.screening:
+            location = (["--training-commit", self.training_revision, "--screen-gpu", str(self.gpu)]
+                        if self.args.screen_from else [])
             return [sys.executable, "-m", self.screen_module, "--plan", str(self.args.plan),
                     "--outputs", str(self.args.output_root), "--checkpoints", str(self.args.checkpoint_root),
-                    "--data-root", str(self.args.data_root), "--device", "cuda"]
+                    "--data-root", str(self.args.data_root), "--device", "cuda", *location]
         return [sys.executable, "-m", "tools.summarize", "--plan", str(self.args.plan),
                 "--outputs", str(self.args.output_root)]
 
@@ -120,6 +125,9 @@ class Queue:
         report = json.loads(path.read_text(encoding="utf-8"))
         if report.get("status") != "completed":
             return "pending"
+        if self.args.screen_from and (report.get("training_commit") != self.training_revision
+                                      or report.get("screen_gpu") != self.gpu):
+            return "report-mismatch"
         if report.get("code_commit") != self.revision or report.get("plan") != self.plan:
             return "report-mismatch"
         return "completed"
@@ -132,6 +140,8 @@ class Queue:
         for arm, seed, rel in self.jobs:
             status = self.progress(arm, seed, rel)
             print(rel.parent.name, status)
+            if self.args.screen_from and status != "completed":
+                raise RuntimeError(f"Screen requires completed training: {rel} ({status})")
             if self.args.dry_run and status in ("pending", "resume"):
                 print(shlex.join(self.command(arm, seed)))
         screen = self.screen_progress() if self.screening else "pending"
@@ -189,6 +199,8 @@ class Queue:
             self.lock_fds = lock_queue(lock)
             self.context = {"pid": os.getpid(), "gpu": self.gpu, "code_commit": self.revision,
                             "completed": [], "total": len(self.jobs)}
+            if self.args.screen_from:
+                self.context.update(training_commit=self.training_revision, training_gpu=self.plan["gpu"])
             task = "start"
             try:
                 if self.plan["run"] in ("Run2-B", "Run3-A"):
@@ -201,7 +213,7 @@ class Queue:
                         self.context["completed"].append(task)
                         self.record("skipped", task)
                         continue
-                    if progress not in ("pending", "resume"):
+                    if self.args.screen_from or progress not in ("pending", "resume"):
                         raise RuntimeError(f"{task}: {progress}")
                     for attempt in (1, 2):
                         usage = self.prepare_gpu(task)
@@ -238,6 +250,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, action="append", help="Repeat to chain distinct Run budgets")
     parser.add_argument("--gpu", type=int, help="Physical card index, defaults to plan GPU or 0")
+    parser.add_argument("--screen-from", metavar="TRAINING_COMMIT",
+                        help="Only evaluate completed Run3-A weights from this revision on --gpu")
     parser.add_argument("--poll-seconds", type=int, default=60)
     parser.add_argument("--output-root", type=Path, default=Path("/home/yqwang/outputs/QuadTally-CD"))
     parser.add_argument("--checkpoint-root", type=Path, default=Path("/share_datasets/yqwang/checkpoints/QuadTally-CD"))

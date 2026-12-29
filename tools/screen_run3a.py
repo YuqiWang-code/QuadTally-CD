@@ -1,4 +1,4 @@
-"""Pair two new low-weight runs with both Run2 endpoints on physical GPU 0."""
+"""Evaluate both low-weight runs and Run2 endpoints together on a single GPU."""
 
 import argparse
 from collections import Counter
@@ -78,13 +78,15 @@ def pairing(plan, archive, outputs, training, metrics, rows):
             "source_count_mismatches": source_diff}
 
 
-def screen(plan, outputs, checkpoints, data_root, device):
-    check_plan_device(plan, device)
+def screen(plan, outputs, checkpoints, data_root, device, *, training_commit=None, screen_gpu=None):
+    screen_gpu = plan["gpu"] if screen_gpu is None else screen_gpu
+    check_plan_device({**plan, "gpu": screen_gpu}, device)
     revision = code_commit()
+    training_commit = training_commit or revision
     archive = check_reference(plan, outputs, checkpoints)
     low = complete_runs(outputs, plan)[36]
     groups = dict(references(archive, outputs, checkpoints, device))
-    groups["low"] = load_phase(plan, outputs, checkpoints, revision, device)
+    groups["low"] = load_phase(plan, outputs, checkpoints, training_commit, device)
     models = {}
     training = {**archive["training"], **{key + "_low": row for key, row in low.items()}}
     for level, (loaded, configs) in groups.items():
@@ -109,6 +111,8 @@ def screen(plan, outputs, checkpoints, data_root, device):
     decision = decide(metrics, timing, plan["gates"], matched["passed"])
     report = {
         "status": "completed", "code_commit": revision, "plan": plan,
+        "training_commit": training_commit, "training_gpu": plan["gpu"],
+        "screen_gpu": screen_gpu if device.type == "cuda" else None,
         "completed_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "split": "val", "step": plan["steps"], "tiles": len(data),
         "training": training, "metrics": metrics, "pairing": matched,
@@ -129,6 +133,8 @@ def main():
     parser.add_argument("--checkpoints", type=Path, default=CKPT_ROOT)
     parser.add_argument("--data-root", type=Path, default=Path("/share_datasets/CD"))
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--training-commit")
+    parser.add_argument("--screen-gpu", type=int)
     parser.add_argument("--check-reference", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(4)
@@ -138,7 +144,8 @@ def main():
         for level, (models, _) in references(archive, args.outputs, args.checkpoints, torch.device("cpu")):
             print(level, list(models), "step", archive["step"])
         return
-    screen(plan, args.outputs, args.checkpoints, args.data_root, torch.device(args.device))
+    screen(plan, args.outputs, args.checkpoints, args.data_root, torch.device(args.device),
+           training_commit=args.training_commit, screen_gpu=args.screen_gpu)
 
 
 if __name__ == "__main__":
