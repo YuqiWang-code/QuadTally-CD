@@ -1,5 +1,6 @@
 """Single-view 256² pair inference cost in eager CPU mode, with an explicit FLOP convention."""
 
+import argparse
 from collections import Counter
 
 import torch
@@ -42,12 +43,12 @@ class InferenceCost(TorchDispatchMode):
             self.comparisons += n * (args[1][0] * args[1][1] - 1)
         elif op == "amax":
             self.comparisons += args[0].numel() - n
-        elif op in ("gt", "clamp_min"):
+        elif op in ("gt", "ge", "clamp_min"):
             self.comparisons += n
-        elif op in ("im2col", "pixel_shuffle", "pixel_unshuffle", "cat"):
+        elif op in ("im2col", "pixel_shuffle", "pixel_unshuffle", "cat", "stack", "where"):
             self.rearranged[op] += n
         elif op not in ("unsqueeze", "view", "expand", "empty", "_to_copy", "masked_fill",
-                        "bitwise_not", "new_ones", "split", "replication_pad2d", "slice"):
+                        "bitwise_not", "new_ones", "split", "replication_pad2d", "slice", "squeeze", "select"):
             self.unclassified.add(str(func))
         return result
 
@@ -90,5 +91,36 @@ def measure():
             print("unclassified operators", sorted(cost.unclassified))
 
 
+@torch.no_grad()
+def network_cost(arm, *, fixed=False, use_affinity=True, uniform=False):
+    """CPU arithmetic estimate for one hard mask with training-only count enumeration removed."""
+    from tools.run4a_scalar import neighbor_sum
+    model = build_model(arm).eval()
+    a, b = torch.zeros(2, 1, 3, 256, 256)
+    params = sum(p.numel() for p in model.parameters())
+    if not use_affinity:
+        params -= model.propagation.project.weight.numel()
+    with InferenceCost() as cost:
+        raw = model(a, b)[0] if arm == "a0" else model.position_features(
+            a, b, use_affinity=use_affinity, uniform=uniform)[0]
+        if fixed:
+            raw = raw + (.25 * neighbor_sum(raw)).tanh()
+        mask = raw.sigmoid() > .5
+    if cost.unclassified:
+        raise ValueError(f"Uncounted inference operations: {sorted(cost.unclassified)}")
+    return {"parameters": params, "conv_macs": cost.flops["conv"] // 2,
+            "estimated_flops": sum(cost.flops.values()), "comparisons": cost.comparisons,
+            "size": mask.size(-1), "passes": 1}
+
+
 if __name__ == "__main__":
-    measure()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--network", action="store_true", help="Measure integrated Run4-A models")
+    if parser.parse_args().network:
+        from tools.run4a_plan import COMBOS, CONTROLS
+        torch.set_num_threads(4)
+        for key in CONTROLS + COMBOS:
+            print(key, network_cost(key))
+        print("a2_fixed", network_cost("a2", fixed=True))
+    else:
+        measure()

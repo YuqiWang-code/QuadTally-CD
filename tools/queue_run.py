@@ -12,9 +12,11 @@ import sys
 import time
 
 from models.experiment import ROOT, code_commit, plan_seeds, run_path, save_json, training_spec
+from tools import run4a_plan
 
 SCREENS = {"Run2-A": (1, "tools.screen_run2a"), "Run2-B": (0, "tools.screen_run2b"),
-           "Run3-A": (0, "tools.screen_run3a"), "Run3-C": (1, "tools.screen_run3c")}
+           "Run3-A": (0, "tools.screen_run3a"), "Run3-C": (1, "tools.screen_run3c"),
+           "Run4-A": (1, "tools.screen_run4a")}
 
 
 def now():
@@ -70,10 +72,23 @@ class Queue:
         self.root = args.output_root / self.plan["version"]
         self.logs = self.root / (self.plan["run"] + "_logs")
         self.state = self.root / (self.plan["run"] + "_queue_state.json")
+        variants = self.plan["variants"]
+        self.candidates = []
+        if self.plan["run"] == "Run4-A":
+            run4a_plan.validate_plan(self.plan)
+            variants = self.plan["first_stage"]
+            self.candidates = run4a_plan.COMBOS
         self.jobs = [
             (arm, seed, run_path(self.plan, arm, self.plan["dataset"], seed))
-            for seed in plan_seeds(self.plan) for arm in self.plan["variants"]
+            for seed in plan_seeds(self.plan) for arm in variants
         ]
+        self.total = len(self.jobs) + int(bool(self.candidates))
+
+    def combo_job(self, arm):
+        if arm not in self.candidates:
+            raise ValueError(f"Unexpected Run4-A combination: {arm}")
+        seed, = self.plan["seeds"]
+        return arm, seed, run_path(self.plan, arm, self.plan["dataset"], seed)
 
     def progress(self, arm, seed, rel):
         out, weights = self.args.output_root / rel, self.args.checkpoint_root / rel
@@ -130,20 +145,35 @@ class Queue:
             return "report-mismatch"
         if report.get("code_commit") != self.revision or report.get("plan") != self.plan:
             return "report-mismatch"
+        if self.candidates and (not report["pairing"]["passed"] or
+                                report["selection"]["combo"] != self.locked_combo()):
+            return "report-mismatch"
         return "completed"
+
+    def locked_combo(self):
+        path = run4a_plan.selection_path(self.plan, self.args.output_root)
+        if path.is_file():
+            return run4a_plan.read(path)["combo"]
+        return None
 
     def preview(self):
         print(f"{self.plan['run']} approved={self.plan.get('approved', False)} "
-              f"gpu={self.gpu} tasks={len(self.jobs)}")
+              f"gpu={self.gpu} tasks={self.total}")
         if self.state.is_file():
             print("Last update:", self.state.read_text(encoding="utf-8"))
-        for arm, seed, rel in self.jobs:
+        jobs = self.jobs.copy()
+        if self.candidates and (combo := self.locked_combo()):
+            print("locked combination:", combo)
+            jobs.append(self.combo_job(combo))
+        for arm, seed, rel in jobs:
             status = self.progress(arm, seed, rel)
             print(rel.parent.name, status)
             if self.args.screen_from and status != "completed":
                 raise RuntimeError(f"Screen requires completed training: {rel} ({status})")
             if self.args.dry_run and status in ("pending", "resume"):
                 print(shlex.join(self.command(arm, seed)))
+        if len(jobs) < self.total:
+            print("stage 2: select exactly one after stage 1:", ", ".join(self.candidates))
         screen = self.screen_progress() if self.screening else "pending"
         if self.screening:
             print("screen", screen)
@@ -167,8 +197,8 @@ class Queue:
             return result.returncode
 
     def prepare_gpu(self, task):
-        """Run3-C records shared-card timing in the screen itself."""
-        require_idle = task == "screen" and self.plan["run"] != "Run3-C"
+        """Run3-C and Run4-A allow shared-card validation."""
+        require_idle = task == "screen" and self.plan["run"] not in ("Run3-C", "Run4-A")
         minimum = self.plan["min_free_mib"]
         if self.screening and task != "screen":
             minimum = self.plan.get("train_min_free_mib", 0)
@@ -198,15 +228,25 @@ class Queue:
         with (self.logs / "queue.lock").open("a+b") as lock:
             self.lock_fds = lock_queue(lock)
             self.context = {"pid": os.getpid(), "gpu": self.gpu, "code_commit": self.revision,
-                            "completed": [], "total": len(self.jobs)}
+                            "completed": [], "total": self.total}
             if self.args.screen_from:
                 self.context.update(training_commit=self.training_revision, training_gpu=self.plan["gpu"])
             task = "start"
             try:
+                if self.plan["run"] == "Run4-A":
+                    import_module(self.screen_module).reference(self.plan, self.args.output_root)
                 if self.plan["run"] in ("Run2-B", "Run3-A", "Run3-C"):
                     import_module(self.screen_module).check_reference(
                         self.plan, self.args.output_root, self.args.checkpoint_root)
-                for arm, seed, rel in self.jobs:
+                for index in range(self.total):
+                    if index < len(self.jobs):
+                        arm, seed, rel = self.jobs[index]
+                    else:
+                        task = "selection"
+                        combo = run4a_plan.lock_selection(self.plan, self.args.output_root, self.revision)
+                        arm, seed, rel = self.combo_job(combo)
+                        self.context["combo"] = combo
+                        self.record("selected", task)
                     task = rel.parent.name
                     progress = self.progress(arm, seed, rel)
                     if progress == "completed":

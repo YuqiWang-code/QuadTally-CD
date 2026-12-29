@@ -2,19 +2,59 @@
 
 import argparse
 import json
+import sys
 from copy import copy
 from pathlib import Path
 
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from models.experiment import run_path, training_spec
+from tools.run4a_plan import frozen_sources, selection_record, validate_plan
+
 METRICS = (
     "recall", "precision", "oa", "f1", "iou", "kappa", "mixed_f1",
     "pure_bg_fp", "pure_change_fn", "mixed_fp", "mixed_tp", "mixed_fn",
 )
 
 
+def run4a_frozen(path, completed):
+    """Associate each intervention with the checkpoint from which it was evaluated."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report["status"] != "completed" or not report["pairing"]["passed"]:
+        return
+    plan = report["plan"]
+    validate_plan(plan)
+    dataset = plan["dataset"]
+    seed, = plan["seeds"]
+    selection = report["selection"]
+    chosen, combo = selection["chosen"], selection["combo"]
+    revision = report["code_commit"]
+    if (not plan["approved"] or plan["version"] != path.parent.name or report["split"] != "val"
+            or report["step"] != plan["steps"] or combo not in plan["variants"]
+            or set(completed) != {*plan["first_stage"], combo}
+            or set(report["training"]) != set(completed)
+            or selection != selection_record(plan, revision, report["training"])):
+        raise ValueError(f"Run4-A frozen comparison mismatch in {path}")
+    for arm, (config, summary) in completed.items():
+        expected = training_spec(plan, arm, dataset, seed)
+        if (report["training"].get(arm) != summary or summary["code_commit"] != revision
+                or any(config.get(k) != v for k, v in expected.items())):
+            raise ValueError(f"Run4-A training mismatch for {arm} in {path}")
+    for arm, parent in frozen_sources(chosen).items():
+        scores = report["metrics"][arm]
+        run = run_path(plan, parent, dataset, seed).parent.name
+        yield (
+            plan["version"], run, dataset, arm, seed, "frozen", report["step"],
+            *(scores[key] for key in METRICS), report["frozen_parameters"][arm],
+        )
+
+
 def collect(outputs):
+    run4a = {}
     for path in sorted(outputs.glob("*/*/*/summary.json")):
         version, run, dataset, _ = path.relative_to(outputs).parts
         summary = json.loads(path.read_text(encoding="utf-8"))
@@ -28,6 +68,8 @@ def collect(outputs):
         if summary["step"] != budget:
             print(f"跳过 {version}/{run}/{dataset}（{summary['step']:,}/{budget:,} 步）")
             continue
+        if config.get("run") == "Run4-A":
+            run4a[summary["variant"]] = config, summary
         for tag, step in (("best", summary["best_step"]), ("last", summary["step"])):
             scores = summary[f"{tag}_val"]
             yield (
@@ -54,6 +96,8 @@ def collect(outputs):
                 version, f"{run}_A2_LEVIR_seed{seed}_strict", plan["dataset"], arm, seed,
                 "frozen", report["step"], *(scores[key] for key in METRICS), report["timing"][arm]["parameters"],
             )
+    for path in sorted(outputs.glob("*/Run4-A_screen_report.json")):
+        yield from run4a_frozen(path, run4a)
 
 
 def update(sheet, records):

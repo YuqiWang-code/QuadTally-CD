@@ -126,7 +126,7 @@ def _pooled_f1(tp, fp, fn):
 
 def paired_intervals(rows, seed=36, draws=10000, comparisons=_contrasts):
     """Sample original image pairs jointly before taking differences or interactions."""
-    n = len(rows["a1"])
+    n = len(next(iter(rows.values())))
     weights = np.random.default_rng(seed).multinomial(n, np.full(n, 1 / n), size=draws)
     weights = np.vstack((np.ones(n, dtype=np.int64), weights))
     stats = {}

@@ -13,7 +13,7 @@ from models.build import load_model
 from models.data import ChangeDataset
 from models.experiment import ROOT, check_plan_device, code_commit, run_path, save_json, training_spec
 from models.metrics import ChangeMetrics
-from models.model import TRAIN_VARIANTS, predict
+from models.model import V1_VARIANTS, predict
 from models.resume import save_weights
 from models.train import CKPT_ROOT, OUTPUT_ROOT, configure_seed
 from tools.benchmark import inference_path, measure
@@ -26,13 +26,13 @@ PLAN = ROOT / "docs/experiments/v1_quadtally/Run2-A_plan.json"
 
 def load_training(plan, outputs, checkpoints, revision, device):
     if (plan["run"] != "Run2-A" or plan["partition"] != "source80" or plan["dataset"] != "LEVIR-CD-256"
-            or len(plan["seeds"]) != 1 or tuple(plan["variants"]) != TRAIN_VARIANTS
+            or len(plan["seeds"]) != 1 or tuple(plan["variants"]) != V1_VARIANTS
             or plan["threshold"] != 0.5 or plan["gpu"] != 1):
         raise ValueError("Expected the single-seed Run2-A plan on physical GPU 1")
     seed = plan["seeds"][0]
     rows = complete_runs(outputs, plan)[seed]
     models, normalization = {}, None
-    for arm in TRAIN_VARIANTS:
+    for arm in V1_VARIANTS:
         directory = run_path(plan, arm, plan["dataset"], seed)
         path = checkpoints / directory / "last.pth"
         models[arm], checkpoint = load_model(path, device)
@@ -131,7 +131,7 @@ def screen(plan, outputs, checkpoints, data_root, device):
     validation = ChangeDataset(data_root, plan["dataset"], "val", normalization=stats)
     loader = DataLoader(validation, batch_size=plan["batch_size"], num_workers=2 if device.type == "cuda" else 0)
     metrics = validate(models, loader, device, plan["threshold"])
-    for arm in TRAIN_VARIANTS:
+    for arm in V1_VARIANTS:
         if any(metrics[arm][k] != rows[arm]["last_val"][k] for k in ("tp", "fp", "fn", "tn")):
             raise ValueError(f"{arm} validation differs from its final training record")
     print("Timing all seven readouts", flush=True)

@@ -1,9 +1,10 @@
 """SChanger controls and QuadTally-CD variants."""
 
 from .backbones import SChangerSmall
-from .quad_tally_cd import QuadTallyCD
+from .quad_tally_cd import RUN4_VARIANTS, QuadTallyCD
 
-TRAIN_VARIANTS = ("a0", "a1", "a2", "a5")
+V1_VARIANTS = ("a0", "a1", "a2", "a5")
+TRAIN_VARIANTS = V1_VARIANTS + RUN4_VARIANTS
 
 
 def build_model(variant, pretrained=None, *, paired_init=False):

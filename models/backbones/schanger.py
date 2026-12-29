@@ -228,8 +228,8 @@ class SChangerSmall(nn.Module):
         logits = getattr(self, f"head{stage}")(pair)
         return pair, _upsample(logits, image_size)
 
-    def forward_features(self, a, b):
-        """Return full-resolution E1/E2, half-resolution D1/D2 and maps m1…m4."""
+    def decode_features(self, a, b):
+        """Return paired encoder features, fourth-stage decoder features and maps m1…m4."""
         pair = self.conv_1(a), self.conv_1(b)
         skips = []
         for stage in range(1, 6):
@@ -239,9 +239,14 @@ class SChangerSmall(nn.Module):
             skips.append(pair)
         maps, coarse = [], None
         for stage in range(1, 5):
-            coarse, logits = self._decode(stage, skips.pop(), coarse, a.shape[-2:])
+            coarse, logits = self._decode(stage, skips[-stage], coarse, a.shape[-2:])
             maps.append(logits)
-        return *skips[0], *coarse, tuple(maps)
+        return skips, coarse, tuple(maps)
+
+    def forward_features(self, a, b):
+        """Return full-resolution E1/E2, half-resolution D1/D2 and maps m1…m4."""
+        skips, coarse, maps = self.decode_features(a, b)
+        return *skips[0], *coarse, maps
 
     def forward(self, a, b):
         e1, e2, d1, d2, maps = self.forward_features(a, b)

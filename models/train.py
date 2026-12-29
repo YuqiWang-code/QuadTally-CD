@@ -61,11 +61,23 @@ def train(args):
     device = torch.device(args.device)
     check_plan_device(plan, device)
     configure_seed(seed, spec["deterministic"])
+    if plan["run"] == "Run4-A":
+        from tools.run4a_plan import COMBOS, check_tiles, read, selection_path, validate_plan
+        validate_plan(plan)
+        if args.pretrained.name != plan["pretrained"]:
+            raise ValueError("Run4-A requires the paired SChanger-small IAILD weights")
+        if variant in COMBOS:
+            locked = read(selection_path(plan, args.output_root))
+            if locked["combo"] != variant or locked["code_commit"] != code_commit():
+                raise ValueError("Train only the Run4-A combination locked by the first stage")
     model = build_model(variant, args.pretrained, paired_init=spec["paired_init"]).to(device)
     training = ChangeDataset(args.data_root, dataset, "train")
     if plan["partition"] == "source80":
         training.names = levir_partition(training.names)["main"]
     validation = ChangeDataset(args.data_root, dataset, "val", normalization=training.normalization)
+    if plan["run"] == "Run4-A":
+        check_tiles(training.names, plan["training_pairs"])
+        check_tiles(validation.names, plan["validation_pairs"])
     options = dict(batch_size=plan["batch_size"], num_workers=args.workers, pin_memory=device.type == "cuda")
     generator = torch.Generator().manual_seed(seed)
     train_loader = DataLoader(training, shuffle=True, generator=generator, drop_last=True, **options)
@@ -77,6 +89,14 @@ def train(args):
               "pretrained": str(args.pretrained), "initialization": model.initialization,
               "normalization": training.normalization, "device": device.type, "workers": args.workers,
               "training_pairs": len(training), "validation_pairs": len(validation)}
+    if plan["run"] == "Run4-A":
+        trunk = getattr(model, "backbone", model)
+        config["pretrained_scope"] = {
+            "source": "IAILD", "layers": "retained single-date SChanger-small layers",
+            "encoder_keys": sum(k.startswith(("conv_1.", "encoder")) for k in trunk.state_dict()),
+            "encoder_params": sum(p.numel() for k, p in trunk.named_parameters()
+                                  if k.startswith(("conv_1.", "encoder"))),
+        }
     if "gpu" in plan and device.type == "cuda":
         config["physical_gpu"] = plan["gpu"]
     checkpoint = resume_checkpoint(out, weights, config, getattr(args, "resume", "never"))
@@ -138,6 +158,11 @@ def train(args):
             lr = learning_rate(step, plan["steps"], plan["warmup"], plan["lr"])
             weight = mixed_weight if step > spec["mixed_after"] else 0.
             loss = train_batch(model, batch, optimizer, device, lr, weight)
+            if (plan["run"] == "Run4-A" and variant not in ("a0", "a2")
+                    and step in (save_every, plan["eval_every"])):
+                from .innovations.run4_network import branch_activity
+                activity = branch_activity(model, batch, device)
+                save_json(out / f"branch_activity_{step}.json", {"step": step, **activity})
             total_loss += loss
             count += 1
             final = step == plan["steps"]

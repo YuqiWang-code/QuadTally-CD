@@ -13,7 +13,7 @@ from torch.utils.data import DataLoader
 from models.build import load_model
 from models.data import ChangeDataset
 from models.experiment import ROOT, check_plan_device, code_commit, run_path, save_json, training_spec
-from models.model import TRAIN_VARIANTS
+from models.model import V1_VARIANTS
 from models.train import CKPT_ROOT, OUTPUT_ROOT, configure_seed
 from tools.run2a_source_pairs import COUNTS
 from tools.run2b_decision import decide, paired_intervals
@@ -39,7 +39,7 @@ def check_reference(plan, outputs, checkpoints):
         raise ValueError("Run2-B must train A2-off and A5-off on physical GPU 0")
     if (report["status"] != "completed" or report["split"] != "val"
             or report["code_commit"] != ref["code_commit"] or report["step"] != plan["steps"]
-            or on["run"] != ref["run"] or on["run"] != "Run2-A" or tuple(on["variants"]) != TRAIN_VARIANTS
+            or on["run"] != ref["run"] or on["run"] != "Run2-A" or tuple(on["variants"]) != V1_VARIANTS
             or on["mixed_after"] != ref["mixed_after"] or on["gpu"] != ref["gpu"]
             or on["seeds"] != plan["seeds"] or on["threshold"] != 0.5):
         raise ValueError("Run2-A reference does not match the approved screen")
