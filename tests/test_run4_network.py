@@ -41,8 +41,10 @@ def test_paired_backbone_branches_and_training_output(tmp_path):
                 baseline, after = output, torch.get_rng_state()
             else:
                 assert torch.equal(after, torch.get_rng_state())
-                for key in ("logits", "h", "u", "logq"):
+                for key in ("logits", "e", "d", "u", "logq"):
                     assert torch.equal(output[key], baseline[key]), (name, key)
+                torch.testing.assert_close(output["maps"], baseline["maps"], rtol=0, atol=0)
+                assert torch.equal(output["h"], baseline["h"]) == (net.context is None)
 
 
 def test_context_distinguishes_modulation_from_addition():
@@ -105,8 +107,7 @@ def test_combined_loss_trains_both_branches_and_readout_replays():
         active = [net.position, net.propagation.strength]
         if step >= 1:
             active.extend((net.context.out, net.propagation.project))
-        if step >= 2:
-            active.extend((net.context.skip.conv, net.context.fine.conv))
+            active.extend((net.context.skip.conv, net.context.fine.conv, net.context.deep[0].conv))
         for layer in active:
             g = layer.weight.grad
             assert torch.isfinite(g).all() and g.abs().sum() > 0, (step, layer)

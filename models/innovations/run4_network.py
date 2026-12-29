@@ -24,7 +24,11 @@ class SemanticContext(nn.Module):
         self.skip = ConvBN(96, 16, 1)
         self.fuse = nn.Sequential(ContextBlock(16), ContextBlock(16))
         self.out = nn.Conv2d(16, 16, 1, bias=False)
-        nn.init.zeros_(self.out.weight)
+        # The zero-initialized position head preserves the initial masks and logits.
+        # A small identity here lets semantic features learn on the next update.
+        with torch.no_grad():
+            nn.init.dirac_(self.out.weight)
+            self.out.weight.mul_(0.1)
         self.fine = ConvBN(80, 16, 1) if mode == "c3" else None
 
     def forward(self, h, e3, e4, e5):

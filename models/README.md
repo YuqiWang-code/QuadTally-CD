@@ -1,12 +1,13 @@
 # 模型与训练入口
 
-`model.build_model(variant, pretrained)` 支持 `a0`、`a1`、`a2`、`a5` 和 `a5_17`。训练入口强制加载 IAILD 单时相权重，按结构移除末级参数。A1 只保留原融合卷积的前四个输入通道。用 `build.load_model(path, device)` 重建已训练模型。
+`model.build_model(variant, pretrained)` 支持 `a0`、`a1`、`a2`、`a5`、`a5_17` 和 Run4-A 的 7 个新增结构。训练入口强制加载 IAILD 单时相权重，按结构移除末级参数。A1 只保留原融合卷积的前四个输入通道。用 `build.load_model(path, device)` 重建已训练模型。
 
 | 文件 | 职责 |
 |---|---|
 | [backbones/schanger.py](backbones/schanger.py) | 共享编码器、双时相交互、四级与五级解码、单时相迁移 |
 | [quad_tally_cd.py](quad_tally_cd.py) | 浅层差分、第四级特征融合、四位置轻头、双视图推理 |
 | [innovations/quad.py](innovations/quad.py) | 16 个状态的精确边缘化、非对称修正、学生投影 |
+| [innovations/run4_network.py](innovations/run4_network.py) | C1/C2/C3 语义融合、D 邻域传播及分支活动记录 |
 | [innovations/calibration.py](innovations/calibration.py) | 留出图上的最小余量保护与下调投影 |
 | [innovations/run2a.py](innovations/run2a.py) | A5 位置直出、固定插值和格级门控。强度为 0 时移除数量头及联合归约 |
 | [losses/change.py](losses/change.py) | 深监督及全格、混合格数量 NLL |
@@ -32,11 +33,13 @@
 
 [A2-mid](../docs/experiments/v1_quadtally/Run3-C_实验方案.md) 沿用 A2 和 `change_loss`。从第 9,901 步启用 `mixed_weight=0.03`，保留 0.2 全格项。末步按 Run3-B 的 B0 和 B1 读出，使用同一份模型参数。B1 直接从 A2 的 `logq` 取数量下中位数。
 
-## Run4-A 候选分支
+## Run4-A 语义调制与边界传播
 
-[CellContext](innovations/run4a.py) 接收第 4、5 级双时相编码特征与格网尺寸，返回每格 1 个偏移。反馈版本另用原始四位置分数 u。[BoundaryDetail](innovations/run4a.py) 使用浅层绝对差 e、四位置头特征 h 与 u，返回每格 4 个修正量。默认版本乘局部概率极差并去除格内均值。方向对照按 8 个邻居与中心的概率差聚合，Di 在同一像素的 8 个方向共享一个系数，Dn 分方向预测。两支都以原始分数为输入，组合式为 `z = u + g + Δ`。
+[网络模块](innovations/run4_network.py) 挂在 [QuadTallyCD](quad_tally_cd.py) 的四位置路径上。`a2` 是母体。`a2_c1`、`a2_c2`、`a2_c3` 在位置预测前分别注入 E4/E5 加性语义、E4/E5 乘性语义、E3/E4/E5 乘性语义。`a2_d` 在 head6 之后使用 E1 与融合概率做八邻域传播。组合名在对应 C 后追加 d，只有入选组合进入第七次训练。
 
-[冻结分支对照](../docs/experiments/v2_quadtally/Run4-A_冻结分支对照.md)单独拟合分支，用 `python -B -m tools.run4a_cost` 核算整网开销。全网训练入口仍按原有模型登记表执行。
+`position_features(a, b)` 返回最终 logits、16 通道特征、五张辅助图、E1 绝对差及解码特征。评测可通过 `use_context=False` 或 `use_detail=False` 关闭对应分支，`use_affinity=False` 去掉空间距离衰减，`uniform=True` 保留中心总权重并在八个方向平分。训练数量分布和硬掩码推理读取相同的最终分数。
+
+[冻结分支原型](innovations/run4a.py) 与[前期对照](../docs/experiments/v2_quadtally/Run4-A_冻结分支对照.md)保留独立接口。
 
 ## 配对与断点
 

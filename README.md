@@ -17,7 +17,7 @@ QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素�
 | WHU-CD | > 95% | 待训练与评测，按数据划分分别比较 |
 | CDD-CD | > 98% | 待训练与评测 |
 
-四个目标逐项判定。冻结模型、推理方式和阈值后，在各测试集累计全图 TP、FP、FN，按未舍入的变化类 F1 严格比较。验证集最佳值用于选择检查点，混合格和纯格指标用于解释误差。**SOTA 是研究目标**，结论还需要同划分、同评测口径下与已有预训练网络的实测或文献结果对照。
+四个目标逐项判定。冻结模型、推理方式和阈值后，在各测试集累计全图 TP、FP、FN，按未舍入的变化类 F1 严格比较。验证最佳值单列，Run4-A 以末步筛选结构，混合格和纯格指标用于解释误差。**SOTA 是研究目标**，结论还需要同划分、同评测口径下与已有预训练网络的实测或文献结果对照。
 
 ## 技术路线
 
@@ -27,23 +27,25 @@ QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素�
 
 [研究约定](AGENTS.md) · [四数据集基线计划](docs/experiments/Run0_baseline.md) · [A2-low 验证记录](outputs/v1_quadtally/Run3-A_A2_LEVIR_seed36_strict/LEVIR-CD-256/summary.json) · [模型规模](#模型规模)
 
-## Run4-A 冻结分支验证
+## Run4-A · 双时相语义调制与跨格边界传播
 
-在 LEVIR 验证集上，用 Run3-A 的 A2-low 第 49,500 步固定主干，比较了 7 种整格语义分支与 7 种跨格细节分支。母体 F1 为 **91.9946%**。原版 C+D 的三个分支种子均值为 91.6126%。八方向共享系数 Di 为 **92.0024%**，开发集锁定的固定邻域系数为 **92.0040%**。固定平滑减少 1,605 个误报，增加 874 个漏检。当前没有独立主干重训或正式测试结论。
+**当前为端到端筛选方案，尚未启动正式训练。** 完整 LEVIR-CD 训练集上先做 A0、P、C1、C2、C3、D，按末步全图 F1 锁定一个 C 与 D 联合重训。种子 36，每组 49,500 步，七组共 346,500 步。七组末步和十二路冻结对照共十九路，主终点是组合相对 P 的末步 F1 增量。
 
-下一轮优先在完整 LEVIR 训练集对照 A0、A2-low 与语义特征融合。将固定平滑作为边界分支必须比较的零新增参数读出。[冻结分支对照与下一轮设计](docs/experiments/v2_quadtally/Run4-A_冻结分支对照.md) · [分支指标表](docs/experiment_metrics.xlsx)
+| 结构 | 实现与关键对照 |
+| --- | --- |
+| P | IAILD 预训练 SChanger-small 的共享编码器与前四级解码，四位置头直出，沿用 A2-low 监督 |
+| C | 在四位置预测前注入双时相语义。C1 和 C2 以相同语义场比较相加与相乘，C3 另接 E3 |
+| D | 在融合输出上用浅层双时相空间差异调节八邻域传播。与关支、固定平滑、移除距离项、等总强度均匀传播比较 |
 
-### 原始结构假设
+最大组合 C3+D 为 **617,862 个参数、3.9160 卷积 GMAC、约 8.7934 GFLOPs**，按单对 256×256 RGB、单视图硬掩码统计。与 A0 相比卷积 MAC 少约 26.9%。预训练载入、确定性反传与断点重放已用真实训练切片验证。
 
-在 Run3-C 重评的 A2-low 末步结果中，40.88% 的错像素来自纯格整格判反。采用 B1 后，整格判反少错 41,684 个像素，纯格局部却多错 58,006 个像素。新方案用深层双向邻域匹配估计整格共享偏移，用浅层差分和跨格像素比较估计零均值的位置修正。
+[实验方案与科研判定](docs/experiments/v2_quadtally/Run4-A_实验建议.md) · [结构复审与实测](docs/experiments/v2_quadtally/Run4-A_结构复审.md) · [训练计划](docs/experiments/v2_quadtally/Run4-A_plan.json) · [模型](models/innovations/run4_network.py) · [队列与恢复](train_scripts/v2_quadtally/Run4-A/README.md)
 
-组合原型共 **1,179,364 个参数，4.1568 卷积 GMAC，单视图约 9.28 GFLOPs**。已核对 IAILD 权重和真实训练切片的梯度。在冻结 A2-low 的验证分数下，D 的幅度约束允许 28.42% 的错像素触及判决边界。原六组端到端计划保留为设计对照，尚未启动。
+### 前期证据
 
-[结构审核与改进建议](docs/experiments/v2_quadtally/Run4-A_结构审核与改进建议.md) · [四库训练标签与冻结验证诊断](outputs/v2_quadtally/Run4-A_design_audit.json)
+冻结 Run3-A 的 A2-low 末步，LEVIR 验证 F1 为 91.9946%。原型 C+D 的三个分支种子均值为 91.6126%，共享邻域系数 Di 为 92.0024%，开发集锁定的固定平滑为 92.0040%。固定平滑减少 1,605 个误报，增加 874 个漏检。新结构将固定平滑列为独立对照。
 
-[研究证据与四库路线](docs/experiments/v2_quadtally/研究路线与结构设计.md) · [六组实验建议](docs/experiments/v2_quadtally/Run4-A_实验建议.md) · [计划草案](docs/experiments/v2_quadtally/Run4-A_plan.json) · [结构原型](models/innovations/run4a.py)
-
-![Run4-A 单视图候选结构](docs/experiments/v2_quadtally/Run4-A_候选结构.svg)
+[冻结分支对照](docs/experiments/v2_quadtally/Run4-A_冻结分支对照.md) · [早期结构审核](docs/experiments/v2_quadtally/Run4-A_结构审核与改进建议.md) · [四库训练标签诊断](outputs/v2_quadtally/Run4-A_design_audit.json) · [研究路线](docs/experiments/v2_quadtally/研究路线与结构设计.md)
 
 ## Run3-C 中间强度监督与数量判决
 

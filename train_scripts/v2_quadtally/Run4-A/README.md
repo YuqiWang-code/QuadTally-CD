@@ -6,7 +6,7 @@ RSML-3 物理 GPU 1。LEVIR-CD-256 完整训练集 7,120 对切片。种子 36�
 
 1. 训练 A0、P（A2）、C1、C2、C3、D 六组。每组独立加载 IAILD 初始化，断点按 `--resume auto` 恢复。
 2. 六组全部完成后，按 C1、C2、C3 的未舍入末步验证 F1 选最高者，并列时按该顺序优先。选择写入 `outputs/v2_quadtally/Run4-A_selection.json`。只训练入选 C 与 D 的组合。
-3. 第七组完成后执行 `tools.screen_run4a`。报告保存在 `outputs/v2_quadtally/Run4-A_screen_report.json`。配对通过且报告的训练计划、提交与入选组合相符时，重启会跳过已完成的评测。
+3. 第七组完成后执行 `tools.screen_run4a`，一次汇总七个训练模型、十二路冻结对照和十二项历史比较。报告保存在 `outputs/v2_quadtally/Run4-A_screen_report.json`。配对通过且报告的训练计划、提交与入选组合相符时，重启会跳过已完成的评测。
 
 ## 预览与启动
 
@@ -17,6 +17,7 @@ cd -P /home/yqwang/projects/QuadTally-CD/current
 pwd -P
 cat .commit
 script=train_scripts/v2_quadtally/Run4-A/queue.sh
+/home/yqwang/miniforge3/envs/quadtallycd/bin/python -B -m tools.screen_run4a --check-reference
 DRY_RUN=1 bash "$script"
 bash "$script" --status
 ```

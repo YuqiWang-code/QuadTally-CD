@@ -4,6 +4,8 @@
 
 通用入口为 [common.sh](common.sh)。在项目根目录用 Bash 启动，`GPU` 指物理卡号，`DRY_RUN=1` 只显示命令。输出与权重位置可通过环境变量指定，详见[服务器说明](../docs/QuadTally-CD_服务器环境与数据说明.md)。
 
+[Run4-A](v2_quadtally/Run4-A/README.md) 在物理 GPU 1 串行运行六个单独对照及一个锁定组合，随后重放十九路末步结果。启动前核对 Run3-C 归档，预览用 `DRY_RUN=1 bash train_scripts/v2_quadtally/Run4-A/queue.sh`。
+
 [Run2-A](v1_quadtally/Run2-A/README.md) 固定物理 GPU 1，按 A0、A1、A2、A5 的顺序完成严格配对训练，随后锁定三种读出并自动执行七路验证和测速。新任务从服务器的 `current` 进入，恢复时使用该任务的原始发布目录。
 
 [Run2-B](v1_quadtally/Run2-B/README.md) 固定物理 GPU 0，依次训练 A2-off、A5-off。完成后在卡 0 重评 Run2-A 与 Run2-B 共八条路径，按来源图配对汇总并交错测速。训练版本与日志见[执行记录](../docs/experiments/v1_quadtally/Run2-B_执行记录.md)。

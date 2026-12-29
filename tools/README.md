@@ -4,6 +4,11 @@
 
 | 命令 | 用途 |
 |---|---|
+| `python -B -m tools.smoke_check --run4a --device cuda` | 用真实训练切片检查九种初始配置、C3+D 梯度及第四步确定性恢复 |
+| `python -B -m tools.run4a_cost --network` | 统计端到端 Run4-A 模型的总参数、卷积 MAC 和单视图估算 FLOPs |
+| `python -B -m tools.screen_run4a --check-reference --outputs outputs` | 读取 Run3-C 配对归档，核对跨阶段参照 |
+| [run4a_plan.py](run4a_plan.py) · [screen_run4a.py](screen_run4a.py) | [队列](../train_scripts/v2_quadtally/Run4-A/README.md)锁定第七组，重放七个训练模型和十二路冻结对照，按来源计算配对区间及历史差值 |
+| [run4a_eval.py](run4a_eval.py) · [run4a_decision.py](run4a_decision.py) | 冻结干预、固定预测数量的定位诊断、交错测速和[科研判定](../docs/experiments/v2_quadtally/Run4-A_实验建议.md) |
 | `python -B -m tools.run4a_design` | 从 Run3-C 验证计数复算整格判反、纯格部分错与增减选代价，在 CPU 合成输入上核算 Run4-A 两条候选分支的参数和卷积 MAC |
 | `python -B -m tools.run4a_cost` | 比较 A0、P、各单支与组合的单视图硬掩码路径，估算浮点运算，分列比较和张量重排规模 |
 | [run4a_probe.py](run4a_probe.py) | 冻结 Run3-A 末步，分别用 `--study probe` 和 `--study geometry` 对照整格语义与跨格细节。[来源划分与命令](../docs/experiments/v2_quadtally/Run4-A_冻结分支对照.md) |

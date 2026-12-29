@@ -23,7 +23,7 @@ def run4a_steps(model, batch, device):
     layers = {"position": model.position, "strength": model.propagation.strength,
               "project": model.propagation.project, "context": model.context.out,
               "e3": model.context.fine.conv, "e4": model.context.skip.conv, "e5": model.context.deep[0].conv}
-    first = {"position": 1, "strength": 1, "project": 2, "context": 2, "e3": 3, "e4": 3, "e5": 3}
+    first = {"position": 1, "strength": 1, "project": 2, "context": 2, "e3": 2, "e4": 2, "e5": 2}
     for step in range(1, 4):
         loss = train_batch(model, batch, optimizer, device, 5e-4, .01)
         grads = {k: float(layer.weight.grad.abs().mean()) for k, layer in layers.items()}
@@ -77,7 +77,7 @@ def run4a(data, pretrained, device):
             if variant == "a2":
                 baseline = output
             elif variant in RUN4_VARIANTS:
-                for k in ("h", "logits", "logq"):
+                for k in ("e", "d", "maps", "u", "logits", "logq"):
                     torch.testing.assert_close(output[k], baseline[k], rtol=0, atol=0, msg=variant + " " + k)
         print(json.dumps({"variant": variant, **model.initialization, "encoder_matched": encoder,
                           "paired": True}), flush=True)
