@@ -249,7 +249,11 @@ class SChangerSmall(nn.Module):
         }
 
     def _decode(self, stage, skip, coarse, image_size):
-        pair = getattr(self, f"Bi{stage}")(skip)
+        interaction = getattr(self, f"Bi{stage}")
+        if self.recompute_high_res and stage >= 4 and self.training and torch.is_grad_enabled():
+            pair = _checkpoint_block(interaction, skip)
+        else:
+            pair = interaction(skip)
         if coarse is not None:
             pair = tuple(s + _upsample(d, s.shape[-2:]) for s, d in zip(pair, coarse))
         pair = _map_pair(getattr(self, f"decoder{stage}"), pair, self.recompute_high_res and stage >= 4)

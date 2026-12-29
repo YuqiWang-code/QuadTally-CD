@@ -140,7 +140,7 @@ def test_early_failure_and_lock_conflict_block_combination(staged, monkeypatch):
 
 def test_shared_memory_pressure_requeues_only_cuda_oom(staged, monkeypatch):
     plan, args, root, _ = staged
-    samples = iter([8192, 6000, 9000])
+    samples = iter([6656, 6000, 6656, 7000, 7680])
     pauses, launched = [], []
 
     def usage(gpu):
@@ -149,7 +149,7 @@ def test_shared_memory_pressure_requeues_only_cuda_oom(staged, monkeypatch):
 
     def launch(cmd, *, stdout, **kwargs):
         launched.append(cmd)
-        if len(launched) == 1:
+        if len(launched) <= 2:
             print("torch.OutOfMemoryError: CUDA out of memory.", file=stdout)
             return SimpleNamespace(returncode=1)
         raise InterruptedError
@@ -159,5 +159,5 @@ def test_shared_memory_pressure_requeues_only_cuda_oom(staged, monkeypatch):
     monkeypatch.setattr(queue_run.subprocess, "run", launch)
     with pytest.raises(InterruptedError):
         queue_run.main([*args, "--poll-seconds", "15"])
-    assert pauses == [15, 15] and len(launched) == 2 and launched[0] == launched[1]
+    assert pauses == [15] * 4 and len(launched) == 3 and launched[0] == launched[1] == launched[2]
     assert "cuda_oom" in (root / "Run4-A_logs/queue.log").read_text()

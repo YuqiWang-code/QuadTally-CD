@@ -190,6 +190,7 @@ class Queue:
 
     def launch(self, task, cmd):
         path = self.logs / f"{task}.log"
+        failures = 0
         while True:
             with path.open("a", encoding="utf-8") as log:
                 visible = self.context.get("gpu_uuid", str(self.gpu))
@@ -204,16 +205,20 @@ class Queue:
                 log.seek(max(start, path.stat().st_size - 8192))
                 if b"CUDA out of memory" not in log.read():
                     return result.returncode
-            self.record("waiting", task, reason="cuda_oom")
+            failures += 1
+            self.record("waiting", task, reason="cuda_oom", allocation_failures=failures)
             time.sleep(self.args.poll_seconds)
-            self.record("running", task, start="requeued", **self.prepare_gpu(task))
+            # A second OOM at the same occupancy needs more headroom before relaunch.
+            extra_mib = 1024 * min(failures - 1, 6)
+            self.record("running", task, start="requeued", **self.prepare_gpu(task, extra_mib))
 
-    def prepare_gpu(self, task):
+    def prepare_gpu(self, task, extra_mib=0):
         """Run3-C and Run4-A allow shared-card validation."""
         require_idle = task == "screen" and self.plan["run"] not in ("Run3-C", "Run4-A")
         minimum = self.plan["min_free_mib"]
         if self.screening and task != "screen":
             minimum = self.plan.get("train_min_free_mib", 0)
+        minimum += extra_mib
         idle_samples = 0
         while True:
             if self.screening:

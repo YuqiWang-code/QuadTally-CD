@@ -21,7 +21,7 @@
   "mixed_weight": 0.01,
   "threshold": 0.5,
   "gpu": 0,
-  "train_min_free_mib": 8192,
+  "train_min_free_mib": 6656,
   "min_free_mib": 4096,
   "pretrained": "schanger_small_pretrain.pth",
   "training_pairs": 7120,
