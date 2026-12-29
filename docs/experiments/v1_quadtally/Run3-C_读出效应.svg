@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="755" viewBox="0 0 1360 755" role="img" aria-labelledby="title desc">
+<title id="title">两档监督下 B1 相对 B0 的读出效应</title>
+<desc id="desc">额外混合格监督从 0.01 提高至 0.03，数量判决带来的混合格 F1 增益从 2.2343 扩大到 2.8354 个百分点，全图错像素净增量从 6,631 增至 17,118。</desc>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1360" height="755" rx="0" fill="#F2F6F9"/>
+<text x="34" y="48" font-size="30" fill="#152F48" text-anchor="start" font-weight="700">从位置直出改为数量判决，混合格收益和全图代价都随监督增强</text>
+<text x="34" y="86" font-size="20" fill="#466078" text-anchor="start" font-weight="400">Run3-C　/　LEVIR-CD-256 验证集　/　第 49,500 步　/　种子 36</text>
+<line x1="934" y1="78" x2="970" y2="78" stroke="#006C62" stroke-width="4"/>
+<circle cx="952" cy="78" r="8" fill="#006C62" stroke="#FFF" stroke-width="2"/>
+<text x="981" y="85" font-size="21" fill="#006C62" text-anchor="start" font-weight="600">low · 0.01</text>
+<line x1="1129" y1="78" x2="1165" y2="78" stroke="#694394" stroke-width="4"/>
+<circle cx="1147" cy="78" r="8" fill="#694394" stroke="#FFF" stroke-width="2"/>
+<text x="1176" y="85" font-size="21" fill="#694394" text-anchor="start" font-weight="600">mid · 0.03</text>
+<rect x="20" y="111" width="652" height="351" rx="10" fill="white"/>
+<text x="44" y="148" font-size="23" fill="#152F48" text-anchor="start" font-weight="700">全图 F1（%）</text>
+<text x="647" y="148" font-size="19" fill="#466078" text-anchor="end" font-weight="500">A1  91.9478</text>
+<line x1="174" y1="174" x2="174" y2="400" stroke="#D9E4EB" stroke-width="1"/>
+<line x1="516" y1="174" x2="516" y2="400" stroke="#D9E4EB" stroke-width="1"/>
+<line x1="166" y1="216" x2="524" y2="216" stroke="#466078" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="174" y="436" font-size="19" fill="#466078" text-anchor="middle" font-weight="500">B0  位置直出</text>
+<text x="516" y="436" font-size="19" fill="#466078" text-anchor="middle" font-weight="500">B1  数量下中位数</text>
+<line x1="174" y1="194" x2="516" y2="247" stroke="#006C62" stroke-width="4"/>
+<circle cx="174" cy="194" r="8" fill="#006C62" stroke="#FFF" stroke-width="2"/>
+<circle cx="516" cy="247" r="8" fill="#006C62" stroke="#FFF" stroke-width="2"/>
+<text x="156" y="201" font-size="22" fill="#006C62" text-anchor="end" font-weight="600">91.9946</text>
+<text x="534" y="254" font-size="22" fill="#006C62" text-anchor="start" font-weight="600">91.8811</text>
+<line x1="174" y1="226" x2="516" y2="363" stroke="#694394" stroke-width="4"/>
+<circle cx="174" cy="226" r="8" fill="#694394" stroke="#FFF" stroke-width="2"/>
+<circle cx="516" cy="363" r="8" fill="#694394" stroke="#FFF" stroke-width="2"/>
+<text x="156" y="233" font-size="22" fill="#694394" text-anchor="end" font-weight="600">91.9270</text>
+<text x="534" y="370" font-size="22" fill="#694394" text-anchor="start" font-weight="600">91.6338</text>
+<rect x="688" y="111" width="652" height="351" rx="10" fill="white"/>
+<text x="712" y="148" font-size="23" fill="#152F48" text-anchor="start" font-weight="700">混合格 F1（%）</text>
+<text x="1315" y="148" font-size="19" fill="#466078" text-anchor="end" font-weight="500">下限  68.9239</text>
+<line x1="842" y1="174" x2="842" y2="400" stroke="#D9E4EB" stroke-width="1"/>
+<line x1="1184" y1="174" x2="1184" y2="400" stroke="#D9E4EB" stroke-width="1"/>
+<line x1="834" y1="279" x2="1192" y2="279" stroke="#466078" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="842" y="436" font-size="19" fill="#466078" text-anchor="middle" font-weight="500">B0  位置直出</text>
+<text x="1184" y="436" font-size="19" fill="#466078" text-anchor="middle" font-weight="500">B1  数量下中位数</text>
+<line x1="842" y1="375" x2="1184" y2="300" stroke="#006C62" stroke-width="4"/>
+<circle cx="842" cy="375" r="8" fill="#006C62" stroke="#FFF" stroke-width="2"/>
+<circle cx="1184" cy="300" r="8" fill="#006C62" stroke="#FFF" stroke-width="2"/>
+<text x="824" y="382" font-size="22" fill="#006C62" text-anchor="end" font-weight="600">66.0762</text>
+<text x="1202" y="307" font-size="22" fill="#006C62" text-anchor="start" font-weight="600">68.3106</text>
+<line x1="842" y1="297" x2="1184" y2="202" stroke="#694394" stroke-width="4"/>
+<circle cx="842" cy="297" r="8" fill="#694394" stroke="#FFF" stroke-width="2"/>
+<circle cx="1184" cy="202" r="8" fill="#694394" stroke="#FFF" stroke-width="2"/>
+<text x="824" y="304" font-size="22" fill="#694394" text-anchor="end" font-weight="600">68.3713</text>
+<text x="1202" y="209" font-size="22" fill="#694394" text-anchor="start" font-weight="600">71.2067</text>
+<rect x="20" y="478" width="1320" height="229" rx="10" fill="white"/>
+<text x="45" y="518" font-size="23" fill="#152F48" text-anchor="start" font-weight="700">B1 相对 B0 的错像素数变化</text>
+<text x="493" y="553" font-size="19" fill="#007264" text-anchor="middle" font-weight="600">混合格少错</text>
+<text x="814" y="553" font-size="19" fill="#AF4423" text-anchor="middle" font-weight="600">纯格多错</text>
+<text x="1225" y="553" font-size="19" fill="#152F48" text-anchor="middle" font-weight="600">全图净增</text>
+<line x1="603" y1="565" x2="603" y2="687" stroke="#466078" stroke-width="1.5"/>
+<text x="47" y="602" font-size="21" fill="#006C62" text-anchor="start" font-weight="600">low · 0.01</text>
+<rect x="467" y="580" width="135" height="30" rx="3" fill="#007264"/>
+<rect x="604" y="580" width="228" height="30" rx="3" fill="#AF4423"/>
+<text x="455" y="602" font-size="21" fill="#007264" text-anchor="end" font-weight="600">−9,691</text>
+<text x="844" y="602" font-size="21" fill="#AF4423" text-anchor="start" font-weight="600">+16,322</text>
+<text x="1225" y="602" font-size="22" fill="#152F48" text-anchor="middle" font-weight="700">+6,631</text>
+<text x="47" y="665" font-size="21" fill="#694394" text-anchor="start" font-weight="600">mid · 0.03</text>
+<rect x="430" y="643" width="172" height="30" rx="3" fill="#007264"/>
+<rect x="604" y="643" width="412" height="30" rx="3" fill="#AF4423"/>
+<text x="418" y="665" font-size="21" fill="#007264" text-anchor="end" font-weight="600">−12,349</text>
+<text x="1028" y="665" font-size="21" fill="#AF4423" text-anchor="start" font-weight="600">+29,467</text>
+<text x="1225" y="665" font-size="22" fill="#152F48" text-anchor="middle" font-weight="700">+17,118</text>
+<text x="35" y="739" font-size="18" fill="#466078" text-anchor="start" font-weight="400">虚线对应同场 A1 全图 F1 和预设混合格下限。全图净增为 FP 与 FN 的合计变化。</text>
+</g>
+</svg>

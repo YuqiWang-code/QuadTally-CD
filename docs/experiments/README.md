@@ -8,7 +8,7 @@
 
 [Run3-B 冻结数量决策方案](v1_quadtally/Run3-B_实验方案.md) · [执行记录](v1_quadtally/Run3-B_执行记录.md) · [四路决策、五条参照与十三项配对复盘](v1_quadtally/Run3-B_结果复盘.md)
 
-[Run3-C 中间强度监督与数量判决](v1_quadtally/Run3-C_实验方案.md) · [训练计划](v1_quadtally/Run3-C_plan.json) · [执行记录](v1_quadtally/Run3-C_执行记录.md) · [队列与断点](../../train_scripts/v1_quadtally/Run3-C/README.md)
+[Run3-C 中间强度监督与数量判决](v1_quadtally/Run3-C_实验方案.md) · [训练计划](v1_quadtally/Run3-C_plan.json) · [执行记录](v1_quadtally/Run3-C_执行记录.md) · [四档监督、九路验证与 15 项配对复盘](v1_quadtally/Run3-C_结果复盘.md) · [队列与断点](../../train_scripts/v1_quadtally/Run3-C/README.md)
 
 ## 实验设计与结论
 
@@ -34,7 +34,7 @@
 
 ## 版本与归档
 
-Run3-B 等冻结读出按 `frozen` 单列。Step 对应原训练检查点。保存 fit 与 dev 选择、实际读出开销、来源图计数和锁定版本。只有通过配对核对的完整 Run3-B 验证报告进入指标表。
+冻结读出按 `frozen` 单列，Step 对应原训练检查点。保存 fit 与 dev 选择、实际读出开销、来源图计数和锁定版本。Run3-B 和 Run3-C 只归集通过配对核对的完整验证报告。Run3-C 的 mid B0 已记入训练末步，另收录 mid B1，low 两条路径沿用 Run3-B 记录。
 
 执行记录写明训练时对应的 Git 提交、环境、设备、起止时间、配置与权重位置。后续文档提交沿用原训练版本。每组保存 `config.json`、`complexity.json`、`train_log.csv` 与 `summary.json`，保留区间损失、每次验证的指标、最佳和末步检查点位置。
 

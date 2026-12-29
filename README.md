@@ -8,9 +8,13 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 ## Run3-C 中间强度监督与数量判决
 
-**2026-12-29 14:08，RSML-3 物理 GPU 1 启动 A2-mid。** LEVIR-CD-256，种子 36，49,500 步。保留 0.2 全格数量损失，从第 9,901 步起增加 0.03 混合格监督。末步用同一份权重对照 B0 位置直出和 B1 数量下中位数，并重评 A2-low 的两种读出和五条历史对照。B0 为主终点。
+**2026-12-29 16:26，RSML-3 物理 GPU 1 完成 A2-mid 训练和九路验证。** 在 LEVIR-CD-256 第 49,500 步，额外监督从 0.01 提至 0.03 后，B0 的混合格 F1 从 66.0762% 提高至 68.3713%，全图 F1 从 91.9946% 降至 91.9270%。
 
-[实验方案](docs/experiments/v1_quadtally/Run3-C_实验方案.md) · [训练计划](docs/experiments/v1_quadtally/Run3-C_plan.json) · [执行记录](docs/experiments/v1_quadtally/Run3-C_执行记录.md) · [后台队列与恢复](train_scripts/v1_quadtally/Run3-C/README.md)
+同一份 A2-mid 末步权重用 B1 判决，混合格 F1 达 71.2067%，全图 F1 为 91.6338%。混合格少错 12,349 个像素，纯格多错 29,467 个。主终点 B0 与次要终点 B1 均为 `revise_tradeoff`。下一步研究轮廓附近增选误报与减选漏检。
+
+[九路复盘与 15 项配对](docs/experiments/v1_quadtally/Run3-C_结果复盘.md) · [原始报告](outputs/v1_quadtally/Run3-C_screen_report.json) · [实验方案](docs/experiments/v1_quadtally/Run3-C_实验方案.md) · [训练计划](docs/experiments/v1_quadtally/Run3-C_plan.json) · [执行记录](docs/experiments/v1_quadtally/Run3-C_执行记录.md) · [后台队列与恢复](train_scripts/v1_quadtally/Run3-C/README.md)
+
+![两档监督下 B1 相对 B0 的读出效应](docs/experiments/v1_quadtally/Run3-C_读出效应.svg)
 
 ## Run3-B 冻结 A2-low 的四路数量决策
 
