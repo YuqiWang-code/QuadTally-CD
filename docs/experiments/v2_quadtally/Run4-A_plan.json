@@ -1,0 +1,31 @@
+{
+  "version": "v2_quadtally",
+  "run": "Run4-A",
+  "approved": false,
+  "variants": ["a0", "a2", "a2_c", "a2_d", "a2_cd", "a2_w"],
+  "dataset": "LEVIR-CD-256",
+  "partition": "full",
+  "seeds": [36],
+  "paired_init": true,
+  "deterministic": true,
+  "batch_size": 8,
+  "steps": 49500,
+  "warmup": 2475,
+  "eval_every": 2750,
+  "save_every": 500,
+  "lr": 0.0005,
+  "weight_decay": 0.0002,
+  "mixed_after": 9900,
+  "mixed_weight": 0.01,
+  "threshold": 0.5,
+  "bootstrap": {"draws": 10000, "seed": 36, "unit": "source_pair"},
+  "primary": {"arm": "a2_cd", "reference": "a2", "metric": "last_val.f1", "unit": "pp"},
+  "comparisons": [
+    ["a2_cd", "a2"], ["a2_cd", "a0"], ["a2_cd", "a2_w"],
+    ["a2_c", "a2"], ["a2_d", "a2"], ["a2_cd", "a2_c"], ["a2_cd", "a2_d"],
+    ["a2_w", "a2"], ["a2", "a0"]
+  ],
+  "interaction": ["a2_cd", "a2_c", "a2_d", "a2"],
+  "screen": {"min_gain_vs_a2_pp": 0.10, "max_parameters_exclusive": 5000000},
+  "confirmation_seeds": [36, 42, 73]
+}

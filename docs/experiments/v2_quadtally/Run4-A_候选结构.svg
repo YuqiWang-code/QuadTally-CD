@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 826" width="1536" height="826" role="img" aria-labelledby="title desc">
+<title id="title">Run4-A 组合候选的单视图推理</title>
+<desc id="desc">共享预训练编码器提供两期多尺度特征。A2 预测四位置分数。C 根据深层双向匹配产生共享偏移，D 从跨格像素邻域生成零均值细节，两项与原始分数相加后判决。</desc>
+<defs><marker id="m395468" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#395468"/></marker><marker id="m006F66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006F66"/></marker><marker id="m714493" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#714493"/></marker></defs>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="1534" height="824" rx="14" stroke="#CEDAE3" stroke-width="1.7" fill="#FFFFFF"/>
+<text x="29" y="43" font-size="25" font-weight="700" fill="#172F47" text-anchor="start">(a)   Run4-A   ·   A2 + C + D 单视图候选</text>
+<text x="1506" y="43" font-size="19" font-weight="500" fill="#52687C" text-anchor="end">一对 256 × 256 RGB 图像</text>
+<rect x="30" y="153" width="170" height="90" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#F1F6FA"/>
+<text x="115" y="193" font-size="22" font-weight="700" fill="#172F47" text-anchor="middle">双时相 RGB</text>
+<text x="115" y="221" font-size="18" font-weight="500" fill="#172F47" text-anchor="middle">A  /  B</text>
+<rect x="249" y="153" width="217" height="90" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#F1F6FA"/>
+<text x="357.5" y="193" font-size="22" font-weight="700" fill="#172F47" text-anchor="middle">共享编码器</text>
+<text x="357.5" y="221" font-size="18" font-weight="500" fill="#172F47" text-anchor="middle">IAILD 预训练</text>
+<rect x="552" y="153" width="227" height="90" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#F1F6FA"/>
+<text x="665.5" y="193" font-size="22" font-weight="700" fill="#172F47" text-anchor="middle">A2 四位置解码</text>
+<text x="665.5" y="221" font-size="18" font-weight="500" fill="#172F47" text-anchor="middle">四级交互 + 轻量头</text>
+<rect x="841" y="69" width="260" height="84" rx="10" stroke="#006F66" stroke-width="1.7" fill="#E8F6F1"/>
+<text x="971" y="106" font-size="22" font-weight="700" fill="#006F66" text-anchor="middle">C   整格共享偏移  (b)</text>
+<text x="971" y="134" font-size="18" font-weight="500" fill="#006F66" text-anchor="middle">g  ·  1 × 128 × 128</text>
+<rect x="841" y="243" width="260" height="84" rx="10" stroke="#714493" stroke-width="1.7" fill="#F6F0FA"/>
+<text x="971" y="280" font-size="22" font-weight="700" fill="#714493" text-anchor="middle">D   跨格边界细节  (c)</text>
+<text x="971" y="308" font-size="18" font-weight="500" fill="#714493" text-anchor="middle">Δ  ·  4 × 128 × 128</text>
+<path d="M200 198H246" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<path d="M466 198H549" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<text x="509" y="184" font-size="17" font-weight="500" fill="#52687C" text-anchor="middle">E1–E5</text>
+<path d="M357 153V111H838" stroke="#006F66" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m006F66)"/>
+<text x="571" y="99" font-size="19" font-weight="500" fill="#006F66" text-anchor="middle">双时相 E4、E5</text>
+<path d="M665 243V285H838" stroke="#714493" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m714493)"/>
+<text x="753" y="273" font-size="19" font-weight="500" fill="#714493" text-anchor="middle">e, h, u</text>
+<path d="M779 198H1171" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<text x="966" y="187" font-size="18" font-weight="500" fill="#52687C" text-anchor="middle">原始四位置分数 u</text>
+<path d="M1101 111H1200V169" stroke="#006F66" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m006F66)"/>
+<path d="M1101 285H1200V227" stroke="#714493" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m714493)"/>
+<circle cx="1200" cy="198" r="26" fill="#FFF" stroke="#395468" stroke-width="2.5"/>
+<text x="1200" y="208" font-size="31" font-weight="600" fill="#172F47" text-anchor="middle">+</text>
+<text x="1200" y="316" font-size="22" font-weight="600" fill="#172F47" text-anchor="middle">u + g + Δ</text>
+<path d="M1226 198H1321" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<text x="1274" y="182" font-size="18" font-weight="500" fill="#52687C" text-anchor="middle">像素重排</text>
+<text x="1274" y="229" font-size="17" font-weight="500" fill="#52687C" text-anchor="middle">p &gt; 0.5</text>
+<rect x="1324" y="141" width="178" height="114" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#F1F6FA"/>
+<rect x="1389" y="154" width="23" height="23" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#172F47"/>
+<rect x="1413" y="154" width="23" height="23" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#C1D5E2"/>
+<rect x="1389" y="178" width="23" height="23" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#172F47"/>
+<rect x="1413" y="178" width="23" height="23" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#172F47"/>
+<text x="1413" y="234" font-size="21" font-weight="600" fill="#172F47" text-anchor="middle">二值变化图</text>
+<path d="M25 353H1510M25 586H1510" stroke="#CEDAE3" stroke-width="1.5"/>
+<text x="29" y="392" font-size="23" font-weight="700" fill="#006F66" text-anchor="start">(b)   C   ·   同位差异和邻域匹配共同决定整格偏移</text>
+<text x="1506" y="392" font-size="19" font-weight="500" fill="#006F66" text-anchor="end">+585,120 参数</text>
+<rect x="31" y="411" width="165" height="66" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#F1F6FA"/>
+<text x="113" y="451" font-size="19" font-weight="600" fill="#172F47" text-anchor="middle">E4  ·  32 × 32</text>
+<path d="M196 444H238" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<rect x="241" y="411" width="290" height="66" rx="10" stroke="#AED8CD" stroke-width="1.7" fill="#E8F6F1"/>
+<text x="386" y="451" font-size="19" font-weight="600" fill="#006F66" text-anchor="middle">差分、均值、双向 3×3 匹配</text>
+<path d="M531 444H571" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<rect x="574" y="411" width="235" height="66" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#FFFFFF"/>
+<text x="691" y="451" font-size="20" font-weight="500" fill="#172F47" text-anchor="middle">投影到 96 通道</text>
+<rect x="31" y="500" width="165" height="66" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#F1F6FA"/>
+<text x="113" y="540" font-size="19" font-weight="600" fill="#172F47" text-anchor="middle">E5  ·  16 × 16</text>
+<path d="M196 533H238" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<rect x="241" y="500" width="290" height="66" rx="10" stroke="#AED8CD" stroke-width="1.7" fill="#E8F6F1"/>
+<text x="386" y="540" font-size="19" font-weight="600" fill="#006F66" text-anchor="middle">差分、均值、双向 3×3 匹配</text>
+<path d="M531 533H571" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<rect x="574" y="500" width="235" height="66" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#FFFFFF"/>
+<text x="691" y="530" font-size="18" font-weight="500" fill="#172F47" text-anchor="middle">192 通道残差块 × 3</text>
+<text x="691" y="552" font-size="16" font-weight="500" fill="#52687C" text-anchor="middle">投影到 96 通道并上采样</text>
+<path d="M809 444H869" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<path d="M809 533H895V470" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<circle cx="895" cy="444" r="23" fill="#FFF" stroke="#395468" stroke-width="2.5"/>
+<text x="895" y="454" font-size="31" font-weight="600" fill="#172F47" text-anchor="middle">+</text>
+<path d="M918 444H959" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<rect x="962" y="409" width="228" height="70" rx="10" stroke="#AED8CD" stroke-width="1.7" fill="#E8F6F1"/>
+<text x="1076" y="439" font-size="22" font-weight="700" fill="#006F66" text-anchor="middle">96 通道残差块 × 2</text>
+<text x="1076" y="467" font-size="18" font-weight="500" fill="#006F66" text-anchor="middle">投影到 1 通道</text>
+<path d="M1190 444H1319" stroke="#006F66" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m006F66)"/>
+<text x="1255" y="432" font-size="18" font-weight="500" fill="#006F66" text-anchor="middle">上采样</text>
+<rect x="1346" y="414" width="30" height="30" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#006F66"/>
+<rect x="1377" y="414" width="30" height="30" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#006F66"/>
+<rect x="1346" y="445" width="30" height="30" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#006F66"/>
+<rect x="1377" y="445" width="30" height="30" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#006F66"/>
+<text x="1453" y="455" font-size="27" font-weight="700" fill="#006F66" text-anchor="middle">g</text>
+<text x="1214" y="544" font-size="20" font-weight="600" fill="#006F66" text-anchor="middle">同一个 2 × 2 格的四个位置加上相同偏移</text>
+<text x="29" y="626" font-size="23" font-weight="700" fill="#714493" text-anchor="start">(c)   D   ·   在像素网格上比较邻域，在每个 2 × 2 格内去均值</text>
+<text x="1506" y="626" font-size="19" font-weight="500" fill="#714493" text-anchor="end">+1,168 参数</text>
+<rect x="31" y="649" width="227" height="64" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#FFFFFF"/>
+<text x="144.5" y="676" font-size="22" font-weight="700" fill="#172F47" text-anchor="middle">浅层差分 e、特征 h</text>
+<text x="144.5" y="704" font-size="18" font-weight="500" fill="#172F47" text-anchor="middle">投影与像素重排</text>
+<rect x="31" y="735" width="227" height="64" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#FFFFFF"/>
+<text x="144.5" y="762" font-size="22" font-weight="700" fill="#172F47" text-anchor="middle">原始分数 u</text>
+<text x="144.5" y="790" font-size="18" font-weight="500" fill="#172F47" text-anchor="middle">重排为概率图 p</text>
+<path d="M258 681H324" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<path d="M258 767H324" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<rect x="327" y="649" width="235" height="64" rx="10" stroke="#D9C6E8" stroke-width="1.7" fill="#F6F0FA"/>
+<text x="444.5" y="676" font-size="22" font-weight="700" fill="#714493" text-anchor="middle">两组细节特征</text>
+<text x="444.5" y="704" font-size="18" font-weight="500" fill="#714493" text-anchor="middle">各 8 通道</text>
+<rect x="327" y="735" width="235" height="64" rx="10" stroke="#D9C6E8" stroke-width="1.7" fill="#F6F0FA"/>
+<text x="444.5" y="762" font-size="22" font-weight="700" fill="#714493" text-anchor="middle">3×3 局部比较</text>
+<text x="444.5" y="790" font-size="18" font-weight="500" fill="#714493" text-anchor="middle">p、上侧差、下侧差</text>
+<path d="M562 681H606V703H656" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<path d="M562 767H606V742H656" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<rect x="659" y="680" width="226" height="86" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#FFFFFF"/>
+<text x="772" y="718" font-size="22" font-weight="700" fill="#172F47" text-anchor="middle">拼接 19 通道</text>
+<text x="772" y="746" font-size="18" font-weight="500" fill="#172F47" text-anchor="middle">逐点与逐通道卷积</text>
+<path d="M885 723H939" stroke="#395468" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m395468)"/>
+<rect x="942" y="680" width="190" height="86" rx="10" stroke="#D9C6E8" stroke-width="1.7" fill="#F6F0FA"/>
+<text x="1037" y="718" font-size="22" font-weight="700" fill="#714493" text-anchor="middle">投影 + tanh</text>
+<text x="1037" y="746" font-size="18" font-weight="500" fill="#714493" text-anchor="middle">乘局部极差</text>
+<path d="M446 799V812H1037V769" stroke="#714493" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m714493)"/>
+<path d="M1132 723H1185" stroke="#714493" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m714493)"/>
+<rect x="1188" y="690" width="142" height="66" rx="10" stroke="#CEDAE3" stroke-width="1.7" fill="#FFFFFF"/>
+<text x="1259" y="730" font-size="20" font-weight="600" fill="#172F47" text-anchor="middle">格内去均值</text>
+<path d="M1330 723H1378" stroke="#714493" fill="none" stroke-linejoin="round" stroke-width="2.6" marker-end="url(#m714493)"/>
+<rect x="1383" y="692" width="31" height="31" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#714493"/>
+<rect x="1415" y="692" width="31" height="31" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#CCB9DF"/>
+<rect x="1383" y="724" width="31" height="31" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#CCB9DF"/>
+<rect x="1415" y="724" width="31" height="31" rx="1" stroke="#FFFFFF" stroke-width="1.7" fill="#714493"/>
+<text x="1482" y="732" font-size="26" font-weight="700" fill="#714493" text-anchor="middle">Δ</text>
+</g>
+</svg>

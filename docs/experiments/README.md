@@ -10,6 +10,8 @@
 
 [Run3-C 中间强度监督与数量判决](v1_quadtally/Run3-C_实验方案.md) · [训练计划](v1_quadtally/Run3-C_plan.json) · [执行记录](v1_quadtally/Run3-C_执行记录.md) · [四档监督、九路验证与 15 项配对复盘](v1_quadtally/Run3-C_结果复盘.md) · [队列与断点](../../train_scripts/v1_quadtally/Run3-C/README.md)
 
+[第二阶段研究路线与结构设计](v2_quadtally/研究路线与结构设计.md) · [Run4-A 六组实验建议](v2_quadtally/Run4-A_实验建议.md) · [候选结构](v2_quadtally/Run4-A_候选结构.svg) · [计划草案](v2_quadtally/Run4-A_plan.json)
+
 ## 实验设计与结论
 
 每轮在启动前记录研究问题、主要变量、对照、数据版本、来源图划分、初始化、结构、种子、更新预算和选择规则。计划要说明什么结果支持继续、什么结果需要调整或停止。看到结果后新增的分析标为探索性分析，后续实验独立确认。原始计划与实际执行差异写入执行记录。

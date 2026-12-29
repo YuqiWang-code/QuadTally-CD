@@ -4,6 +4,7 @@
 
 | 命令 | 用途 |
 |---|---|
+| `python -B -m tools.run4a_design` | 从 Run3-C 验证计数复算整格判反、纯格部分错与增减选代价，在 CPU 合成输入上核算 Run4-A 两条候选分支的参数和卷积 MAC |
 | `python tools/server_sync.py check` | 查看 RSML-3 主机、项目路径和输出链接 |
 | `python tools/server_sync.py upload` | 按 Git 提交发布到独立目录，更新 current 与版本标记 |
 | `python tools/server_sync.py download` | 拉取 outputs 日志和指标 |

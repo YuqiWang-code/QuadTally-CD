@@ -32,6 +32,10 @@
 
 [A2-mid](../docs/experiments/v1_quadtally/Run3-C_实验方案.md) 沿用 A2 和 `change_loss`。从第 9,901 步启用 `mixed_weight=0.03`，保留 0.2 全格项。末步按 Run3-B 的 B0 和 B1 读出，使用同一份模型参数。B1 直接从 A2 的 `logq` 取数量下中位数。
 
+## Run4-A 候选分支
+
+[CellContext](innovations/run4a.py) 接收第 4、5 级双时相编码特征与格网尺寸，返回每格 1 个偏移。[BoundaryDetail](innovations/run4a.py) 使用浅层绝对差 e、四位置头特征 h 和原始四位置分数 u，返回每格 4 个均值为零的修正量。组合式为 `z = u + g + Δ`。两支可用 `python -B -m tools.run4a_design` 在 CPU 独立探查。现阶段为[结构原型](../docs/experiments/v2_quadtally/研究路线与结构设计.md)，训练入口仍使用已登记的历史结构。
+
 ## 配对与断点
 
 `build_model(..., paired_init=True)` 从同种子、已载入 IAILD 的完整 A0 取公共参数，包含单时相权重缺少的时相融合层。模型初始化与训练采样各自设种子。严格计划在需要梯度时采用可分离的双线性插值和按数量索引的负对数似然。
