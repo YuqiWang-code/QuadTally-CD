@@ -24,6 +24,10 @@
 | `python tools/collect_metrics.py --dry-run` | 预览正式记录，去掉 `--dry-run` 更新指标表 |
 | `python tools/build_snapshot.py --version v1.0-Run1 --run Run1 --revision f3233ea` | 按训练版本及已提交的完整摘要归档 |
 
+## Run3-B 数量决策
+
+从[启动脚本](../train_scripts/v1_quadtally/Run3-B/README.md)进入[冻结评测](screen_run3b.py)。在 fit 上拟合、dev 上锁定后，[逐来源计数](run3b_eval.py)与 Run3-A 六条原始路径对齐。[配对与判定](run3b_decision.py)只允许 B3 进入确认。四条路径用 `frozen` 标签归入指标表，步数沿用 A2-low 检查点。
+
 ## Run3-A 三种监督强度比较
 
 正式评测后，用 `python -m tools.run3a_ranking` 在同一卡复用八份权重中的六份 A2、A5，对验证集混合格按真实 K 取前 K 个位置。诊断单列在 `Run3-A_ranking.json`，用于区分阈值计数和格内排序。真实 K 仅供分析，不参与推理与候选判定。

@@ -24,6 +24,10 @@
 
 [CenteredReadout](innovations/run3a.py) 用联合分数 z 减去格内 z − u 的均值，保留原位置分数 u 的平均 logit 和 z 的两两差值。训练计划中的 `mixed_weight` 控制 `step > mixed_after` 后的额外混合格损失系数，Run3-A 设为 0.01。历史计划默认 0.1。该字段随配置与训练断点保存。
 
+## Run3-B 冻结数量决策
+
+[DecisionModel](innovations/run3b.py) 从 A2-low 读取四位置分数和 16 通道特征，输出单视图二值掩码。B0 保持原始阈值，B1 使用已有数量分布的下中位数，B2 从独立的 85 参数数量头读取下中位数。B3 使用 dev 锁定的最小预期数量误差降幅决定是否采用 B2。等分位置按行优先选取。见[冻结方案](../docs/experiments/v1_quadtally/Run3-B_实验方案.md)。
+
 ## 配对与断点
 
 `build_model(..., paired_init=True)` 从同种子、已载入 IAILD 的完整 A0 取公共参数，包含单时相权重缺少的时相融合层。模型初始化与训练采样各自设种子。严格计划在需要梯度时采用可分离的双线性插值和按数量索引的负对数似然。

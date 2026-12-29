@@ -1,0 +1,37 @@
+{
+  "version": "v1_quadtally",
+  "run": "Run3-B",
+  "approved": true,
+  "dataset": "LEVIR-CD-256",
+  "partition": "source80",
+  "seeds": [36],
+  "gpu": 1,
+  "steps": 49500,
+  "backbone_updates": 0,
+  "batch_size": 8,
+  "threshold": 0.5,
+  "reference": {
+    "Run2-A": "ad330e3b2d79685db69815ed2d4ff9083bda6f18",
+    "Run2-B": "b9c30ed70ab77f5b18a95cb52e31c986f60e5dad",
+    "Run3-A": "4398ce180da3c900e97105adc000f58f6d90aff6",
+    "screen": "024463f95894b2f89abdd51d712807f305e2526d"
+  },
+  "paths": ["b0", "b1", "b2", "b3"],
+  "candidate": "b3",
+  "fit": {
+    "loss": "unweighted_cross_entropy",
+    "parameters": 85,
+    "max_iter": 50,
+    "optimizer": "LBFGS_strong_wolfe",
+    "precision": "float64"
+  },
+  "taus": [0, 0.05, 0.1, 0.2, 0.4, null],
+  "bootstrap": {"draws": 10000, "seed": 36},
+  "gates": {
+    "baseline_f1_floor_pp": -0.3,
+    "min_p50_reduction_pct": 15,
+    "min_mixed_gain_retained": 0.5,
+    "min_pure_reduction_retained": 0.5
+  },
+  "benchmark": {"size": 256, "warmup": 50, "runs": 300}
+}

@@ -7,7 +7,8 @@ from models import train
 from models.experiment import run_path
 from models.innovations.run3a import center_correction
 from test_training import tiny_run
-from tools import screen_run2a, screen_run2b, screen_run3a
+from tools import screen_run2a, screen_run2b, screen_run3a, screen_run3b
+from tools.collect_metrics import collect
 from tools.run3a_decision import ARMS, CANDIDATES, decide
 from tools.run3a_ranking import cell_counts
 
@@ -84,6 +85,33 @@ def test_three_phase_screen(tmp_path, monkeypatch):
     for name, fields in report["source_pairs"]["contrasts"].items():
         for field, result in fields.items():
             assert result["delta"] == pytest.approx(report["decision"]["contrasts"][name][field])
+    # Reuse the same six trained checkpoints and the independent evaluation revision.
+    frozen = screen_run3b.read(screen_run3b.PLAN)
+    frozen.update(steps=4, batch_size=2, benchmark=plan["benchmark"],
+                  reference={**plan["reference"], "Run3-A": "third", "screen": "evaluation"})
+    frozen["fit"]["max_iter"] = 3
+    monkeypatch.setattr(screen_run3b, "code_commit", lambda: "readout")
+    phases_seen = []
+    result = screen_run3b.screen(frozen, *params, mark=phases_seen.append)
+    assert phases_seen == ["references", "fit", "dev", "val", "paired_bootstrap", "timing"]
+    assert result["pairing"]["passed"]
+    assert result["metrics"]["b0"]["tp"] == report["metrics"]["a2_low"]["tp"]
+    assert len(result["selection"]["trials"]) == 6 and len(result["metrics"]) == 9
+    assert len(result["source_pairs"]["contrasts"]) == 13
+    assert not set(result["selection"]["dev_sources"]) & set(result["selection"]["fit_sources"])
+    assert set(result["timing"]) == {"a0", "b0", "b1", "b2", "b3"}
+    records = [r for r in collect(args.output_root) if r[5] == "frozen"]
+    assert [r[3] for r in records] == frozen["paths"]
+    assert records[2][-1] == records[0][-1] + 85
+    assert all(r[6] == frozen["steps"] and r[10] == result["metrics"][r[3]]["f1"] for r in records)
+    phases_seen.clear()
+    resumed = screen_run3b.screen(frozen, *params, mark=phases_seen.append)
+    assert phases_seen == ["references", "val", "paired_bootstrap", "timing"]
+    assert resumed["metrics"] == result["metrics"] and resumed["selection"] == result["selection"]
+    result["source_pairs"]["counts_by_source"]["b0"][0][0] += 1
+    replay = screen_run3b.pairing(report, result["metrics"], result["source_pairs"]["counts_by_source"],
+                                 result["source_pairs"]["sources"])
+    assert not replay["passed"] and replay["source_count_mismatches"] == ["b0"]
     args.resume = "auto"
     args.plan.write_text(json.dumps(dict(plan, mixed_weight=0.1)))
     with pytest.raises(ValueError, match="mixed_weight"):

@@ -35,6 +35,23 @@ def collect(outputs):
                 *(scores[key] for key in METRICS), summary["parameters"],
             )
 
+    for path in sorted(outputs.glob("*/Run3-B_screen_report.json")):
+        report = json.loads(path.read_text(encoding="utf-8"))
+        plan = report["plan"]
+        if report["status"] != "completed" or not report["pairing"]["passed"]:
+            continue
+        version = path.parent.name
+        if (plan["version"] != version or plan["run"] != "Run3-B" or report["split"] != "val"
+                or report["step"] != plan["steps"] or plan["backbone_updates"] != 0):
+            raise ValueError(f"Frozen comparison mismatch in {path}")
+        seed, = plan["seeds"]
+        for arm in plan["paths"]:
+            scores = report["metrics"][arm]
+            yield (
+                version, f"Run3-B_A2_LEVIR_seed{seed}_strict", plan["dataset"], arm, seed,
+                "frozen", report["step"], *(scores[key] for key in METRICS), report["timing"][arm]["parameters"],
+            )
+
 
 def update(sheet, records):
     # Version, run, dataset, variant, seed and checkpoint identify a row.
