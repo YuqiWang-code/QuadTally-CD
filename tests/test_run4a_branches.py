@@ -41,3 +41,27 @@ def test_detail_range_and_centering_are_independent():
     for mode, centered in (("free", "centered"), ("range", "range_centered")):
         x = results[mode]
         torch.testing.assert_close(results[centered], x - x.mean(1, keepdim=True))
+
+
+def test_bounded_shifts_and_directional_support():
+    torch.manual_seed(36)
+    e4, e5 = [torch.randn(2, 2, 48, n, n).unbind() for n in (4, 2)]
+    u = torch.randn(2, 4, 16, 16)
+    for mode, bounded in (("match", "bounded"), ("compact", "compact_bounded")):
+        c, cb = CellContext(mode).eval(), CellContext(bounded).eval()
+        torch.nn.init.normal_(c.out.weight)
+        cb.load_state_dict(c.state_dict())
+        torch.testing.assert_close(cb(e4, e5, (16, 16)), c(e4, e5, (16, 16)).tanh())
+
+    e, h = torch.randn(2, 16, 32, 32), torch.randn(2, 16, 16, 16)
+    dn, di, dc = [BoundaryDetail(mode).eval() for mode in ("directional", "isotropic", "directional_centered")]
+    torch.nn.init.normal_(di.out.weight, std=.1)
+    state = di.state_dict()
+    state["out.weight"] = state["out.weight"].expand(8, -1, -1, -1)
+    dn.load_state_dict(state)
+    dc.load_state_dict(state)
+    assert not dn(e, h, torch.zeros_like(u)).any()
+    delta = dn(e, h, u)
+    assert delta.abs().sum() > 0
+    torch.testing.assert_close(delta, di(e, h, u))
+    torch.testing.assert_close(dc(e, h, u), delta - delta.mean(1, keepdim=True))

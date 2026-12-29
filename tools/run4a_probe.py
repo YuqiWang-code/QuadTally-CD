@@ -22,18 +22,26 @@ from tools.run4a_audit import capture_pair
 from tools.run4a_edits import edit_counts
 from tools.run4a_stats import SourceMetrics
 
-CONTEXT = {"C": "match", "C0": "colocated", "Cf": "phase", "Cp": "feedback"}
-DETAIL = {"D": "range_centered", "Du": "centered", "Dr": "range", "Df": "free"}
+CONTEXT = {"C": "match", "C0": "colocated", "Cf": "phase", "Cp": "feedback",
+           "Cb": "bounded", "Cs": "compact", "Csb": "compact_bounded"}
+DETAIL = {"D": "range_centered", "Du": "centered", "Dr": "range", "Df": "free",
+          "Dn": "directional", "Dnc": "directional_centered", "Di": "isotropic"}
+STUDIES = {
+    "probe": ("C", "C0", "Cf", "Cp", "D", "Du", "Dr", "Df"),
+    "geometry": ("C", "Cb", "Cs", "Csb", "Df", "Dn", "Dnc", "Di"),
+}
 BIASES = (0., -.05, .05, -.1, .1, -.2, .2, -.4, .4, -.8, .8, -1.6, 1.6)
 PARENT = "v1_quadtally/Run3-A_A2_LEVIR_seed36_strict/LEVIR-CD-256/last.pth"
 EPOCHS = 5
 BATCH = 8
 
 
-def branches(seed):
+def branches(seed, names):
     heads = nn.ModuleDict()
     for modes, cls in ((CONTEXT, CellContext), (DETAIL, BoundaryDetail)):
         for name, mode in modes.items():
+            if name not in names:
+                continue
             torch.manual_seed(seed)
             heads[name] = cls(mode)
     return heads
@@ -102,8 +110,8 @@ def select(heads, batches):
         score("P", u)
         for name, shift in delta.items():
             score(name, u + shift)
-        for c in CONTEXT:
-            for d in DETAIL:
+        for c in (name for name in heads if name in CONTEXT):
+            for d in (name for name in heads if name in DETAIL):
                 score(c + "+" + d, u + delta[c] + delta[d])
         for bias in BIASES:
             score(bias, u + bias)
@@ -116,17 +124,18 @@ def select(heads, batches):
 
 @torch.no_grad()
 def validate(heads, batches, names, dev):
-    """Keep the original combination, every single head and the dev-locked arm."""
+    """Compare single heads, the prespecified combination and the dev-locked arm."""
     stats, totals = SourceMetrics(), defaultdict(Counter)
     sources = [name.rsplit("_", 1)[0] for name in names]
     if len(set(sources)) != 64 or set(Counter(sources).values()) != {16}:
         raise ValueError("Expected 64 LEVIR validation sources of 16 tiles")
     chosen = dev["chosen"]
+    combined = "C+D" if "D" in heads else "Csb+Dn"
     for i, batch in enumerate(batches):
         u, y = batch[0], batch[-1]
         delta = dict(corrections(heads, batch))
         scores = {"P": u, "bias": u + dev["bias"], **{k: u + v for k, v in delta.items()}}
-        for arm in ("C+D", chosen):
+        for arm in (combined, chosen):
             if "+" in arm:
                 c, d = arm.split("+")
                 scores[arm] = u + delta[c] + delta[d]
@@ -135,11 +144,16 @@ def validate(heads, batches, names, dev):
             totals[name].update(edit_counts(u, z, y))
             totals[name]["abs_sum"] += (z - u).abs().double().sum()
     pairs = [(name, "P") for name in totals if name != "P"]
-    pairs += [(name, "bias") for name in CONTEXT]
-    pairs += [("C", "C0"), ("Cf", "C"), ("Cp", "C"), ("Du", "D"), ("Dr", "D"),
-              ("Df", "Du"), ("Df", "Dr"), ("C+D", "C"), ("C+D", "D")]
-    if chosen not in ("P", "C+D"):
-        pairs += [(chosen, "C+D"), (chosen, "bias")]
+    pairs += [(name, "bias") for name in heads if name in CONTEXT]
+    if "D" in heads:
+        pairs += [("C", "C0"), ("Cf", "C"), ("Cp", "C"), ("Du", "D"), ("Dr", "D"),
+                  ("Df", "Du"), ("Df", "Dr")]
+    else:
+        pairs += [("Cb", "C"), ("Cs", "C"), ("Csb", "Cs"), ("Csb", "Cb"),
+                  ("Dn", "Df"), ("Dn", "Di"), ("Dn", "Dnc")]
+    pairs.extend((combined, single) for single in combined.split("+"))
+    if chosen not in ("P", combined):
+        pairs += [(chosen, combined), (chosen, "bias")]
     if "+" in chosen:
         pairs.extend((chosen, single) for single in chosen.split("+"))
     metrics, contrasts = stats.compute(dict.fromkeys(pairs))
@@ -153,14 +167,14 @@ def validate(heads, batches, names, dev):
     return metrics, contrasts
 
 
-def run(data, checkpoints, device, seed):
+def run(data, checkpoints, device, seed, study):
     configure_seed(seed, True)
     parent, cfg = load_model(checkpoints / PARENT, device)
     expected = ("Run3-A", "a2", "LEVIR-CD-256", "source80", 36, 49500, .01)
     if tuple(cfg[k] for k in ("run", "variant", "dataset", "partition", "seed", "step", "mixed_weight")) != expected:
         raise ValueError("Expected the source80 A2-low parent")
     parent.requires_grad_(False).eval()
-    heads = branches(seed).to(device)
+    heads = branches(seed, STUDIES[study]).to(device)
     pairs = capture_pair(parent)
     train = ChangeDataset(data, cfg["dataset"], "train", normalization=cfg["normalization"])
     train.train = False
@@ -182,7 +196,7 @@ def run(data, checkpoints, device, seed):
         "pretrained": Path(cfg["pretrained"]).name, "device": device, "torch": str(torch.__version__),
         "tiles": {**sizes, "val": len(val)}, "batch": BATCH, "epochs": EPOCHS, "seed": seed,
         "steps_per_head": EPOCHS * sizes["fit"] // BATCH, "lr": .0005, "weight_decay": .0002,
-        "mixed_weight": .01, "threshold": .5, "heads": {**CONTEXT, **DETAIL},
+        "mixed_weight": .01, "threshold": .5, "heads": {k: (CONTEXT | DETAIL)[k] for k in heads},
         "fit_loss_by_epoch": history, "dev": dev, "validation": metrics,
         "bootstrap": {"seed": 36, "sources": 64, "draws": 10000}, "contrasts": contrasts,
     }
@@ -197,11 +211,12 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoints", type=Path, default=CKPT_ROOT)
     parser.add_argument("--device", choices=["cuda", "cpu"], default="cpu")
     parser.add_argument("--seed", type=int, default=36)
+    parser.add_argument("--study", choices=STUDIES, default="probe")
     args = parser.parse_args()
     if os.environ.get("DRY_RUN") == "1":
-        print(PARENT, "frozen", {**CONTEXT, **DETAIL}, "fit -> dev -> val",
+        print(PARENT, "frozen", STUDIES[args.study], "fit -> dev -> val",
               EPOCHS, "epochs", "seed", args.seed, "device", args.device)
         raise SystemExit
     torch.set_num_threads(8 if args.device == "cpu" else 4)
     report = run(**vars(args))
-    save_json(OUTPUT_ROOT / f"v2_quadtally/Run4-A_probe_seed{args.seed}.json", report)
+    save_json(OUTPUT_ROOT / f"v2_quadtally/Run4-A_{args.study}_seed{args.seed}.json", report)

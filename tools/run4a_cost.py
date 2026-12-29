@@ -6,8 +6,8 @@ import torch
 from torch.nn import functional as F
 from torch.utils._python_dispatch import TorchDispatchMode
 
-from models.innovations.run4a import BoundaryDetail, CellContext
 from models.model import build_model
+from tools.run4a_probe import CONTEXT, DETAIL, branches
 
 
 class InferenceCost(TorchDispatchMode):
@@ -47,7 +47,7 @@ class InferenceCost(TorchDispatchMode):
         elif op in ("im2col", "pixel_shuffle", "pixel_unshuffle", "cat"):
             self.rearranged[op] += n
         elif op not in ("unsqueeze", "view", "expand", "empty", "_to_copy", "masked_fill",
-                        "bitwise_not", "new_ones"):
+                        "bitwise_not", "new_ones", "split", "replication_pad2d", "slice"):
             self.unclassified.add(str(func))
         return result
 
@@ -58,25 +58,33 @@ def measure():
     torch.manual_seed(36)
     baseline = build_model("a0").eval()
     parent = build_model("a2").eval()
-    context, detail = CellContext().eval(), BoundaryDetail().eval()
+    heads = branches(36, CONTEXT | DETAIL).eval()
     a, b = torch.randn(1, 3, 256, 256), torch.randn(1, 3, 256, 256)
     e4, e5 = [], []
     for stage, collection in ((parent.backbone.encoder4[-1], e4), (parent.backbone.encoder5[-1], e5)):
         stage.register_forward_hook(lambda layer, inputs, out, dest=collection: dest.append(out))
 
-    for name in ("A0", "P", "CD"):
+    for name in ("A0", "P", *heads, "C+D", "Csb+Dn", "Cf+Df"):
         e4.clear()
         e5.clear()
+        active = [] if name in ("A0", "P") else name.split("+")
+        modules = [baseline if name == "A0" else parent, *(heads[k] for k in active)]
+        params = sum(p.numel() for model in modules for p in model.parameters())
         with InferenceCost() as cost:
             if name == "A0":
                 raw = baseline(a, b)[0]
             else:
                 raw, h, _, e, _ = parent.position_features(a, b)
-                if name == "CD":
-                    u = F.pixel_unshuffle(raw, 2)
-                    raw = F.pixel_shuffle(u + context(e4, e5, u.shape[-2:]) + detail(e, h, u), 2)
+                if active:
+                    z = u = F.pixel_unshuffle(raw, 2)
+                    for k in active:
+                        branch = heads[k]
+                        shift = branch(e4, e5, u.shape[-2:], u) if k in CONTEXT else branch(e, h, u)
+                        z = z + shift
+                    raw = F.pixel_shuffle(z, 2)
             mask = raw.sigmoid() > 0.5
-        print(name, list(mask.shape), dict(cost.flops), "estimated GFLOPs", sum(cost.flops.values()) / 1e9)
+        print(name, params, "params", cost.flops["conv"] / 2e9, "conv GMAC",
+              "estimated GFLOPs", sum(cost.flops.values()) / 1e9, list(mask.shape), dict(cost.flops))
         print("comparisons", cost.comparisons, "rearranged elements", dict(cost.rearranged))
         if cost.unclassified:
             print("unclassified operators", sorted(cost.unclassified))
