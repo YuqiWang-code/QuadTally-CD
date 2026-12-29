@@ -8,12 +8,16 @@ RSML-3 物理 GPU 0。LEVIR-CD-256 完整训练集 7,120 对切片。种子 36�
 2. 六组全部完成后，按 C1、C2、C3 的未舍入末步验证 F1 选最高者，并列时按该顺序优先。选择写入 `outputs/v2_quadtally/Run4-A_selection.json`。只训练入选 C 与 D 的组合。
 3. 第七组完成后执行 `tools.screen_run4a`，一次汇总七个训练模型、十二路冻结对照和十二项历史比较，十九路分别进行单视图交错测速。报告保存在 `outputs/v2_quadtally/Run4-A_screen_report.json`。配对通过且报告的训练计划、提交与入选组合相符时，重启会跳过已完成的评测。
 
+## 当前训练版本
+
+[正式训练](../../../docs/experiments/v2_quadtally/Run4-A_执行记录.md) 固定在 `/home/yqwang/projects/QuadTally-CD/releases/f4d82636ff17/`。本轮查询或恢复均从此目录进入。
+
 ## 预览与启动
 
 计划中 `approved` 为 `false` 时只开放预览和状态查询。没有选择记录时，预览列出六条训练命令和三个待选组合。已有记录时，只列出锁定的第七组。预览和查询均不改变选择。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/current
+cd -P /home/yqwang/projects/QuadTally-CD/releases/f4d82636ff17
 pwd -P
 cat .commit
 script=train_scripts/v2_quadtally/Run4-A/queue.sh

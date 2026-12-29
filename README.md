@@ -29,7 +29,7 @@ QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素�
 
 ## Run4-A · 双时相语义调制与跨格边界传播
 
-**端到端筛选使用 RSML-3 物理卡 0。** 完整 LEVIR-CD 训练集上先做 A0、P、C1、C2、C3、D，按末步全图 F1 锁定一个 C 与 D 联合重训。种子 36，每组 49,500 步，七组共 346,500 步。七组末步和十二路冻结对照共十九路，均进行验证与交错测速。主终点是组合相对 P 的末步 F1 增量。
+**2026-12-29 20:57:53，Run4-A 在 RSML-3 物理卡 0 启动。** 完整 LEVIR-CD 训练集上先做 A0、P、C1、C2、C3、D，按末步全图 F1 锁定一个 C 与 D 联合重训。种子 36，每组 49,500 步，七组共 346,500 步。七组末步和十二路冻结对照共十九路，均进行验证与交错测速。主终点是组合相对 P 的末步 F1 增量。
 
 | 结构 | 实现与关键对照 |
 | --- | --- |
@@ -39,7 +39,7 @@ QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素�
 
 最大组合 C3+D 为 **617,862 个参数、3.9160 卷积 GMAC、约 8.7934 GFLOPs**，按单对 256×256 RGB、单视图硬掩码统计。与 A0 相比卷积 MAC 少约 26.9%。预训练载入、确定性反传与断点重放已用真实训练切片验证。
 
-[实验方案与科研判定](docs/experiments/v2_quadtally/Run4-A_实验建议.md) · [结构复审与实测](docs/experiments/v2_quadtally/Run4-A_结构复审.md) · [训练计划](docs/experiments/v2_quadtally/Run4-A_plan.json) · [模型](models/innovations/run4_network.py) · [队列与恢复](train_scripts/v2_quadtally/Run4-A/README.md)
+[训练执行记录](docs/experiments/v2_quadtally/Run4-A_执行记录.md) · [实验方案与科研判定](docs/experiments/v2_quadtally/Run4-A_实验建议.md) · [结构复审与实测](docs/experiments/v2_quadtally/Run4-A_结构复审.md) · [训练计划](docs/experiments/v2_quadtally/Run4-A_plan.json) · [模型](models/innovations/run4_network.py) · [队列与恢复](train_scripts/v2_quadtally/Run4-A/README.md)
 
 ### 前期证据
 
