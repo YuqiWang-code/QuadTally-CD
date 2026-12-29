@@ -6,6 +6,12 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 [最新进展](docs/最新进展.md) · [13 份调研](docs/调研/README.md) · [Run1 设计与执行](docs/experiments/v1_quadtally/Run1_设计与执行记录.md) · [服务器与数据](docs/QuadTally-CD_服务器环境与数据说明.md) · [实验指标](docs/experiment_metrics.xlsx)
 
+## Run3-C 中间强度监督与数量判决
+
+**2026-12-29 14:08，RSML-3 物理 GPU 1 启动 A2-mid。** LEVIR-CD-256，种子 36，49,500 步。保留 0.2 全格数量损失，从第 9,901 步起增加 0.03 混合格监督。末步用同一份权重对照 B0 位置直出和 B1 数量下中位数，并重评 A2-low 的两种读出和五条历史对照。B0 为主终点。
+
+[实验方案](docs/experiments/v1_quadtally/Run3-C_实验方案.md) · [训练计划](docs/experiments/v1_quadtally/Run3-C_plan.json) · [执行记录](docs/experiments/v1_quadtally/Run3-C_执行记录.md) · [后台队列与恢复](train_scripts/v1_quadtally/Run3-C/README.md)
+
 ## Run3-B 冻结 A2-low 的四路数量决策
 
 **2026-12-29，RSML-3 物理卡 1 完成四路数量决策和五条历史对照。** 在 LEVIR-CD-256 验证集上，B1 使用已有数量分布的下中位数，将混合格 F1 从 66.0762% 提高到 68.3106%，全图 F1 从 91.9946% 降到 91.8811%。B2 的独立数量头减少了 23,124 个纯背景误报，但增加了 13,538 个纯变化漏检。B3 在 dev 锁定为 B0，判定为 `revise_tradeoff`。
@@ -88,11 +94,12 @@ python -m pytest tests -q
 python -m models.complexity
 ```
 
-在 RSML-3 的 Run3-B 原始发布目录查询冻结评测状态，详见[运行说明](train_scripts/v1_quadtally/Run3-B/README.md)。
+在 RSML-3 的 Run3-C 原始发布目录查询训练与评测状态，详见[运行说明](train_scripts/v1_quadtally/Run3-C/README.md)。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/releases/80983271686f
-bash train_scripts/v1_quadtally/Run3-B/screen.sh --status
+cd -P /home/yqwang/projects/QuadTally-CD/releases/86705c2834d8
+bash train_scripts/v1_quadtally/Run3-C/queue.sh --status
+tail -n 4 outputs/v1_quadtally/Run3-C_logs/Run3-C_A2_LEVIR_seed36_strict.log
 ```
 
 [Run1 启动说明](train_scripts/v1_quadtally/Run1/README.md) 包括单组训练、校准、同召回诊断和评测。首轮按来源图划分 LEVIR 训练集，四组各训练 49,500 步，以相同步数比较并单列验证最佳检查点。

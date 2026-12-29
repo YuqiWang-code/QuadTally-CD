@@ -2,10 +2,10 @@
 
 [实验方案](../../../docs/experiments/v1_quadtally/Run3-C_实验方案.md) · [训练计划](../../../docs/experiments/v1_quadtally/Run3-C_plan.json) · [队列入口](queue.sh)
 
-首次从 RSML-3 的已发布版本进入。训练和评测均只使用物理 GPU 1，由队列按 UUID 绑定。验证历史权重时仅用 CPU。
+本轮从 RSML-3 的[原始训练发布目录](../../../docs/experiments/v1_quadtally/Run3-C_执行记录.md)进入。训练和评测均只使用物理 GPU 1，由队列按 UUID 绑定。验证历史权重时仅用 CPU。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/current
+cd -P /home/yqwang/projects/QuadTally-CD/releases/86705c2834d8
 cat .commit
 script=train_scripts/v1_quadtally/Run3-C/queue.sh
 DRY_RUN=1 bash "$script"
@@ -14,7 +14,7 @@ nvidia-smi -i 1
 GPU=1 BACKGROUND=1 bash "$script"
 ```
 
-训练需要可用显存至少 8,192 MiB，验证需要至少 4,096 MiB，允许共享。完成训练后直接执行九路重评与五路交错计时，报告写入 `outputs/v1_quadtally/Run3-C_screen_report.json`。共享计时不参与速度晋级。
+训练进程实测占用 14,962 MiB，恢复前建议预留约 16 GiB。原计划队列只检查训练时可用显存达到 8,192 MiB，验证时达到 4,096 MiB，允许共享。完成训练后直接执行九路重评与五路交错计时，报告写入 `outputs/v1_quadtally/Run3-C_screen_report.json`。共享计时不参与速度晋级。
 
 ```bash
 root=outputs/v1_quadtally

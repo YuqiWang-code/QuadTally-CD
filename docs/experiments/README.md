@@ -8,7 +8,7 @@
 
 [Run3-B 冻结数量决策方案](v1_quadtally/Run3-B_实验方案.md) · [执行记录](v1_quadtally/Run3-B_执行记录.md) · [四路决策、五条参照与十三项配对复盘](v1_quadtally/Run3-B_结果复盘.md)
 
-[Run3-C 中间强度监督与数量判决](v1_quadtally/Run3-C_实验方案.md) · [训练计划](v1_quadtally/Run3-C_plan.json) · [队列与断点](../../train_scripts/v1_quadtally/Run3-C/README.md)
+[Run3-C 中间强度监督与数量判决](v1_quadtally/Run3-C_实验方案.md) · [训练计划](v1_quadtally/Run3-C_plan.json) · [执行记录](v1_quadtally/Run3-C_执行记录.md) · [队列与断点](../../train_scripts/v1_quadtally/Run3-C/README.md)
 
 ## 实验设计与结论
 

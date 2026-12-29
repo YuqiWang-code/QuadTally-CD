@@ -1,5 +1,7 @@
 # 实验输出
 
+[Run3-C](../docs/experiments/v1_quadtally/Run3-C_执行记录.md) 的 [A2-mid 训练配置](v1_quadtally/Run3-C_A2_LEVIR_seed36_strict/LEVIR-CD-256/config.json)和[模型规模](v1_quadtally/Run3-C_A2_LEVIR_seed36_strict/LEVIR-CD-256/complexity.json)保存在训练组目录。相同版本下的 `Run3-C_queue_state.json` 与 `Run3-C_logs/` 记录队列和训练过程。第 49,500 步后，`Run3-C_screen_report.json` 记录九路验证、15 项配对差值、主次判定及五路计时。
+
 [Run3-B 配对报告](v1_quadtally/Run3-B_screen_report.json)包含 fit 类别分布、dev 六档选择、四条冻结读出与五条参照的验证结果、原图计数、13 项配对区间和共享环境计时。运行日志与状态在 `v1_quadtally/Run3-B_logs/` 和 `v1_quadtally/Run3-B_queue_state.json`。见[执行记录](../docs/experiments/v1_quadtally/Run3-B_执行记录.md)和[结果复盘](../docs/experiments/v1_quadtally/Run3-B_结果复盘.md)。
 
 [Run3-A](../docs/experiments/v1_quadtally/Run3-A_执行记录.md) 低权重训练使用 `v1_quadtally/Run3-A_{A2,A5}_LEVIR_seed36_strict/`。队列状态与日志位于同一版本的 `Run3-A_queue_state.json` 与 `Run3-A_logs/`。[十四路报告](v1_quadtally/Run3-A_screen_report.json)包含卡 0 训练、卡 1 评测版本、跨阶段计数核对、来源图配对区间和候选判定。[真实 K 排序诊断](v1_quadtally/Run3-A_ranking.json)单列十二路混合格统计，详见[Run3-A 复盘](../docs/experiments/v1_quadtally/Run3-A_结果复盘.md)。
