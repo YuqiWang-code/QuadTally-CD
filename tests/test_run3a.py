@@ -7,7 +7,7 @@ from models import train
 from models.experiment import run_path
 from models.innovations.run3a import center_correction
 from test_training import tiny_run
-from tools import screen_run2a, screen_run2b, screen_run3a, screen_run3b
+from tools import screen_run2a, screen_run2b, screen_run3a, screen_run3b, screen_run3c
 from tools.collect_metrics import collect
 from tools.run3a_decision import ARMS, CANDIDATES, decide
 from tools.run3a_ranking import cell_counts
@@ -112,6 +112,33 @@ def test_three_phase_screen(tmp_path, monkeypatch):
     replay = screen_run3b.pairing(report, result["metrics"], result["source_pairs"]["counts_by_source"],
                                  result["source_pairs"]["sources"])
     assert not replay["passed"] and replay["source_count_mismatches"] == ["b0"]
+    mid = screen_run3c.read(screen_run3c.PLAN)
+    mid.update(steps=4, warmup=1, eval_every=1, batch_size=2, save_every=1, mixed_after=2,
+               benchmark=plan["benchmark"], reference={**frozen["reference"], "Run3-B": "readout"})
+    with pytest.raises(ValueError, match="0.03"):
+        screen_run3c.check_reference(dict(mid, mixed_weight=.01), *params[:2])
+    monkeypatch.setattr(train, "code_commit", lambda: "mid")
+    monkeypatch.setattr(screen_run3c, "code_commit", lambda: "mid")
+    args.plan.write_text(json.dumps(mid))
+    args.variant = "a2"
+    weights.clear()
+    train.train(args)
+    assert weights == [0, 0, .03, .03]
+    current = screen_run3c.screen(mid, *params)
+    assert current["pairing"]["passed"] and len(current["pairing"]["pre_intervention"]) == 2
+    assert len(current["metrics"]) == 9 and len(current["source_pairs"]["contrasts"]) == 15
+    for name in ("b0", "b1"):
+        assert current["metrics"]["low_" + name]["f1"] == resumed["metrics"][name]["f1"]
+    assert current["metrics"]["mid_b0"]["f1"] == current["training"]["a2_mid"]["last_val"]["f1"]
+    extra = [r for r in collect(args.output_root) if r[1].startswith("Run3-C")]
+    assert [(r[3], r[5]) for r in extra] == [("a2", "best"), ("a2", "last"), ("mid_b1", "frozen")]
+    assert extra[-1][10] == current["metrics"]["mid_b1"]["f1"]
+    rows = current["source_pairs"]["counts_by_source"]
+    rows["low_b1"][0][0] += 1
+    drift = screen_run3c.pairing(mid, args.output_root, resumed, report, current["training"]["a2_mid"],
+                                 current["metrics"], rows, current["source_pairs"]["sources"])
+    assert not drift["passed"] and drift["source_count_mismatches"] == ["low_b1"]
+    args.variant = "a5"
     args.resume = "auto"
     args.plan.write_text(json.dumps(dict(plan, mixed_weight=0.1)))
     with pytest.raises(ValueError, match="mixed_weight"):

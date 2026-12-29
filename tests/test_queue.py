@@ -336,3 +336,50 @@ def test_run3a_screen_only_on_card_one(tmp_path, queue, monkeypatch, capsys):
     assert cards == [1, 1]
     state = json.loads((root / "Run3-A_queue_state.json").read_text())
     assert state["status"] == "completed" and state["gpu"] == 1 and state["training_gpu"] == 0
+
+
+def test_run3c_resume_and_screen_share_physical_gpu_one(tmp_path, queue, monkeypatch):
+    plan, args = queue
+    plan.update(run="Run3-C", variants=["a2"], seeds=[36], mixed_weight=.03,
+                gpu=1, train_min_free_mib=8192, min_free_mib=4096)
+    save_json(Path(args[1]), plan)
+    with pytest.raises(ValueError, match="physical GPU 1"):
+        queue_run.main([*args[:-2], "--gpu", "0", "--dry-run"])
+    with pytest.raises(ValueError, match="--screen-from"):
+        queue_run.main([*args, "--screen-from", "local", "--status"])
+
+    root = tmp_path / "out" / plan["version"]
+    store(tmp_path, plan, "a2", 36, 5)
+    events = []
+    samples = iter([8191, 8192, 4095, 4096, 4096])
+
+    def reference(current, outputs, checkpoints):
+        assert current == plan and outputs == tmp_path / "out" and checkpoints == tmp_path / "weights"
+        events.append("reference")
+
+    def usage(gpu):
+        assert gpu == 1
+        return dict(gpu_uuid="card-1", free_mib=next(samples), compute_processes=2, utilization_pct=97)
+
+    def launch(cmd, *, env, **kwargs):
+        assert env["CUDA_VISIBLE_DEVICES"] == "card-1"
+        events.append(cmd[2])
+        if cmd[2] == "models.train":
+            assert cmd[cmd.index("--resume") + 1] == "auto" and cmd[cmd.index("--variant") + 1] == "a2"
+            store(tmp_path, plan, "a2", 36, plan["steps"])
+        elif events.count("tools.screen_run3c") == 1:
+            return SimpleNamespace(returncode=8)
+        else:
+            save_json(root / "Run3-C_screen_report.json", dict(status="completed", plan=plan, code_commit="local"))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setitem(sys.modules, "tools.screen_run3c", SimpleNamespace(check_reference=reference))
+    monkeypatch.setattr(queue_run, "gpu_usage", usage)
+    monkeypatch.setattr(queue_run.subprocess, "run", launch)
+    monkeypatch.setattr(queue_run.time, "sleep", events.append)
+    with pytest.raises(RuntimeError, match="screen exit=8"):
+        queue_run.main(args)
+    queue_run.main(args)
+    assert events == ["reference", 60, "models.train", 60, "tools.screen_run3c", "reference", "tools.screen_run3c"]
+    state = json.loads((root / "Run3-C_queue_state.json").read_text())
+    assert state["status"] == "completed" and state["gpu"] == 1

@@ -35,20 +35,23 @@ def collect(outputs):
                 *(scores[key] for key in METRICS), summary["parameters"],
             )
 
-    for path in sorted(outputs.glob("*/Run3-B_screen_report.json")):
+    for path in sorted(outputs.glob("*/Run3-[BC]_screen_report.json")):
         report = json.loads(path.read_text(encoding="utf-8"))
         plan = report["plan"]
         if report["status"] != "completed" or not report["pairing"]["passed"]:
             continue
         version = path.parent.name
-        if (plan["version"] != version or plan["run"] != "Run3-B" or report["split"] != "val"
-                or report["step"] != plan["steps"] or plan["backbone_updates"] != 0):
+        run = plan["run"]
+        if (plan["version"] != version or path.name != f"{run}_screen_report.json" or report["split"] != "val"
+                or report["step"] != plan["steps"] or (run == "Run3-B" and plan["backbone_updates"] != 0)):
             raise ValueError(f"Frozen comparison mismatch in {path}")
         seed, = plan["seeds"]
-        for arm in plan["paths"]:
+        # A2-mid's last row already records B0. Only B1 is an additional frozen path.
+        paths = plan["paths"] if run == "Run3-B" else ["mid_b1"]
+        for arm in paths:
             scores = report["metrics"][arm]
             yield (
-                version, f"Run3-B_A2_LEVIR_seed{seed}_strict", plan["dataset"], arm, seed,
+                version, f"{run}_A2_LEVIR_seed{seed}_strict", plan["dataset"], arm, seed,
                 "frozen", report["step"], *(scores[key] for key in METRICS), report["timing"][arm]["parameters"],
             )
 

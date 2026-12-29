@@ -14,7 +14,7 @@ import time
 from models.experiment import ROOT, code_commit, plan_seeds, run_path, save_json, training_spec
 
 SCREENS = {"Run2-A": (1, "tools.screen_run2a"), "Run2-B": (0, "tools.screen_run2b"),
-           "Run3-A": (0, "tools.screen_run3a")}
+           "Run3-A": (0, "tools.screen_run3a"), "Run3-C": (1, "tools.screen_run3c")}
 
 
 def now():
@@ -167,10 +167,10 @@ class Queue:
             return result.returncode
 
     def prepare_gpu(self, task):
-        """Allow shared training, reserving two idle samples for the latency screen."""
-        measure = task == "screen"
+        """Run3-C records shared-card timing in the screen itself."""
+        require_idle = task == "screen" and self.plan["run"] != "Run3-C"
         minimum = self.plan["min_free_mib"]
-        if self.screening and not measure:
+        if self.screening and task != "screen":
             minimum = self.plan.get("train_min_free_mib", 0)
         idle_samples = 0
         while True:
@@ -180,10 +180,10 @@ class Queue:
             else:
                 usage = {"free_mib": free_memory(self.gpu)}
             available = usage["free_mib"] >= minimum
-            if measure:
+            if require_idle:
                 available = available and not usage["compute_processes"] and usage["utilization_pct"] <= 5
             idle_samples = idle_samples + 1 if available else 0
-            if idle_samples >= (2 if measure else 1):
+            if idle_samples >= (2 if require_idle else 1):
                 return usage
             usage["idle_samples"] = idle_samples
             self.record("waiting", task, **usage)
@@ -203,7 +203,7 @@ class Queue:
                 self.context.update(training_commit=self.training_revision, training_gpu=self.plan["gpu"])
             task = "start"
             try:
-                if self.plan["run"] in ("Run2-B", "Run3-A"):
+                if self.plan["run"] in ("Run2-B", "Run3-A", "Run3-C"):
                     import_module(self.screen_module).check_reference(
                         self.plan, self.args.output_root, self.args.checkpoint_root)
                 for arm, seed, rel in self.jobs:

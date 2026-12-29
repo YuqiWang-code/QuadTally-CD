@@ -11,3 +11,5 @@
 [Run3-A](v1_quadtally/Run3-A/README.md) 在物理 GPU 0 依次训练 A2-low、A5-low，十四路验证和交错测速在物理 GPU 1 同场完成。参见[方案](../docs/experiments/v1_quadtally/Run3-A_实验方案.md)和[执行记录](../docs/experiments/v1_quadtally/Run3-A_执行记录.md)。
 
 [Run3-B](v1_quadtally/Run3-B/README.md) 在物理 GPU 1 冻结 A2-low，执行数量头拟合、开发集锁定、四路数量决策与五条历史对照的配对评测和计时。
+
+[Run3-C](v1_quadtally/Run3-C/README.md) 在物理 GPU 1 训练一组 A2-mid，第 9,901 步起额外监督权重为 0.03。第 49,500 步后自动重评两档监督下的 B0 与 B1 及五条历史参照。

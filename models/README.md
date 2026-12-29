@@ -28,6 +28,10 @@
 
 [DecisionModel](innovations/run3b.py) 从 A2-low 读取四位置分数和 16 通道特征，输出单视图二值掩码。B0 保持原始阈值，B1 使用已有数量分布的下中位数，B2 从独立的 85 参数数量头读取下中位数。B3 使用 dev 锁定的最小预期数量误差降幅决定是否采用 B2。等分位置按行优先选取。见[冻结方案](../docs/experiments/v1_quadtally/Run3-B_实验方案.md)。
 
+## Run3-C 中间强度监督
+
+[A2-mid](../docs/experiments/v1_quadtally/Run3-C_实验方案.md) 沿用 A2 和 `change_loss`。从第 9,901 步启用 `mixed_weight=0.03`，保留 0.2 全格项。末步按 Run3-B 的 B0 和 B1 读出，使用同一份模型参数。B1 直接从 A2 的 `logq` 取数量下中位数。
+
 ## 配对与断点
 
 `build_model(..., paired_init=True)` 从同种子、已载入 IAILD 的完整 A0 取公共参数，包含单时相权重缺少的时相融合层。模型初始化与训练采样各自设种子。严格计划在需要梯度时采用可分离的双线性插值和按数量索引的负对数似然。

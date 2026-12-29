@@ -24,6 +24,10 @@
 | `python tools/collect_metrics.py --dry-run` | 预览正式记录，去掉 `--dry-run` 更新指标表 |
 | `python tools/build_snapshot.py --version v1.0-Run1 --run Run1 --revision f3233ea` | 按训练版本及已提交的完整摘要归档 |
 
+## Run3-C 两档监督与两种数量判决
+
+[队列](../train_scripts/v1_quadtally/Run3-C/README.md)在物理卡 1 训练 A2-mid 后执行[跨阶段汇总](screen_run3c.py)。[九路验证](run3c_eval.py)对每个 B1 使用同一训练权重的 B0 统计增选、减选的纠错和新错。[判定](run3c_decision.py)处理 15 项配对差值及主次终点。报告为 `Run3-C_screen_report.json`。归集时 A2-mid 的 best 和 last 对应 B0，另记一行 mid_b1 的 frozen。
+
 ## Run3-B 数量决策
 
 从[启动脚本](../train_scripts/v1_quadtally/Run3-B/README.md)进入[冻结评测](screen_run3b.py)。在 fit 上拟合、dev 上锁定后，[逐来源计数](run3b_eval.py)与 Run3-A 六条原始路径对齐。[配对与判定](run3b_decision.py)只允许 B3 进入确认。四条路径用 `frozen` 标签归入指标表，步数沿用 A2-low 检查点。
