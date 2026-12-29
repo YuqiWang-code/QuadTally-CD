@@ -26,7 +26,9 @@
 
 ## Run3-A 三种监督强度比较
 
-在[训练发布目录](../docs/experiments/v1_quadtally/Run3-A_执行记录.md)运行 `python -m tools.screen_run3a --check-reference`，用 CPU 载入 Run2-A 与 Run2-B 的六份末步权重。两组低权重训练结束后，队列自动调用[跨阶段汇总](screen_run3a.py)，使用[十四路重评](run2b_eval.py)和[配对判定](run3a_decision.py)。主结果见报告中的 `pairing`、`metrics`、`source_pairs` 和 `decision.candidates`。
+正式评测后，用 `python -m tools.run3a_ranking` 在同一卡复用八份权重中的六份 A2、A5，对验证集混合格按真实 K 取前 K 个位置。诊断单列在 `Run3-A_ranking.json`，用于区分阈值计数和格内排序。真实 K 仅供分析，不参与推理与候选判定。
+
+在[训练发布目录](../docs/experiments/v1_quadtally/Run3-A_执行记录.md)运行 `python -m tools.screen_run3a --check-reference`，用 CPU 载入 Run2-A 与 Run2-B 的六份末步权重。两组低权重训练结束后，[独立评测命令](../train_scripts/v1_quadtally/Run3-A/README.md)通过 `--screen-from` 指定原训练版本，在卡 1 调用[跨阶段汇总](screen_run3a.py)、[十四路重评](run2b_eval.py)和[配对判定](run3a_decision.py)。主结果见报告中的 `pairing`、`metrics`、`source_pairs` 和 `decision.candidates`。
 
 ## Run2-A 末步配对分析
 

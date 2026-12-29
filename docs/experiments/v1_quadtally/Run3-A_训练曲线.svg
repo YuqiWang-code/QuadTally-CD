@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1000" width="1520" height="1000" role="img" aria-labelledby="title description">
+<title id="title">Run3-A · A2 和 A5 的全图及混合格 F1 训练轨迹</title>
+<desc id="description">两种结构从第 27,500 步起连续十次验证的全图 F1 均在 0.01 时最高。第 9,901 步之后全部十五次验证的混合格 F1 都随监督强度增加而升高。末步弱监督下两组的混合格 F1 均低于计划下限。</desc>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1520" height="1000" fill="#F3F7F9" rx="0"/>
+<text x="36" y="49" font-size="31" font-weight="700" fill="#142C42" text-anchor="start">最后 10 次验证，A2 和 A5 均在弱监督下取得最高全图 F1</text>
+<text x="37" y="87" font-size="18" font-weight="400" fill="#4C6273" text-anchor="start">LEVIR-CD-256 验证集    /    种子 36    /    第 9,901 步开始干预    /    每 2,750 步验证一次</text>
+<line x1="916" y1="54" x2="962" y2="54" stroke="#A64913" stroke-width="2.7"/>
+<path d="M939 48l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"></path>
+<text x="974" y="61" font-size="20" font-weight="650" fill="#A64913" text-anchor="start">强监督 0.1</text>
+<line x1="1118" y1="54" x2="1164" y2="54" stroke="#007669" stroke-width="4"/>
+<circle cx="1141" cy="54" r="5.2" fill="#007669" stroke="white" stroke-width="1"></circle>
+<text x="1176" y="61" font-size="20" font-weight="650" fill="#007669" text-anchor="start">弱监督 0.01</text>
+<line x1="1330" y1="54" x2="1376" y2="54" stroke="#3756A5" stroke-width="2.9" stroke-dasharray="8 5"/>
+<rect x="1348.7" y="49.7" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"></rect>
+<text x="1388" y="61" font-size="20" font-weight="650" fill="#3756A5" text-anchor="start">关闭 0</text>
+<rect x="24" y="119" width="728" height="813" fill="white" rx="14"/>
+<text x="49" y="161" font-size="25" font-weight="700" fill="#142C42" text-anchor="start">A2   独立位置读出</text>
+<text x="727" y="159" font-size="17" font-weight="500" fill="#4C6273" text-anchor="end">49,500 步</text>
+<line x1="44" y1="182" x2="732" y2="182" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="49" y="215" font-size="20" font-weight="700" fill="#142C42" text-anchor="start">全图 F1（%）</text>
+<rect x="100" y="233" width="21.17" height="263" fill="#EFF3F6" rx="0"/>
+<line x1="121.17" y1="233" x2="121.17" y2="496" stroke="#8393A0" stroke-width="1.7" stroke-dasharray="3 5"/>
+<line x1="100" y1="464.69" x2="629" y2="464.69" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="470.69" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">90.0</text>
+<line x1="100" y1="412.51" x2="629" y2="412.51" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="418.51" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">90.5</text>
+<line x1="100" y1="360.33" x2="629" y2="360.33" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="366.33" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">91.0</text>
+<line x1="100" y1="308.14" x2="629" y2="308.14" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="314.14" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">91.5</text>
+<line x1="100" y1="255.96" x2="629" y2="255.96" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="261.96" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">92.0</text>
+<line x1="100" y1="496" x2="629" y2="496" stroke="#8393A0" stroke-width="1.2"/>
+<line x1="100" y1="496" x2="100" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="100" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">8.25</text>
+<line x1="205.8" y1="496" x2="205.8" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="205.8" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">16.5</text>
+<line x1="311.6" y1="496" x2="311.6" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="311.6" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">24.75</text>
+<line x1="417.4" y1="496" x2="417.4" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="417.4" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">33</text>
+<line x1="523.2" y1="496" x2="523.2" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="523.2" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">41.25</text>
+<line x1="629" y1="496" x2="629" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="629" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">49.5</text>
+<line x1="633" y1="256.53" x2="648" y2="256.53" stroke="#007669" stroke-width="1.65"/>
+<text x="727" y="262.53" font-size="19" font-weight="700" fill="#007669" text-anchor="end">91.9946</text>
+<line x1="633" y1="263.45" x2="648" y2="283.53" stroke="#3756A5" stroke-width="1.65"/>
+<text x="727" y="289.53" font-size="19" font-weight="700" fill="#3756A5" text-anchor="end">91.9282</text>
+<line x1="633" y1="320.15" x2="648" y2="320.15" stroke="#A64913" stroke-width="1.65"/>
+<text x="727" y="326.15" font-size="19" font-weight="700" fill="#A64913" text-anchor="end">91.3849</text>
+<polyline points="100,358.14 135.27,321.81 170.53,358.52 205.8,319.47 241.07,342.39 276.33,332.46 311.6,311.09 346.87,327.57 382.13,328.48 417.4,319.3 452.67,326.39 487.93,321.2 523.2,323.14 558.47,322.98 593.73,319.56 629,320.15" stroke="#A64913" stroke-width="2.7" fill="none"/>
+<path d="M135.27 315.81l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 11,000 步 · 91.3690%</title></path>
+<path d="M170.53 352.52l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 13,750 步 · 91.0173%</title></path>
+<path d="M205.8 313.47l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 16,500 步 · 91.3915%</title></path>
+<path d="M241.07 336.39l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 19,250 步 · 91.1718%</title></path>
+<path d="M276.33 326.46l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 22,000 步 · 91.2670%</title></path>
+<path d="M311.6 305.09l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 24,750 步 · 91.4717%</title></path>
+<path d="M346.87 321.57l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 27,500 步 · 91.3138%</title></path>
+<path d="M382.13 322.48l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 30,250 步 · 91.3052%</title></path>
+<path d="M417.4 313.3l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 33,000 步 · 91.3931%</title></path>
+<path d="M452.67 320.39l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 35,750 步 · 91.3252%</title></path>
+<path d="M487.93 315.2l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 38,500 步 · 91.3749%</title></path>
+<path d="M523.2 317.14l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 41,250 步 · 91.3563%</title></path>
+<path d="M558.47 316.98l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 44,000 步 · 91.3579%</title></path>
+<path d="M593.73 313.56l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 46,750 步 · 91.3906%</title></path>
+<path d="M629 314.15l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 49,500 步 · 91.3849%</title></path>
+<polyline points="100,358.14 135.27,340.92 170.53,342.11 205.8,313.8 241.07,314.78 276.33,289.84 311.6,270.92 346.87,286.61 382.13,283.69 417.4,272.81 452.67,268.81 487.93,270.7 523.2,271.46 558.47,264.24 593.73,259.71 629,263.45" stroke="#3756A5" stroke-width="2.9" fill="none" stroke-dasharray="8 5"/>
+<rect x="130.97" y="336.62" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 11,000 步 · 91.1859%</title></rect>
+<rect x="166.23" y="337.81" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 13,750 步 · 91.1745%</title></rect>
+<rect x="201.5" y="309.5" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 16,500 步 · 91.4458%</title></rect>
+<rect x="236.77" y="310.48" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 19,250 步 · 91.4364%</title></rect>
+<rect x="272.03" y="285.54" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 22,000 步 · 91.6754%</title></rect>
+<rect x="307.3" y="266.62" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 24,750 步 · 91.8567%</title></rect>
+<rect x="342.57" y="282.31" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 27,500 步 · 91.7063%</title></rect>
+<rect x="377.83" y="279.39" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 30,250 步 · 91.7343%</title></rect>
+<rect x="413.1" y="268.51" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 33,000 步 · 91.8385%</title></rect>
+<rect x="448.37" y="264.51" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 35,750 步 · 91.8769%</title></rect>
+<rect x="483.63" y="266.4" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 38,500 步 · 91.8588%</title></rect>
+<rect x="518.9" y="267.16" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 41,250 步 · 91.8515%</title></rect>
+<rect x="554.17" y="259.94" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 44,000 步 · 91.9207%</title></rect>
+<rect x="589.43" y="255.41" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 46,750 步 · 91.9641%</title></rect>
+<rect x="624.7" y="259.15" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 49,500 步 · 91.9282%</title></rect>
+<polyline points="100,358.14 135.27,329.6 170.53,319.07 205.8,339.6 241.07,292.56 276.33,285.58 311.6,271.2 346.87,282.65 382.13,275.67 417.4,262.81 452.67,265.67 487.93,260.45 523.2,260.17 558.47,255.9 593.73,254.31 629,256.53" stroke="#007669" stroke-width="4" fill="none"/>
+<circle cx="135.27" cy="329.6" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 11,000 步 · 91.2944%</title></circle>
+<circle cx="170.53" cy="319.07" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 13,750 步 · 91.3953%</title></circle>
+<circle cx="205.8" cy="339.6" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 16,500 步 · 91.1986%</title></circle>
+<circle cx="241.07" cy="292.56" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 19,250 步 · 91.6493%</title></circle>
+<circle cx="276.33" cy="285.58" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 22,000 步 · 91.7162%</title></circle>
+<circle cx="311.6" cy="271.2" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 24,750 步 · 91.8540%</title></circle>
+<circle cx="346.87" cy="282.65" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 27,500 步 · 91.7443%</title></circle>
+<circle cx="382.13" cy="275.67" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 30,250 步 · 91.8111%</title></circle>
+<circle cx="417.4" cy="262.81" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 33,000 步 · 91.9344%</title></circle>
+<circle cx="452.67" cy="265.67" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 35,750 步 · 91.9069%</title></circle>
+<circle cx="487.93" cy="260.45" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 38,500 步 · 91.9570%</title></circle>
+<circle cx="523.2" cy="260.17" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 41,250 步 · 91.9597%</title></circle>
+<circle cx="558.47" cy="255.9" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 44,000 步 · 92.0006%</title></circle>
+<circle cx="593.73" cy="254.31" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 46,750 步 · 92.0158%</title></circle>
+<circle cx="629" cy="256.53" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 49,500 步 · 91.9946%</title></circle>
+<circle cx="100" cy="358.14" r="5.2" fill="#8393A0" stroke="white" stroke-width="1.2"><title>第 8,250 步各组相同 · 91.0209%</title></circle>
+<text x="49" y="576" font-size="20" font-weight="700" fill="#142C42" text-anchor="start">混合格 F1（%）</text>
+<line x1="411" y1="570" x2="452" y2="570" stroke="#79628F" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="462" y="576" font-size="17" font-weight="600" fill="#79628F" text-anchor="start">末步下限 68.9239%</text>
+<rect x="100" y="594" width="21.17" height="263" fill="#EFF3F6" rx="0"/>
+<line x1="121.17" y1="594" x2="121.17" y2="857" stroke="#8393A0" stroke-width="1.7" stroke-dasharray="3 5"/>
+<line x1="100" y1="833.09" x2="629" y2="833.09" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="839.09" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">55</text>
+<line x1="100" y1="773.32" x2="629" y2="773.32" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="779.32" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">60</text>
+<line x1="100" y1="713.55" x2="629" y2="713.55" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="719.55" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">65</text>
+<line x1="100" y1="653.77" x2="629" y2="653.77" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="659.77" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">70</text>
+<line x1="100" y1="594" x2="629" y2="594" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="88" y="600" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">75</text>
+<line x1="100" y1="666.64" x2="629" y2="666.64" stroke="#79628F" stroke-width="1.8" stroke-dasharray="5 5"/>
+<line x1="100" y1="857" x2="629" y2="857" stroke="#8393A0" stroke-width="1.2"/>
+<line x1="100" y1="857" x2="100" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="100" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">8.25</text>
+<line x1="205.8" y1="857" x2="205.8" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="205.8" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">16.5</text>
+<line x1="311.6" y1="857" x2="311.6" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="311.6" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">24.75</text>
+<line x1="417.4" y1="857" x2="417.4" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="417.4" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">33</text>
+<line x1="523.2" y1="857" x2="523.2" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="523.2" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">41.25</text>
+<line x1="629" y1="857" x2="629" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="629" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">49.5</text>
+<text x="364.5" y="914" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">训练步数（千步）</text>
+<line x1="633" y1="610.14" x2="648" y2="610.14" stroke="#A64913" stroke-width="1.65"/>
+<text x="727" y="616.14" font-size="19" font-weight="700" fill="#A64913" text-anchor="end">73.6499</text>
+<line x1="633" y1="700.68" x2="648" y2="700.68" stroke="#007669" stroke-width="1.65"/>
+<text x="727" y="706.68" font-size="19" font-weight="700" fill="#007669" text-anchor="end">66.0762</text>
+<line x1="633" y1="717.47" x2="648" y2="727.68" stroke="#3756A5" stroke-width="1.65"/>
+<text x="727" y="733.68" font-size="19" font-weight="700" fill="#3756A5" text-anchor="end">64.6721</text>
+<polyline points="100,783.8 135.27,710.63 170.53,684.56 205.8,658.32 241.07,645.82 276.33,641.8 311.6,633.57 346.87,624.35 382.13,621.29 417.4,615.56 452.67,612.92 487.93,614.61 523.2,609.68 558.47,611.73 593.73,610.91 629,610.14" stroke="#A64913" stroke-width="2.7" fill="none"/>
+<path d="M135.27 704.63l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 11,000 步 · 65.2438%</title></path>
+<path d="M170.53 678.56l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 13,750 步 · 67.4249%</title></path>
+<path d="M205.8 652.32l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 16,500 步 · 69.6195%</title></path>
+<path d="M241.07 639.82l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 19,250 步 · 70.6655%</title></path>
+<path d="M276.33 635.8l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 22,000 步 · 71.0013%</title></path>
+<path d="M311.6 627.57l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 24,750 步 · 71.6902%</title></path>
+<path d="M346.87 618.35l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 27,500 步 · 72.4614%</title></path>
+<path d="M382.13 615.29l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 30,250 步 · 72.7169%</title></path>
+<path d="M417.4 609.56l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 33,000 步 · 73.1965%</title></path>
+<path d="M452.67 606.92l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 35,750 步 · 73.4172%</title></path>
+<path d="M487.93 608.61l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 38,500 步 · 73.2758%</title></path>
+<path d="M523.2 603.68l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 41,250 步 · 73.6886%</title></path>
+<path d="M558.47 605.73l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 44,000 步 · 73.5169%</title></path>
+<path d="M593.73 604.91l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 46,750 步 · 73.5857%</title></path>
+<path d="M629 604.14l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A2 · 强监督 0.1 · 第 49,500 步 · 73.6499%</title></path>
+<polyline points="100,783.8 135.27,765.6 170.53,769.27 205.8,728.88 241.07,729.07 276.33,733.36 311.6,733.93 346.87,734.39 382.13,722.15 417.4,715.5 452.67,721.45 487.93,725.73 523.2,716.7 558.47,723.73 593.73,719.96 629,717.47" stroke="#3756A5" stroke-width="2.9" fill="none" stroke-dasharray="8 5"/>
+<rect x="130.97" y="761.3" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 11,000 步 · 60.6460%</title></rect>
+<rect x="166.23" y="764.97" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 13,750 步 · 60.3383%</title></rect>
+<rect x="201.5" y="724.58" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 16,500 步 · 63.7176%</title></rect>
+<rect x="236.77" y="724.77" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 19,250 步 · 63.7011%</title></rect>
+<rect x="272.03" y="729.06" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 22,000 步 · 63.3422%</title></rect>
+<rect x="307.3" y="729.63" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 24,750 步 · 63.2948%</title></rect>
+<rect x="342.57" y="730.09" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 27,500 步 · 63.2567%</title></rect>
+<rect x="377.83" y="717.85" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 30,250 步 · 64.2803%</title></rect>
+<rect x="413.1" y="711.2" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 33,000 步 · 64.8362%</title></rect>
+<rect x="448.37" y="717.15" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 35,750 步 · 64.3390%</title></rect>
+<rect x="483.63" y="721.43" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 38,500 步 · 63.9811%</title></rect>
+<rect x="518.9" y="712.4" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 41,250 步 · 64.7360%</title></rect>
+<rect x="554.17" y="719.43" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 44,000 步 · 64.1484%</title></rect>
+<rect x="589.43" y="715.66" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 46,750 步 · 64.4635%</title></rect>
+<rect x="624.7" y="713.17" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A2 · 关闭 0 · 第 49,500 步 · 64.6721%</title></rect>
+<polyline points="100,783.8 135.27,751.21 170.53,724.18 205.8,722.82 241.07,716.93 276.33,720.02 311.6,711.59 346.87,713.38 382.13,706.55 417.4,698.85 452.67,707.11 487.93,706.17 523.2,697.94 558.47,704.63 593.73,702.94 629,700.68" stroke="#007669" stroke-width="4" fill="none"/>
+<circle cx="135.27" cy="751.21" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 11,000 步 · 61.8497%</title></circle>
+<circle cx="170.53" cy="724.18" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 13,750 步 · 64.1106%</title></circle>
+<circle cx="205.8" cy="722.82" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 16,500 步 · 64.2243%</title></circle>
+<circle cx="241.07" cy="716.93" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 19,250 步 · 64.7169%</title></circle>
+<circle cx="276.33" cy="720.02" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 22,000 步 · 64.4587%</title></circle>
+<circle cx="311.6" cy="711.59" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 24,750 步 · 65.1632%</title></circle>
+<circle cx="346.87" cy="713.38" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 27,500 步 · 65.0139%</title></circle>
+<circle cx="382.13" cy="706.55" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 30,250 步 · 65.5855%</title></circle>
+<circle cx="417.4" cy="698.85" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 33,000 步 · 66.2293%</title></circle>
+<circle cx="452.67" cy="707.11" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 35,750 步 · 65.5384%</title></circle>
+<circle cx="487.93" cy="706.17" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 38,500 步 · 65.6166%</title></circle>
+<circle cx="523.2" cy="697.94" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 41,250 步 · 66.3051%</title></circle>
+<circle cx="558.47" cy="704.63" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 44,000 步 · 65.7456%</title></circle>
+<circle cx="593.73" cy="702.94" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 46,750 步 · 65.8875%</title></circle>
+<circle cx="629" cy="700.68" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A2 · 弱监督 0.01 · 第 49,500 步 · 66.0762%</title></circle>
+<circle cx="100" cy="783.8" r="5.2" fill="#8393A0" stroke="white" stroke-width="1.2"><title>第 8,250 步各组相同 · 59.1236%</title></circle>
+<rect x="768" y="119" width="728" height="813" fill="white" rx="14"/>
+<text x="793" y="161" font-size="25" font-weight="700" fill="#142C42" text-anchor="start">A5   完整联合读出</text>
+<text x="1471" y="159" font-size="17" font-weight="500" fill="#4C6273" text-anchor="end">49,500 步</text>
+<line x1="788" y1="182" x2="1476" y2="182" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="793" y="215" font-size="20" font-weight="700" fill="#142C42" text-anchor="start">全图 F1（%）</text>
+<rect x="844" y="233" width="21.17" height="263" fill="#EFF3F6" rx="0"/>
+<line x1="865.17" y1="233" x2="865.17" y2="496" stroke="#8393A0" stroke-width="1.7" stroke-dasharray="3 5"/>
+<line x1="844" y1="464.69" x2="1373" y2="464.69" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="470.69" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">90.0</text>
+<line x1="844" y1="412.51" x2="1373" y2="412.51" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="418.51" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">90.5</text>
+<line x1="844" y1="360.33" x2="1373" y2="360.33" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="366.33" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">91.0</text>
+<line x1="844" y1="308.14" x2="1373" y2="308.14" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="314.14" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">91.5</text>
+<line x1="844" y1="255.96" x2="1373" y2="255.96" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="261.96" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">92.0</text>
+<line x1="844" y1="496" x2="1373" y2="496" stroke="#8393A0" stroke-width="1.2"/>
+<line x1="844" y1="496" x2="844" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="844" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">8.25</text>
+<line x1="949.8" y1="496" x2="949.8" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="949.8" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">16.5</text>
+<line x1="1055.6" y1="496" x2="1055.6" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="1055.6" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">24.75</text>
+<line x1="1161.4" y1="496" x2="1161.4" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="1161.4" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">33</text>
+<line x1="1267.2" y1="496" x2="1267.2" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="1267.2" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">41.25</text>
+<line x1="1373" y1="496" x2="1373" y2="501" stroke="#8393A0" stroke-width="1.2"/>
+<text x="1373" y="523" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">49.5</text>
+<line x1="1377" y1="261.1" x2="1392" y2="261.1" stroke="#007669" stroke-width="1.65"/>
+<text x="1471" y="267.1" font-size="19" font-weight="700" fill="#007669" text-anchor="end">91.9508</text>
+<line x1="1377" y1="285.93" x2="1392" y2="288.1" stroke="#3756A5" stroke-width="1.65"/>
+<text x="1471" y="294.1" font-size="19" font-weight="700" fill="#3756A5" text-anchor="end">91.7128</text>
+<line x1="1377" y1="312.95" x2="1392" y2="315.1" stroke="#A64913" stroke-width="1.65"/>
+<text x="1471" y="321.1" font-size="19" font-weight="700" fill="#A64913" text-anchor="end">91.4540</text>
+<polyline points="844,375.71 879.27,324.86 914.53,417.52 949.8,323.09 985.07,332.71 1020.33,325.82 1055.6,313.67 1090.87,322.57 1126.13,328.5 1161.4,311 1196.67,322.9 1231.93,314.73 1267.2,310.02 1302.47,312.31 1337.73,308.6 1373,312.95" stroke="#A64913" stroke-width="2.7" fill="none"/>
+<path d="M879.27 318.86l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 11,000 步 · 91.3398%</title></path>
+<path d="M914.53 411.52l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 13,750 步 · 90.4519%</title></path>
+<path d="M949.8 317.09l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 16,500 步 · 91.3568%</title></path>
+<path d="M985.07 326.71l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 19,250 步 · 91.2646%</title></path>
+<path d="M1020.33 319.82l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 22,000 步 · 91.3306%</title></path>
+<path d="M1055.6 307.67l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 24,750 步 · 91.4470%</title></path>
+<path d="M1090.87 316.57l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 27,500 步 · 91.3617%</title></path>
+<path d="M1126.13 322.5l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 30,250 步 · 91.3049%</title></path>
+<path d="M1161.4 305l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 33,000 步 · 91.4726%</title></path>
+<path d="M1196.67 316.9l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 35,750 步 · 91.3586%</title></path>
+<path d="M1231.93 308.73l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 38,500 步 · 91.4369%</title></path>
+<path d="M1267.2 304.02l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 41,250 步 · 91.4820%</title></path>
+<path d="M1302.47 306.31l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 44,000 步 · 91.4601%</title></path>
+<path d="M1337.73 302.6l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 46,750 步 · 91.4956%</title></path>
+<path d="M1373 306.95l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 49,500 步 · 91.4540%</title></path>
+<polyline points="844,375.71 879.27,345.66 914.53,478.2 949.8,347.51 985.07,321.39 1020.33,320.31 1055.6,301.53 1090.87,301.61 1126.13,306.12 1161.4,286.87 1196.67,284.32 1231.93,285.25 1267.2,282.93 1302.47,282.47 1337.73,276.12 1373,285.93" stroke="#3756A5" stroke-width="2.9" fill="none" stroke-dasharray="8 5"/>
+<rect x="874.97" y="341.36" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 11,000 步 · 91.1405%</title></rect>
+<rect x="910.23" y="473.9" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 13,750 步 · 89.8706%</title></rect>
+<rect x="945.5" y="343.21" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 16,500 步 · 91.1228%</title></rect>
+<rect x="980.77" y="317.09" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 19,250 步 · 91.3730%</title></rect>
+<rect x="1016.03" y="316.01" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 22,000 步 · 91.3834%</title></rect>
+<rect x="1051.3" y="297.23" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 24,750 步 · 91.5633%</title></rect>
+<rect x="1086.57" y="297.31" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 27,500 步 · 91.5626%</title></rect>
+<rect x="1121.83" y="301.82" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 30,250 步 · 91.5194%</title></rect>
+<rect x="1157.1" y="282.57" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 33,000 步 · 91.7039%</title></rect>
+<rect x="1192.37" y="280.02" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 35,750 步 · 91.7283%</title></rect>
+<rect x="1227.63" y="280.95" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 38,500 步 · 91.7194%</title></rect>
+<rect x="1262.9" y="278.63" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 41,250 步 · 91.7416%</title></rect>
+<rect x="1298.17" y="278.17" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 44,000 步 · 91.7460%</title></rect>
+<rect x="1333.43" y="271.82" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 46,750 步 · 91.8068%</title></rect>
+<rect x="1368.7" y="281.63" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 49,500 步 · 91.7128%</title></rect>
+<polyline points="844,375.71 879.27,349.74 914.53,353.77 949.8,328.92 985.07,290.49 1020.33,293.95 1055.6,276.6 1090.87,280.52 1126.13,277.25 1161.4,265.79 1196.67,264.44 1231.93,262.89 1267.2,260.71 1302.47,262.15 1337.73,257.74 1373,261.1" stroke="#007669" stroke-width="4" fill="none"/>
+<circle cx="879.27" cy="349.74" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 11,000 步 · 91.1014%</title></circle>
+<circle cx="914.53" cy="353.77" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 13,750 步 · 91.0628%</title></circle>
+<circle cx="949.8" cy="328.92" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 16,500 步 · 91.3009%</title></circle>
+<circle cx="985.07" cy="290.49" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 19,250 步 · 91.6691%</title></circle>
+<circle cx="1020.33" cy="293.95" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 22,000 步 · 91.6360%</title></circle>
+<circle cx="1055.6" cy="276.6" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 24,750 步 · 91.8023%</title></circle>
+<circle cx="1090.87" cy="280.52" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 27,500 步 · 91.7647%</title></circle>
+<circle cx="1126.13" cy="277.25" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 30,250 步 · 91.7960%</title></circle>
+<circle cx="1161.4" cy="265.79" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 33,000 步 · 91.9058%</title></circle>
+<circle cx="1196.67" cy="264.44" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 35,750 步 · 91.9187%</title></circle>
+<circle cx="1231.93" cy="262.89" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 38,500 步 · 91.9336%</title></circle>
+<circle cx="1267.2" cy="260.71" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 41,250 步 · 91.9545%</title></circle>
+<circle cx="1302.47" cy="262.15" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 44,000 步 · 91.9407%</title></circle>
+<circle cx="1337.73" cy="257.74" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 46,750 步 · 91.9829%</title></circle>
+<circle cx="1373" cy="261.1" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 49,500 步 · 91.9508%</title></circle>
+<circle cx="844" cy="375.71" r="5.2" fill="#8393A0" stroke="white" stroke-width="1.2"><title>第 8,250 步各组相同 · 90.8526%</title></circle>
+<text x="793" y="576" font-size="20" font-weight="700" fill="#142C42" text-anchor="start">混合格 F1（%）</text>
+<line x1="1155" y1="570" x2="1196" y2="570" stroke="#79628F" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1206" y="576" font-size="17" font-weight="600" fill="#79628F" text-anchor="start">末步下限 68.7019%</text>
+<rect x="844" y="594" width="21.17" height="263" fill="#EFF3F6" rx="0"/>
+<line x1="865.17" y1="594" x2="865.17" y2="857" stroke="#8393A0" stroke-width="1.7" stroke-dasharray="3 5"/>
+<line x1="844" y1="833.09" x2="1373" y2="833.09" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="839.09" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">55</text>
+<line x1="844" y1="773.32" x2="1373" y2="773.32" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="779.32" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">60</text>
+<line x1="844" y1="713.55" x2="1373" y2="713.55" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="719.55" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">65</text>
+<line x1="844" y1="653.77" x2="1373" y2="653.77" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="659.77" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">70</text>
+<line x1="844" y1="594" x2="1373" y2="594" stroke="#DAE5EA" stroke-width="1.3"/>
+<text x="832" y="600" font-size="17" font-weight="400" fill="#4C6273" text-anchor="end">75</text>
+<line x1="844" y1="669.29" x2="1373" y2="669.29" stroke="#79628F" stroke-width="1.8" stroke-dasharray="5 5"/>
+<line x1="844" y1="857" x2="1373" y2="857" stroke="#8393A0" stroke-width="1.2"/>
+<line x1="844" y1="857" x2="844" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="844" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">8.25</text>
+<line x1="949.8" y1="857" x2="949.8" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="949.8" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">16.5</text>
+<line x1="1055.6" y1="857" x2="1055.6" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="1055.6" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">24.75</text>
+<line x1="1161.4" y1="857" x2="1161.4" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="1161.4" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">33</text>
+<line x1="1267.2" y1="857" x2="1267.2" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="1267.2" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">41.25</text>
+<line x1="1373" y1="857" x2="1373" y2="862" stroke="#8393A0" stroke-width="1.2"/>
+<text x="1373" y="884" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">49.5</text>
+<text x="1108.5" y="914" font-size="17" font-weight="400" fill="#4C6273" text-anchor="middle">训练步数（千步）</text>
+<line x1="1377" y1="615.45" x2="1392" y2="615.45" stroke="#A64913" stroke-width="1.65"/>
+<text x="1471" y="621.45" font-size="19" font-weight="700" fill="#A64913" text-anchor="end">73.2058</text>
+<line x1="1377" y1="723.51" x2="1392" y2="723.51" stroke="#007669" stroke-width="1.65"/>
+<text x="1471" y="729.51" font-size="19" font-weight="700" fill="#007669" text-anchor="end">64.1664</text>
+<line x1="1377" y1="788.98" x2="1392" y2="788.98" stroke="#3756A5" stroke-width="1.65"/>
+<text x="1471" y="794.98" font-size="19" font-weight="700" fill="#3756A5" text-anchor="end">58.6899</text>
+<polyline points="844,814.81 879.27,733.06 914.53,699.94 949.8,667.07 985.07,650.49 1020.33,646.46 1055.6,637.21 1090.87,629.52 1126.13,628.15 1161.4,621.34 1196.67,616.52 1231.93,621.74 1267.2,615.72 1302.47,618.16 1337.73,615.97 1373,615.45" stroke="#A64913" stroke-width="2.7" fill="none"/>
+<path d="M879.27 727.06l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 11,000 步 · 63.3672%</title></path>
+<path d="M914.53 693.94l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 13,750 步 · 66.1377%</title></path>
+<path d="M949.8 661.07l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 16,500 步 · 68.8876%</title></path>
+<path d="M985.07 644.49l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 19,250 步 · 70.2750%</title></path>
+<path d="M1020.33 640.46l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 22,000 步 · 70.6119%</title></path>
+<path d="M1055.6 631.21l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 24,750 步 · 71.3853%</title></path>
+<path d="M1090.87 623.52l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 27,500 步 · 72.0288%</title></path>
+<path d="M1126.13 622.15l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 30,250 步 · 72.1431%</title></path>
+<path d="M1161.4 615.34l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 33,000 步 · 72.7128%</title></path>
+<path d="M1196.67 610.52l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 35,750 步 · 73.1166%</title></path>
+<path d="M1231.93 615.74l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 38,500 步 · 72.6796%</title></path>
+<path d="M1267.2 609.72l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 41,250 步 · 73.1828%</title></path>
+<path d="M1302.47 612.16l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 44,000 步 · 72.9788%</title></path>
+<path d="M1337.73 609.97l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 46,750 步 · 73.1622%</title></path>
+<path d="M1373 609.45l5.8 10h-11.6Z" fill="#A64913" stroke="white" stroke-width="1"><title>A5 · 强监督 0.1 · 第 49,500 步 · 73.2058%</title></path>
+<polyline points="844,814.81 879.27,837.77 914.53,821.22 949.8,822.88 985.07,827.81 1020.33,827.23 1055.6,802.49 1090.87,813.38 1126.13,800.63 1161.4,787.94 1196.67,797.54 1231.93,803.08 1267.2,786.25 1302.47,796.91 1337.73,792.42 1373,788.98" stroke="#3756A5" stroke-width="2.9" fill="none" stroke-dasharray="8 5"/>
+<rect x="874.97" y="833.47" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 11,000 步 · 54.6082%</title></rect>
+<rect x="910.23" y="816.92" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 13,750 步 · 55.9928%</title></rect>
+<rect x="945.5" y="818.58" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 16,500 步 · 55.8539%</title></rect>
+<rect x="980.77" y="823.51" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 19,250 步 · 55.4418%</title></rect>
+<rect x="1016.03" y="822.93" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 22,000 步 · 55.4899%</title></rect>
+<rect x="1051.3" y="798.19" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 24,750 步 · 57.5595%</title></rect>
+<rect x="1086.57" y="809.08" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 27,500 步 · 56.6487%</title></rect>
+<rect x="1121.83" y="796.33" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 30,250 步 · 57.7153%</title></rect>
+<rect x="1157.1" y="783.64" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 33,000 步 · 58.7772%</title></rect>
+<rect x="1192.37" y="793.24" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 35,750 步 · 57.9736%</title></rect>
+<rect x="1227.63" y="798.78" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 38,500 步 · 57.5107%</title></rect>
+<rect x="1262.9" y="781.95" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 41,250 步 · 58.9180%</title></rect>
+<rect x="1298.17" y="792.61" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 44,000 步 · 58.0263%</title></rect>
+<rect x="1333.43" y="788.12" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 46,750 步 · 58.4017%</title></rect>
+<rect x="1368.7" y="784.68" width="8.6" height="8.6" fill="#3756A5" stroke="white" stroke-width="1"><title>A5 · 关闭 0 · 第 49,500 步 · 58.6899%</title></rect>
+<polyline points="844,814.81 879.27,803.79 914.53,789.65 949.8,754 985.07,750.88 1020.33,756.83 1055.6,744.87 1090.87,741.61 1126.13,729.42 1161.4,724.83 1196.67,728.09 1231.93,739.52 1267.2,723.92 1302.47,730.27 1337.73,727.7 1373,723.51" stroke="#007669" stroke-width="4" fill="none"/>
+<circle cx="879.27" cy="803.79" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 11,000 步 · 57.4513%</title></circle>
+<circle cx="914.53" cy="789.65" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 13,750 步 · 58.6341%</title></circle>
+<circle cx="949.8" cy="754" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 16,500 步 · 61.6161%</title></circle>
+<circle cx="985.07" cy="750.88" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 19,250 步 · 61.8773%</title></circle>
+<circle cx="1020.33" cy="756.83" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 22,000 步 · 61.3792%</title></circle>
+<circle cx="1055.6" cy="744.87" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 24,750 步 · 62.3799%</title></circle>
+<circle cx="1090.87" cy="741.61" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 27,500 步 · 62.6527%</title></circle>
+<circle cx="1126.13" cy="729.42" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 30,250 步 · 63.6721%</title></circle>
+<circle cx="1161.4" cy="724.83" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 33,000 步 · 64.0563%</title></circle>
+<circle cx="1196.67" cy="728.09" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 35,750 步 · 63.7830%</title></circle>
+<circle cx="1231.93" cy="739.52" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 38,500 步 · 62.8272%</title></circle>
+<circle cx="1267.2" cy="723.92" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 41,250 步 · 64.1320%</title></circle>
+<circle cx="1302.47" cy="730.27" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 44,000 步 · 63.6011%</title></circle>
+<circle cx="1337.73" cy="727.7" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 46,750 步 · 63.8158%</title></circle>
+<circle cx="1373" cy="723.51" r="5.2" fill="#007669" stroke="white" stroke-width="1"><title>A5 · 弱监督 0.01 · 第 49,500 步 · 64.1664%</title></circle>
+<circle cx="844" cy="814.81" r="5.2" fill="#8393A0" stroke="white" stroke-width="1.2"><title>第 8,250 步各组相同 · 56.5288%</title></circle>
+<text x="36" y="974" font-size="18" font-weight="400" fill="#4C6273" text-anchor="start">灰点为干预前最后一次验证。左、右两列分别比较同一结构的三档额外混合格损失权重，均保留权重为 0.2 的全格数量损失。</text>
+</g></svg>

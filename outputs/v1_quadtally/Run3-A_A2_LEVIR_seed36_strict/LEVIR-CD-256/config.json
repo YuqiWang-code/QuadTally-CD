@@ -1,0 +1,57 @@
+{
+  "version": "v1_quadtally",
+  "run": "Run3-A",
+  "partition": "source80",
+  "batch_size": 8,
+  "steps": 49500,
+  "warmup": 2475,
+  "eval_every": 2750,
+  "lr": 0.0005,
+  "weight_decay": 0.0002,
+  "mixed_after": 9900,
+  "threshold": 0.5,
+  "mixed_weight": 0.01,
+  "dataset": "LEVIR-CD-256",
+  "variant": "a2",
+  "seed": 36,
+  "paired_init": true,
+  "deterministic": true,
+  "save_every": 500,
+  "code_commit": "4398ce180da3c900e97105adc000f58f6d90aff6",
+  "pretrained": "/share_datasets/yqwang/checkpoints/QuadTally-CD/pretrained/schanger_small_pretrain.pth",
+  "initialization": {
+    "loaded_keys": 524,
+    "loaded_params": 566224
+  },
+  "normalization": {
+    "A": {
+      "means": [
+        0.45026044289717515,
+        0.446668114688959,
+        0.3813465843039952
+      ],
+      "stds": [
+        0.1925891780535157,
+        0.18164736340554913,
+        0.16908678193942883
+      ]
+    },
+    "B": {
+      "means": [
+        0.34552285333028,
+        0.33819558165046604,
+        0.2888154650337241
+      ],
+      "stds": [
+        0.14433633445688848,
+        0.1401681538629398,
+        0.13276723187123793
+      ]
+    }
+  },
+  "device": "cuda",
+  "workers": 4,
+  "training_pairs": 5696,
+  "validation_pairs": 1024,
+  "physical_gpu": 0
+}

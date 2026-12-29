@@ -9,6 +9,16 @@ from models.innovations.run3a import center_correction
 from test_training import tiny_run
 from tools import screen_run2a, screen_run2b, screen_run3a
 from tools.run3a_decision import ARMS, CANDIDATES, decide
+from tools.run3a_ranking import cell_counts
+
+
+def test_ranking_separates_position_and_count():
+    truth = torch.tensor([[1, 0, 0, 0], [1, 1, 0, 0], [1, 0, 1, 1]], dtype=torch.bool)
+    logits = torch.tensor([[-1., -2., -3., -4.], [3., -1., 2., -2.], [1., 1., 1., 1.]])
+    totals, selected = cell_counts(logits, truth)
+    assert totals.tolist() == [[1, 1, 1, 0, 1], [1, 1, 0, 1, 0], [1, 2, 0, 0, 1]]
+    assert selected[2].tolist() == [True, True, True, False]
+    assert torch.equal(cell_counts(logits + 5, truth)[1], selected)
 
 
 def test_center_preserves_logit_mean_and_relative_position():

@@ -8,4 +8,4 @@
 
 [Run2-B](v1_quadtally/Run2-B/README.md) 固定物理 GPU 0，依次训练 A2-off、A5-off。完成后在卡 0 重评 Run2-A 与 Run2-B 共八条路径，按来源图配对汇总并交错测速。训练版本与日志见[执行记录](../docs/experiments/v1_quadtally/Run2-B_执行记录.md)。
 
-[Run3-A](v1_quadtally/Run3-A/README.md) 固定物理 GPU 0，依次训练 A2-low、A5-low，完成后重评三种额外损失强度下的十四条路径。参见[方案](../docs/experiments/v1_quadtally/Run3-A_实验方案.md)和[执行记录](../docs/experiments/v1_quadtally/Run3-A_执行记录.md)。
+[Run3-A](v1_quadtally/Run3-A/README.md) 在物理 GPU 0 依次训练 A2-low、A5-low，十四路验证和交错测速在物理 GPU 1 同场完成。参见[方案](../docs/experiments/v1_quadtally/Run3-A_实验方案.md)和[执行记录](../docs/experiments/v1_quadtally/Run3-A_执行记录.md)。
