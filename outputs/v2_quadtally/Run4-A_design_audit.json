@@ -1,0 +1,250 @@
+{
+  "run": "Run4-A",
+  "stage": "pre_training_audit",
+  "date": "2026-12-29",
+  "prototype_commit": "c0f113c2b831c0c172c3f60b6d2ab6ced4326e3b",
+  "pretraining": {
+    "source": "IAILD SChanger-small",
+    "variant": "a2",
+    "encoder_state_entries": 226,
+    "matched_encoder_state_entries": 226,
+    "encoder_parameters": 225018,
+    "all_transferred_state_entries": 524,
+    "all_transferred_parameters": 566224
+  },
+  "initialization": {
+    "train_split": "LEVIR-CD-256",
+    "seed": 36,
+    "weights_updated": false,
+    "batch8_probe": {
+      "train_mode": true,
+      "workers": 0,
+      "mixed_weight": 0,
+      "equal_initial_logits_and_logq": true,
+      "mean_range": [
+        0.05449000000953674,
+        0.054173532873392105,
+        0.052322547882795334
+      ],
+      "mean_abs_grad_C_output": [
+        0.15966814756393433,
+        0.18231195211410522,
+        0.18289393186569214
+      ],
+      "mean_abs_grad_D_output": [
+        0.000012779013559338637,
+        0.000005405517185863573,
+        0.0000038901580410311
+      ]
+    }
+  },
+  "inference": {
+    "size": 256,
+    "batch": 1,
+    "views": 1,
+    "mac_flops": 2,
+    "path": "single binary mask, no training count enumeration",
+    "A0": {
+      "parameters": 607305,
+      "conv_macs": 5358434688,
+      "estimated_flops": 12169637964
+    },
+    "P": {
+      "parameters": 593076,
+      "conv_macs": 3895405952,
+      "estimated_flops": 8729580028
+    },
+    "CD": {
+      "parameters": 1179364,
+      "conv_macs": 4156796288,
+      "estimated_flops": 9283536636,
+      "conv_macs_by_part": {
+        "encoder": 1833446016,
+        "decoder_and_heads": 2041774848,
+        "position": 20185088,
+        "C": 214204416,
+        "D": 47185920
+      },
+      "comparisons": 3815936,
+      "unfold_elements": 1117440,
+      "shuffle_and_unshuffle_elements": 1114112
+    }
+  },
+  "train_mask_sampling": {
+    "split": "train",
+    "order": "numpy.default_rng(36).permutation",
+    "batch": 8,
+    "drop_last": true,
+    "count_bins": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mixed_weight": 0.01,
+    "all_weight": 0.2
+  },
+  "train_masks": {
+    "LEVIR-CD-256": {
+      "tiles": 7120,
+      "counts_by_K": [
+        110872934,
+        259127,
+        347522,
+        239188,
+        4935309
+      ],
+      "empty_mixed_batches": 15,
+      "full_batches": 890,
+      "nonempty_multiplier_p10_p50_p90": [
+        4.518522738869258,
+        8.524225028702642,
+        30.875889318261677
+      ]
+    },
+    "SYSU-CD-256": {
+      "tiles": 12000,
+      "counts_by_K": [
+        154053644,
+        342455,
+        510448,
+        335854,
+        41365599
+      ],
+      "empty_mixed_batches": 0,
+      "full_batches": 1500,
+      "nonempty_multiplier_p10_p50_p90": [
+        7.31976856316297,
+        9.4671834625323,
+        12.437347294938919
+      ]
+    },
+    "WHU-CD-256": {
+      "tiles": 5947,
+      "counts_by_K": [
+        93129709,
+        75333,
+        74678,
+        73316,
+        4082612
+      ],
+      "empty_mixed_batches": 64,
+      "full_batches": 743,
+      "nonempty_multiplier_p10_p50_p90": [
+        10.163413632119514,
+        27.006349206349206,
+        128.03901538461562
+      ]
+    },
+    "CDD-CD-256": {
+      "tiles": 10000,
+      "counts_by_K": [
+        142918665,
+        536733,
+        673566,
+        517543,
+        19193493
+      ],
+      "empty_mixed_batches": 0,
+      "full_batches": 1250,
+      "nonempty_multiplier_p10_p50_p90": [
+        4.298740273737538,
+        5.9461160248435885,
+        8.963061968408262
+      ]
+    }
+  },
+  "validation": {
+    "dataset": "LEVIR-CD-256",
+    "split": "val",
+    "model": "Run3-A A2-low B0",
+    "checkpoint_commit": "4398ce180da3c900e97105adc000f58f6d90aff6",
+    "seed": 36,
+    "step": 49500,
+    "frozen": true,
+    "tiles": 1024,
+    "threshold": 0.5,
+    "device": "cuda",
+    "batch": 8,
+    "reference_counts": {
+      "tp": 2592319,
+      "fp": 227221,
+      "fn": 223949
+    },
+    "region_columns": [
+      "wrong_pixels",
+      "within_D_bound",
+      "within_1.5_bound",
+      "FP_within_D_bound",
+      "FN_within_D_bound",
+      "correct_within_D_bound"
+    ],
+    "regions": {
+      "whole": [
+        184432,
+        12694,
+        30257,
+        6958,
+        5736,
+        0
+      ],
+      "partial": [
+        120913,
+        71631,
+        83498,
+        40413,
+        31218,
+        105838
+      ],
+      "mixed": [
+        145825,
+        43893,
+        57991,
+        22920,
+        20973,
+        61866
+      ],
+      "all": [
+        451170,
+        128218,
+        171746,
+        70291,
+        57927,
+        167704
+      ]
+    },
+    "pure_error_pixels_in_blocks_needing_both_directions": {
+      "8x8": 19475,
+      "16x16": 75783
+    },
+    "histogram_width": 0.0009765625,
+    "auc_columns": [
+      "error_K0_vs_correct_K4_when_predicted_4",
+      "error_K4_vs_correct_K0_when_predicted_0"
+    ],
+    "binned_auc": {
+      "E4_distance": [
+        0.4217837727272335,
+        0.8117276092899814
+      ],
+      "E4_gain": [
+        0.5381830585010191,
+        0.664180676717229
+      ],
+      "E5_distance": [
+        0.3382607923332135,
+        0.8433227721735201
+      ],
+      "E5_gain": [
+        0.49494453625229445,
+        0.7356962725325256
+      ]
+    },
+    "cpu_batch4_diagnostic_only": {
+      "tp": 2591780,
+      "fp": 226597,
+      "fn": 224488
+    }
+  }
+}
