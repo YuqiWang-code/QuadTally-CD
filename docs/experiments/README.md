@@ -4,7 +4,7 @@
 
 [Run2-A 七路机制复盘](v1_quadtally/Run2-A_结果复盘.md) · [Run2-B 损失消融方案](v1_quadtally/Run2-B_实验方案.md) · [Run2-B 执行记录](v1_quadtally/Run2-B_执行记录.md) · [Run2-B 同期比较与八路复盘](v1_quadtally/Run2-B_结果复盘.md)
 
-[Run3-A 低权重监督与格内定位](v1_quadtally/Run3-A_实验方案.md) · [Run3-A 执行记录](v1_quadtally/Run3-A_执行记录.md)
+[Run3-A 低权重监督与格内定位](v1_quadtally/Run3-A_实验方案.md) · [Run3-A 执行记录](v1_quadtally/Run3-A_执行记录.md) · [十四路复盘与排序诊断](v1_quadtally/Run3-A_结果复盘.md) · [Run3-B 实验建议](v1_quadtally/Run3-B_实验建议.md)
 
 ## 实验设计与结论
 

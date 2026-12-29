@@ -1,0 +1,351 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1570 932" width="1570" height="932" role="img" aria-labelledby="title description">
+<title id="title">Run3-A · A5 读出效应随监督强度变化</title>
+<desc id="description">从 A2 位置直出到 A5 位置直出的训练差异，与同一 A5 权重的读出差异分开列示。完整读出相对 β0 的混合格 F1 差值在额外权重 0、0.01、0.1 下分别是 −6.5308、−1.9083、+6.1856 个百分点，纯格错误分别减少 18,698、7,851 和增加 55,254 个像素。横线为按来源图配对重采样的 95% 百分位区间。</desc>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1570" height="932" rx="0" fill="#F2F6F9"/>
+<rect x="20" y="109" width="1530" height="715" rx="10" fill="#FFFFFF"/>
+<text x="33.0" y="44.0" text-anchor="start" font-size="31" font-weight="700" fill="#152F48">A5 完整读出对混合格 F1 的影响随监督强度反转</text>
+<text x="33.0" y="83.0" text-anchor="start" font-size="20" font-weight="400" fill="#49647A">Run3-A    /    LEVIR-CD-256 验证集    /    第 49,500 步    /    种子 36    /    阈值 0.5    /    差值 = 箭头右侧 − 左侧</text>
+<circle cx="1214.00" cy="61.00" r="7" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="1231.0" y="68.0" text-anchor="start" font-size="20" font-weight="600" fill="#007264">指标改善</text>
+<circle cx="1381.00" cy="61.00" r="7" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1398.0" y="68.0" text-anchor="start" font-size="20" font-weight="600" fill="#B04322">指标变差</text>
+<text x="80.0" y="156.0" text-anchor="middle" font-size="20" font-weight="700" fill="#152F48">额外权重</text>
+<text x="190.0" y="156.0" text-anchor="middle" font-size="20" font-weight="700" fill="#152F48">比较项</text>
+<text x="333.0" y="156.0" text-anchor="middle" font-size="20" font-weight="700" fill="#152F48">路径</text>
+<text x="569.0" y="144.0" text-anchor="middle" font-size="20" font-weight="700" fill="#152F48">混合格 F1 差值  ·  百分点</text>
+<text x="446.0" y="174.0" text-anchor="middle" font-size="17" font-weight="400" fill="#49647A">−8</text>
+<text x="569.0" y="174.0" text-anchor="middle" font-size="17" font-weight="400" fill="#49647A">0</text>
+<text x="692.0" y="174.0" text-anchor="middle" font-size="17" font-weight="400" fill="#49647A">+8</text>
+<text x="781.0" y="160.0" text-anchor="end" font-size="18" font-weight="500" fill="#49647A">差值</text>
+<text x="941.0" y="144.0" text-anchor="middle" font-size="20" font-weight="700" fill="#152F48">全图 F1 差值  ·  百分点</text>
+<text x="818.0" y="174.0" text-anchor="middle" font-size="17" font-weight="400" fill="#49647A">−0.8</text>
+<text x="941.0" y="174.0" text-anchor="middle" font-size="17" font-weight="400" fill="#49647A">0</text>
+<text x="1064.0" y="174.0" text-anchor="middle" font-size="17" font-weight="400" fill="#49647A">+0.8</text>
+<text x="1153.0" y="160.0" text-anchor="end" font-size="18" font-weight="500" fill="#49647A">差值</text>
+<text x="1319.0" y="144.0" text-anchor="middle" font-size="20" font-weight="700" fill="#152F48">纯格错误差值  ·  像素</text>
+<text x="1196.0" y="174.0" text-anchor="middle" font-size="17" font-weight="400" fill="#49647A">−90k</text>
+<text x="1319.0" y="174.0" text-anchor="middle" font-size="17" font-weight="400" fill="#49647A">0</text>
+<text x="1442.0" y="174.0" text-anchor="middle" font-size="17" font-weight="400" fill="#49647A">+90k</text>
+<text x="1531.0" y="160.0" text-anchor="end" font-size="18" font-weight="500" fill="#49647A">差值</text>
+<line x1="35.00" y1="187.00" x2="1535.00" y2="187.00" stroke="#97B0C2" stroke-width="1.3"/>
+<rect x="34" y="194" width="93" height="194" rx="7" fill="#EDF3F8"/>
+<text x="80.0" y="283.0" text-anchor="middle" font-size="27" font-weight="700" fill="#152F48">0</text>
+<text x="80.0" y="314.0" text-anchor="middle" font-size="17" font-weight="500" fill="#49647A">off</text>
+<rect x="136" y="340" width="1399" height="48" rx="4" fill="#EDF3F8"/>
+<line x1="446.00" y1="194.00" x2="446.00" y2="388.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="569.00" y1="194.00" x2="569.00" y2="388.00" stroke="#8EA5B9" stroke-width="1.4"/>
+<line x1="692.00" y1="194.00" x2="692.00" y2="388.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="818.00" y1="194.00" x2="818.00" y2="388.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="941.00" y1="194.00" x2="941.00" y2="388.00" stroke="#8EA5B9" stroke-width="1.4"/>
+<line x1="1064.00" y1="194.00" x2="1064.00" y2="388.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="1196.00" y1="194.00" x2="1196.00" y2="388.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="1319.00" y1="194.00" x2="1319.00" y2="388.00" stroke="#8EA5B9" stroke-width="1.4"/>
+<line x1="1442.00" y1="194.00" x2="1442.00" y2="388.00" stroke="#D8E3EB" stroke-width="1"/>
+<text x="190.0" y="225.0" text-anchor="middle" font-size="19" font-weight="400" fill="#152F48">训练差异</text>
+<text x="333.0" y="225.0" text-anchor="middle" font-size="19" font-weight="400" fill="#49647A">A2 → β0</text>
+<g><title>+0.5486  [+0.4220, +0.7052]</title>
+<line x1="575.49" y1="218.00" x2="579.84" y2="218.00" stroke="#007264" stroke-width="3"/>
+<line x1="575.49" y1="213.00" x2="575.49" y2="223.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="579.84" y1="213.00" x2="579.84" y2="223.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="577.43" cy="218.00" r="5.8" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="225.0" text-anchor="end" font-size="19" font-weight="500" fill="#007264">+0.5486</text>
+</g>
+<g><title>−0.0386  [−0.1413, +0.0605]</title>
+<line x1="919.28" y1="218.00" x2="950.30" y2="218.00" stroke="#B04322" stroke-width="3"/>
+<line x1="919.28" y1="213.00" x2="919.28" y2="223.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="950.30" y1="213.00" x2="950.30" y2="223.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="935.06" cy="218.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="225.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.0386</text>
+</g>
+<g><title>+4,483  [−1,149, +10,176]</title>
+<line x1="1317.43" y1="218.00" x2="1332.91" y2="218.00" stroke="#B04322" stroke-width="3"/>
+<line x1="1317.43" y1="213.00" x2="1317.43" y2="223.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="1332.91" y1="213.00" x2="1332.91" y2="223.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="1325.13" cy="218.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="225.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">+4,483</text>
+</g>
+<text x="190.0" y="274.0" text-anchor="middle" font-size="19" font-weight="400" fill="#152F48">相对位置</text>
+<text x="333.0" y="274.0" text-anchor="middle" font-size="19" font-weight="400" fill="#49647A">β0 → Center</text>
+<g><title>−3.1971  [−3.4949, −2.9076]</title>
+<line x1="515.27" y1="267.00" x2="524.29" y2="267.00" stroke="#B04322" stroke-width="3"/>
+<line x1="515.27" y1="262.00" x2="515.27" y2="272.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="524.29" y1="262.00" x2="524.29" y2="272.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="519.84" cy="267.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="274.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−3.1971</text>
+</g>
+<g><title>−0.0528  [−0.0638, −0.0420]</title>
+<line x1="931.19" y1="267.00" x2="934.54" y2="267.00" stroke="#B04322" stroke-width="3"/>
+<line x1="931.19" y1="262.00" x2="931.19" y2="272.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="934.54" y1="262.00" x2="934.54" y2="272.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="932.89" cy="267.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="274.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.0528</text>
+</g>
+<g><title>−11,102  [−14,830, −7,736]</title>
+<line x1="1298.73" y1="267.00" x2="1308.43" y2="267.00" stroke="#007264" stroke-width="3"/>
+<line x1="1298.73" y1="262.00" x2="1298.73" y2="272.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="1308.43" y1="262.00" x2="1308.43" y2="272.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="1303.83" cy="267.00" r="5.8" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="274.0" text-anchor="end" font-size="19" font-weight="500" fill="#007264">−11,102</text>
+</g>
+<text x="190.0" y="323.0" text-anchor="middle" font-size="19" font-weight="400" fill="#152F48">共同偏移</text>
+<text x="333.0" y="323.0" text-anchor="middle" font-size="19" font-weight="400" fill="#49647A">Center → 完整</text>
+<g><title>−3.3338  [−3.6670, −2.9867]</title>
+<line x1="512.62" y1="316.00" x2="523.08" y2="316.00" stroke="#B04322" stroke-width="3"/>
+<line x1="512.62" y1="311.00" x2="512.62" y2="321.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="523.08" y1="311.00" x2="523.08" y2="321.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="517.74" cy="316.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="323.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−3.3338</text>
+</g>
+<g><title>−0.1240  [−0.1424, −0.1030]</title>
+<line x1="919.11" y1="316.00" x2="925.16" y2="316.00" stroke="#B04322" stroke-width="3"/>
+<line x1="919.11" y1="311.00" x2="919.11" y2="321.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="925.16" y1="311.00" x2="925.16" y2="321.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="921.93" cy="316.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="323.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.1240</text>
+</g>
+<g><title>−7,596  [−10,144, −5,321]</title>
+<line x1="1305.14" y1="316.00" x2="1311.73" y2="316.00" stroke="#007264" stroke-width="3"/>
+<line x1="1305.14" y1="311.00" x2="1305.14" y2="321.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="1311.73" y1="311.00" x2="1311.73" y2="321.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="1308.62" cy="316.00" r="5.8" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="323.0" text-anchor="end" font-size="19" font-weight="500" fill="#007264">−7,596</text>
+</g>
+<text x="190.0" y="372.0" text-anchor="middle" font-size="19" font-weight="700" fill="#152F48">读出合计</text>
+<text x="333.0" y="372.0" text-anchor="middle" font-size="19" font-weight="700" fill="#152F48">β0 → 完整</text>
+<g><title>−6.5308  [−7.1451, −5.8989]</title>
+<line x1="459.14" y1="365.00" x2="478.30" y2="365.00" stroke="#B04322" stroke-width="3"/>
+<line x1="459.14" y1="360.00" x2="459.14" y2="370.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="478.30" y1="360.00" x2="478.30" y2="370.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="468.59" cy="365.00" r="6.5" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="372.0" text-anchor="end" font-size="19" font-weight="700" fill="#B04322">−6.5308</text>
+</g>
+<g><title>−0.1768  [−0.2016, −0.1497]</title>
+<line x1="910.00" y1="365.00" x2="917.99" y2="365.00" stroke="#B04322" stroke-width="3"/>
+<line x1="910.00" y1="360.00" x2="910.00" y2="370.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="917.99" y1="360.00" x2="917.99" y2="370.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="913.82" cy="365.00" r="6.5" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="372.0" text-anchor="end" font-size="19" font-weight="700" fill="#B04322">−0.1768</text>
+</g>
+<g><title>−18,698  [−24,913, −13,082]</title>
+<line x1="1284.95" y1="365.00" x2="1301.12" y2="365.00" stroke="#007264" stroke-width="3"/>
+<line x1="1284.95" y1="360.00" x2="1284.95" y2="370.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="1301.12" y1="360.00" x2="1301.12" y2="370.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="1293.45" cy="365.00" r="6.5" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="372.0" text-anchor="end" font-size="19" font-weight="700" fill="#007264">−18,698</text>
+</g>
+<line x1="35.00" y1="396.00" x2="1535.00" y2="396.00" stroke="#B8CBD9" stroke-width="1.2"/>
+<rect x="34" y="404" width="93" height="194" rx="7" fill="#EDF3F8"/>
+<text x="80.0" y="493.0" text-anchor="middle" font-size="27" font-weight="700" fill="#152F48">0.01</text>
+<text x="80.0" y="524.0" text-anchor="middle" font-size="17" font-weight="500" fill="#49647A">low</text>
+<rect x="136" y="550" width="1399" height="48" rx="4" fill="#EDF3F8"/>
+<line x1="446.00" y1="404.00" x2="446.00" y2="598.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="569.00" y1="404.00" x2="569.00" y2="598.00" stroke="#8EA5B9" stroke-width="1.4"/>
+<line x1="692.00" y1="404.00" x2="692.00" y2="598.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="818.00" y1="404.00" x2="818.00" y2="598.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="941.00" y1="404.00" x2="941.00" y2="598.00" stroke="#8EA5B9" stroke-width="1.4"/>
+<line x1="1064.00" y1="404.00" x2="1064.00" y2="598.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="1196.00" y1="404.00" x2="1196.00" y2="598.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="1319.00" y1="404.00" x2="1319.00" y2="598.00" stroke="#8EA5B9" stroke-width="1.4"/>
+<line x1="1442.00" y1="404.00" x2="1442.00" y2="598.00" stroke="#D8E3EB" stroke-width="1"/>
+<text x="190.0" y="435.0" text-anchor="middle" font-size="19" font-weight="400" fill="#152F48">训练差异</text>
+<text x="333.0" y="435.0" text-anchor="middle" font-size="19" font-weight="400" fill="#49647A">A2 → β0</text>
+<g><title>−0.0015  [−0.1450, +0.1714]</title>
+<line x1="566.77" y1="428.00" x2="571.64" y2="428.00" stroke="#B04322" stroke-width="3"/>
+<line x1="566.77" y1="423.00" x2="566.77" y2="433.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="571.64" y1="423.00" x2="571.64" y2="433.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="568.98" cy="428.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="435.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.0015</text>
+</g>
+<g><title>−0.0415  [−0.1239, +0.0358]</title>
+<line x1="921.95" y1="428.00" x2="946.50" y2="428.00" stroke="#B04322" stroke-width="3"/>
+<line x1="921.95" y1="423.00" x2="921.95" y2="433.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="946.50" y1="423.00" x2="946.50" y2="433.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="934.62" cy="428.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="435.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.0415</text>
+</g>
+<g><title>+1,905  [−2,033, +6,095]</title>
+<line x1="1316.22" y1="428.00" x2="1327.33" y2="428.00" stroke="#B04322" stroke-width="3"/>
+<line x1="1316.22" y1="423.00" x2="1316.22" y2="433.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="1327.33" y1="423.00" x2="1327.33" y2="433.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="1321.60" cy="428.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="435.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">+1,905</text>
+</g>
+<text x="190.0" y="484.0" text-anchor="middle" font-size="19" font-weight="400" fill="#152F48">相对位置</text>
+<text x="333.0" y="484.0" text-anchor="middle" font-size="19" font-weight="400" fill="#49647A">β0 → Center</text>
+<g><title>−1.4348  [−1.5211, −1.3376]</title>
+<line x1="545.61" y1="477.00" x2="548.43" y2="477.00" stroke="#B04322" stroke-width="3"/>
+<line x1="545.61" y1="472.00" x2="545.61" y2="482.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="548.43" y1="472.00" x2="548.43" y2="482.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="546.94" cy="477.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="484.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−1.4348</text>
+</g>
+<g><title>−0.0016  [−0.0083, +0.0048]</title>
+<line x1="939.73" y1="477.00" x2="941.73" y2="477.00" stroke="#B04322" stroke-width="3"/>
+<line x1="939.73" y1="472.00" x2="939.73" y2="482.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="941.73" y1="472.00" x2="941.73" y2="482.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="940.76" cy="477.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="484.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.0016</text>
+</g>
+<g><title>−6,319  [−8,338, −4,486]</title>
+<line x1="1307.60" y1="477.00" x2="1312.87" y2="477.00" stroke="#007264" stroke-width="3"/>
+<line x1="1307.60" y1="472.00" x2="1307.60" y2="482.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="1312.87" y1="472.00" x2="1312.87" y2="482.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="1310.36" cy="477.00" r="5.8" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="484.0" text-anchor="end" font-size="19" font-weight="500" fill="#007264">−6,319</text>
+</g>
+<text x="190.0" y="533.0" text-anchor="middle" font-size="19" font-weight="400" fill="#152F48">共同偏移</text>
+<text x="333.0" y="533.0" text-anchor="middle" font-size="19" font-weight="400" fill="#49647A">Center → 完整</text>
+<g><title>−0.4735  [−0.5576, −0.3976]</title>
+<line x1="560.43" y1="526.00" x2="562.89" y2="526.00" stroke="#B04322" stroke-width="3"/>
+<line x1="560.43" y1="521.00" x2="560.43" y2="531.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="562.89" y1="521.00" x2="562.89" y2="531.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="561.72" cy="526.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="533.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.4735</text>
+</g>
+<g><title>−0.0007  [−0.0125, +0.0113]</title>
+<line x1="939.08" y1="526.00" x2="942.74" y2="526.00" stroke="#B04322" stroke-width="3"/>
+<line x1="939.08" y1="521.00" x2="939.08" y2="531.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="942.74" y1="521.00" x2="942.74" y2="531.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="940.89" cy="526.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="533.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.0007</text>
+</g>
+<g><title>−1,532  [−2,356, −813]</title>
+<line x1="1315.78" y1="526.00" x2="1317.89" y2="526.00" stroke="#007264" stroke-width="3"/>
+<line x1="1315.78" y1="521.00" x2="1315.78" y2="531.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="1317.89" y1="521.00" x2="1317.89" y2="531.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="1316.91" cy="526.00" r="5.8" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="533.0" text-anchor="end" font-size="19" font-weight="500" fill="#007264">−1,532</text>
+</g>
+<text x="190.0" y="582.0" text-anchor="middle" font-size="19" font-weight="700" fill="#152F48">读出合计</text>
+<text x="333.0" y="582.0" text-anchor="middle" font-size="19" font-weight="700" fill="#152F48">β0 → 完整</text>
+<g><title>−1.9083  [−2.0341, −1.7802]</title>
+<line x1="537.73" y1="575.00" x2="541.63" y2="575.00" stroke="#B04322" stroke-width="3"/>
+<line x1="537.73" y1="570.00" x2="537.73" y2="580.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="541.63" y1="570.00" x2="541.63" y2="580.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="539.66" cy="575.00" r="6.5" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="582.0" text-anchor="end" font-size="19" font-weight="700" fill="#B04322">−1.9083</text>
+</g>
+<g><title>−0.0023  [−0.0158, +0.0115]</title>
+<line x1="938.58" y1="575.00" x2="942.77" y2="575.00" stroke="#B04322" stroke-width="3"/>
+<line x1="938.58" y1="570.00" x2="938.58" y2="580.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="942.77" y1="570.00" x2="942.77" y2="580.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="940.65" cy="575.00" r="6.5" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="582.0" text-anchor="end" font-size="19" font-weight="700" fill="#B04322">−0.0023</text>
+</g>
+<g><title>−7,851  [−10,434, −5,531]</title>
+<line x1="1304.74" y1="575.00" x2="1311.44" y2="575.00" stroke="#007264" stroke-width="3"/>
+<line x1="1304.74" y1="570.00" x2="1304.74" y2="580.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="1311.44" y1="570.00" x2="1311.44" y2="580.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="1308.27" cy="575.00" r="6.5" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="582.0" text-anchor="end" font-size="19" font-weight="700" fill="#007264">−7,851</text>
+</g>
+<line x1="35.00" y1="606.00" x2="1535.00" y2="606.00" stroke="#B8CBD9" stroke-width="1.2"/>
+<rect x="34" y="614" width="93" height="194" rx="7" fill="#EDF3F8"/>
+<text x="80.0" y="703.0" text-anchor="middle" font-size="27" font-weight="700" fill="#152F48">0.1</text>
+<text x="80.0" y="734.0" text-anchor="middle" font-size="17" font-weight="500" fill="#49647A">on</text>
+<rect x="136" y="760" width="1399" height="48" rx="4" fill="#EDF3F8"/>
+<line x1="446.00" y1="614.00" x2="446.00" y2="808.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="569.00" y1="614.00" x2="569.00" y2="808.00" stroke="#8EA5B9" stroke-width="1.4"/>
+<line x1="692.00" y1="614.00" x2="692.00" y2="808.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="818.00" y1="614.00" x2="818.00" y2="808.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="941.00" y1="614.00" x2="941.00" y2="808.00" stroke="#8EA5B9" stroke-width="1.4"/>
+<line x1="1064.00" y1="614.00" x2="1064.00" y2="808.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="1196.00" y1="614.00" x2="1196.00" y2="808.00" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="1319.00" y1="614.00" x2="1319.00" y2="808.00" stroke="#8EA5B9" stroke-width="1.4"/>
+<line x1="1442.00" y1="614.00" x2="1442.00" y2="808.00" stroke="#D8E3EB" stroke-width="1"/>
+<text x="190.0" y="645.0" text-anchor="middle" font-size="19" font-weight="400" fill="#152F48">训练差异</text>
+<text x="333.0" y="645.0" text-anchor="middle" font-size="19" font-weight="400" fill="#49647A">A2 → β0</text>
+<g><title>−6.6297  [−7.2254, −6.0376]</title>
+<line x1="457.91" y1="638.00" x2="476.17" y2="638.00" stroke="#B04322" stroke-width="3"/>
+<line x1="457.91" y1="633.00" x2="457.91" y2="643.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="476.17" y1="633.00" x2="476.17" y2="643.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="467.07" cy="638.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="645.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−6.6297</text>
+</g>
+<g><title>+0.5611  [+0.4695, +0.6552]</title>
+<line x1="1013.18" y1="638.00" x2="1041.73" y2="638.00" stroke="#007264" stroke-width="3"/>
+<line x1="1013.18" y1="633.00" x2="1013.18" y2="643.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="1041.73" y1="633.00" x2="1041.73" y2="643.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="1027.27" cy="638.00" r="5.8" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="645.0" text-anchor="end" font-size="19" font-weight="500" fill="#007264">+0.5611</text>
+</g>
+<g><title>−61,299  [−80,553, −44,139]</title>
+<line x1="1208.91" y1="638.00" x2="1258.68" y2="638.00" stroke="#007264" stroke-width="3"/>
+<line x1="1208.91" y1="633.00" x2="1208.91" y2="643.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="1258.68" y1="633.00" x2="1258.68" y2="643.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="1235.22" cy="638.00" r="5.8" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="645.0" text-anchor="end" font-size="19" font-weight="500" fill="#007264">−61,299</text>
+</g>
+<text x="190.0" y="694.0" text-anchor="middle" font-size="19" font-weight="400" fill="#152F48">相对位置</text>
+<text x="333.0" y="694.0" text-anchor="middle" font-size="19" font-weight="400" fill="#49647A">β0 → Center</text>
+<g><title>+0.7496  [+0.6708, +0.8251]</title>
+<line x1="579.31" y1="687.00" x2="581.69" y2="687.00" stroke="#007264" stroke-width="3"/>
+<line x1="579.31" y1="682.00" x2="579.31" y2="692.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="581.69" y1="682.00" x2="581.69" y2="692.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="580.52" cy="687.00" r="5.8" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="694.0" text-anchor="end" font-size="19" font-weight="500" fill="#007264">+0.7496</text>
+</g>
+<g><title>−0.0197  [−0.0250, −0.0143]</title>
+<line x1="937.15" y1="687.00" x2="938.80" y2="687.00" stroke="#B04322" stroke-width="3"/>
+<line x1="937.15" y1="682.00" x2="937.15" y2="692.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="938.80" y1="682.00" x2="938.80" y2="692.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="937.97" cy="687.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="694.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.0197</text>
+</g>
+<g><title>+4,292  [+2,974, +5,755]</title>
+<line x1="1323.06" y1="687.00" x2="1326.87" y2="687.00" stroke="#B04322" stroke-width="3"/>
+<line x1="1323.06" y1="682.00" x2="1323.06" y2="692.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="1326.87" y1="682.00" x2="1326.87" y2="692.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="1324.87" cy="687.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="694.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">+4,292</text>
+</g>
+<text x="190.0" y="743.0" text-anchor="middle" font-size="19" font-weight="400" fill="#152F48">共同偏移</text>
+<text x="333.0" y="743.0" text-anchor="middle" font-size="19" font-weight="400" fill="#49647A">Center → 完整</text>
+<g><title>+5.4360  [+4.9316, +5.9475]</title>
+<line x1="644.82" y1="736.00" x2="660.44" y2="736.00" stroke="#007264" stroke-width="3"/>
+<line x1="644.82" y1="731.00" x2="644.82" y2="741.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="660.44" y1="731.00" x2="660.44" y2="741.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="652.58" cy="736.00" r="5.8" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="743.0" text-anchor="end" font-size="19" font-weight="500" fill="#007264">+5.4360</text>
+</g>
+<g><title>−0.4723  [−0.5156, −0.4218]</title>
+<line x1="861.72" y1="736.00" x2="876.14" y2="736.00" stroke="#B04322" stroke-width="3"/>
+<line x1="861.72" y1="731.00" x2="861.72" y2="741.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="876.14" y1="731.00" x2="876.14" y2="741.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="868.38" cy="736.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="743.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">−0.4723</text>
+</g>
+<g><title>+50,962  [+36,271, +67,252]</title>
+<line x1="1368.57" y1="736.00" x2="1410.91" y2="736.00" stroke="#B04322" stroke-width="3"/>
+<line x1="1368.57" y1="731.00" x2="1368.57" y2="741.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="1410.91" y1="731.00" x2="1410.91" y2="741.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="1388.65" cy="736.00" r="5.8" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="743.0" text-anchor="end" font-size="19" font-weight="500" fill="#B04322">+50,962</text>
+</g>
+<text x="190.0" y="792.0" text-anchor="middle" font-size="19" font-weight="700" fill="#152F48">读出合计</text>
+<text x="333.0" y="792.0" text-anchor="middle" font-size="19" font-weight="700" fill="#152F48">β0 → 完整</text>
+<g><title>+6.1856  [+5.6175, +6.7544]</title>
+<line x1="655.37" y1="785.00" x2="672.85" y2="785.00" stroke="#007264" stroke-width="3"/>
+<line x1="655.37" y1="780.00" x2="655.37" y2="790.00" stroke="#007264" stroke-width="1.7"/>
+<line x1="672.85" y1="780.00" x2="672.85" y2="790.00" stroke="#007264" stroke-width="1.7"/>
+<circle cx="664.10" cy="785.00" r="6.5" fill="#007264" stroke="white" stroke-width="1.2"/>
+<text x="781.0" y="792.0" text-anchor="end" font-size="19" font-weight="700" fill="#007264">+6.1856</text>
+</g>
+<g><title>−0.4920  [−0.5370, −0.4386]</title>
+<line x1="858.43" y1="785.00" x2="873.57" y2="785.00" stroke="#B04322" stroke-width="3"/>
+<line x1="858.43" y1="780.00" x2="858.43" y2="790.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="873.57" y1="780.00" x2="873.57" y2="790.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="865.35" cy="785.00" r="6.5" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1153.0" y="792.0" text-anchor="end" font-size="19" font-weight="700" fill="#B04322">−0.4920</text>
+</g>
+<g><title>+55,254  [+39,249, +73,003]</title>
+<line x1="1372.64" y1="785.00" x2="1418.77" y2="785.00" stroke="#B04322" stroke-width="3"/>
+<line x1="1372.64" y1="780.00" x2="1372.64" y2="790.00" stroke="#B04322" stroke-width="1.7"/>
+<line x1="1418.77" y1="780.00" x2="1418.77" y2="790.00" stroke="#B04322" stroke-width="1.7"/>
+<circle cx="1394.51" cy="785.00" r="6.5" fill="#B04322" stroke="white" stroke-width="1.2"/>
+<text x="1531.0" y="792.0" text-anchor="end" font-size="19" font-weight="700" fill="#B04322">+55,254</text>
+</g>
+<text x="34.0" y="858.0" text-anchor="start" font-size="19" font-weight="500" fill="#152F48">β0 为 A5 位置直出，Center 从联合分数中去掉整格共同偏移。读出合计 = 相对位置 + 共同偏移，不含与 A2 的训练差异。</text>
+<text x="34.0" y="896.0" text-anchor="start" font-size="19" font-weight="400" fill="#49647A">纯格错误为纯背景误报与纯变化漏检之和。横线为 64 对来源图配对重采样 10,000 次的 95% 区间，区间较窄时由圆点覆盖。</text>
+</g></svg>

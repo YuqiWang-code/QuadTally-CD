@@ -1,35 +1,39 @@
 # Run3-A · 低权重监督与格内修正执行记录
 
-[实验方案](Run3-A_实验方案.md) · [冻结计划](Run3-A_plan.json) · [队列与恢复](../../../train_scripts/v1_quadtally/Run3-A/README.md) · [Run2-B 对照](Run2-B_结果复盘.md)
+[实验方案](Run3-A_实验方案.md) · [冻结计划](Run3-A_plan.json) · [队列与恢复](../../../train_scripts/v1_quadtally/Run3-A/README.md) · [结果复盘](Run3-A_结果复盘.md) · [Run3-B 建议](Run3-B_实验建议.md)
 
-**2026-12-28 23:55:41（北京时间），A2-low 在 RSML-3 物理 GPU 0 启动。** A5-low 串行接续。两组各从配对初值训练 49,500 步，种子 36，LEVIR-CD-256，batch 8。第 9,901 步启用 0.01 额外混合格数量监督。每组 18 次验证，共 99,000 步。
+**2026-12-29，RSML-3 完成两组训练、十四路末步重评和交错测速。** 两组新增训练在物理 GPU 0 完成，评测和测速统一使用物理 GPU 1。四个候选均为 `revise_tradeoff`。时间均为北京时间。
 
-| 项目 | 执行记录 |
-|---|---|
-| 训练与评测版本 | `4398ce180da3c900e97105adc000f58f6d90aff6` |
-| 对照版本 | Run2-A `ad330e3b2d79`、Run2-B `b9c30ed70ab7`，CPU 已载入六份 49,500 步权重 |
-| 设备 | RTX 5090，按物理 GPU 0 的 UUID 绑定，环境 `quadtallycd` |
-| 启动前 | 23:55:40，利用率 96%，已用 5,837 MiB，可用 26,266 MiB，已有两个计算进程 |
-| 进程 | 后台队列 PID 779390，首组 A2-low PID 779574，首步于 23:55:45 写入 |
-| 首次定期断点 | 23:57:13 写入第 500 步，含权重系数 0.01 和 AdamW 状态 |
+## 训练与迁移
 
-## 运行目录与恢复
+| 时间 | 设备 | 执行记录 |
+| --- | --- | --- |
+| 12-28 23:55:40 | GPU 0 | 启动前利用率 96%，已用 5,837 MiB，可用 26,266 MiB，已有两个计算进程 |
+| 12-28 23:55:41 至 12-29 02:55:47 | GPU 0 | A2-low，49,500 步，18 次验证，3 小时 00 分 06 秒 |
+| 12-29 02:55:47 至 06:08:34 | GPU 0 | A5-low，49,500 步，18 次验证，3 小时 12 分 47 秒 |
+| 06:08:34 至 13:10:27 | GPU 0 | 两组训练已写入末步结果，原队列等待空闲窗口，13:10:27 停止等待进程 779390 |
+| 13:13:02 | GPU 1 | 评测队列 47094 载入原训练版本，跳过两个已完成训练组 |
+| 13:13:03 至 13:14:03 | GPU 1 | 间隔 60 秒两次确认卡空闲，首采样可用 32,096 MiB，利用率 0%，无计算进程 |
+| 13:14:03 至 13:16:01 | GPU 1 | 评测进程 55592 完成十四路验证、来源图配对和交错计时，队列耗时 118 秒 |
+| 13:18:43 | GPU 1 | 完成独立的真实 K 排序诊断，结果单列 |
 
-```bash
-cd -P /home/yqwang/projects/QuadTally-CD/releases/4398ce180da3
-bash train_scripts/v1_quadtally/Run3-A/queue.sh --status
-tail -n 4 outputs/v1_quadtally/Run3-A_logs/queue.log
-tail -n 3 outputs/v1_quadtally/Run3-A_logs/Run3-A_A2_LEVIR_seed36_strict.log
-```
+原队列 PID 779390，首组 A2-low PID 779574，首步于 23:55:45 写入。23:57:13 首次保存第 500 步断点，包含额外权重 0.01 和 AdamW 状态。两组共 99,000 步，36 次验证。LEVIR-CD-256、种子 36、batch 8，从配对初值训练。第 9,901 步开始额外监督，第一次干预后验证为 11,000 步。
 
-队列中断后，从上面的原始发布目录按原命令恢复。每 500 步及验证点更新 `last.pth`，恢复要求版本、数据和训练配置一致，包含额外监督权重。
+**设备变更。** 原计划训练与评测均在卡 0。迁移时卡 0 仍有两个计算进程，13:10:26 利用率 99%。只停止本项目已完成训练的等待队列，保留原始权重、训练配置和其他进程。卡 1 通过物理 UUID 绑定，评测期间每 5 秒采样仅见本次评测计算进程。全部路径在卡 1 上重新计时，包括 A0 和 A1。
 
-```bash
-GPU=0 BACKGROUND=1 bash train_scripts/v1_quadtally/Run3-A/queue.sh
-```
+## 发布版本与结果
 
-组目录为 `v1_quadtally/Run3-A_{A2,A5}_LEVIR_seed36_strict/LEVIR-CD-256/`。文本记录位于 `/home/yqwang/outputs/QuadTally-CD/`，检查点位于 `/share_datasets/yqwang/checkpoints/QuadTally-CD/`。
+| 用途 | 版本 | 记录 |
+| --- | --- | --- |
+| 历史训练 | Run2-A `ad330e3b2d79`、Run2-B `b9c30ed70ab7` | 六份末步权重 |
+| 低权重训练 | `4398ce180da3c900e97105adc000f58f6d90aff6` | [A2-low](../../../outputs/v1_quadtally/Run3-A_A2_LEVIR_seed36_strict/LEVIR-CD-256/summary.json) · [A5-low](../../../outputs/v1_quadtally/Run3-A_A5_LEVIR_seed36_strict/LEVIR-CD-256/summary.json) |
+| 配对重评 | `024463f95894b2f89abdd51d712807f305e2526d` | [十四路报告](../../../outputs/v1_quadtally/Run3-A_screen_report.json) |
+| 探索性排序诊断 | `bbb449634355a389e342e5cd7c42613c56ac21a3` | [排序报告](../../../outputs/v1_quadtally/Run3-A_ranking.json) |
 
-## 评测安排
+原始环境为 `quadtallycd`，RTX 5090。各版本目录为 `/home/yqwang/projects/QuadTally-CD/releases/<提交前 12 位>`。训练与评测共享 `/home/yqwang/outputs/QuadTally-CD/` 和 `/share_datasets/yqwang/checkpoints/QuadTally-CD/`。各组相对路径为 `v1_quadtally/Run3-A_{A2,A5}_LEVIR_seed36_strict/LEVIR-CD-256/`。状态和日志分别为 `v1_quadtally/Run3-A_queue_state.json` 和 `v1_quadtally/Run3-A_logs/`。
 
-干预前检查 2,750、5,500、8,250 步。干预后首次验证为 11,000 步。两组训练结束后队列等待卡 0 空闲，重评十四条路径，计算来源图配对区间并交错测速。汇总文件为 `outputs/v1_quadtally/Run3-A_screen_report.json`。主比较固定末步，最佳检查点单列，候选判定见[预设规则](Run3-A_实验方案.md)。
+## 评测口径
+
+跨阶段配对通过。相同架构的 2,750、5,500、8,250 步计数一致，历史路径的末步重评计数和逐来源计数一致。验证集 64 对原图、1,024 对切片，单视图、固定阈值 0.5、第 49,500 步。八个训练组各自的最佳验证点单列。56 项差值按来源图配对重采样 10,000 次，种子 36。速度使用常驻显存的 256×256 输入、batch 1、FP32，每路预热 50 次、交错同步计时 300 次。
+
+排序诊断在正式报告完成后执行。复用六组 A2 和 A5 训练权重，在十二条读出路径上核对混合格总数、正像素数和阈值数量绝对误差。真实 K 仅用于探索性分析。正式判定和训练计划保持冻结，未调用 test。

@@ -8,7 +8,13 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 ## Run3-A 低权重监督与格内定位
 
-**2026-12-28 23:55，RSML-3 物理 GPU 0 启动 A2-low → A5-low 串行训练。** 两组各 49,500 步，从第 9,901 步起将额外混合格数量损失权重设为 0.01。与 Run2 的 0、0.1 同期对照，另对 A5 去掉整格共同偏移，比较格内相对位置修正对纯格与混合格的影响。训练后在卡 0 统一评测十四条路径。
+**2026-12-29，RSML-3 物理卡 0 完成两组训练，卡 1 完成十四路验证与交错测速。** 在 LEVIR-CD-256 第 49,500 步，A2-low 全图 F1 最高（91.9946%），A2-on 混合格 F1 最高（73.6499%）。相对 A1，A2-low 保留了强监督混合格增益的 19.87%，低于预设的 50%。四个低权重候选的两项纯格错误均达标，混合格 F1 均未达标。
+
+同一 A5 权重下，完整读出相对位置直出的混合格 F1 差值随额外权重 0、0.01、0.1 从 −6.5308、−1.9083 变为 +6.1856 个百分点。给定真实数量时，三种读出选择的格内位置相同。下一轮建议冻结 A2-low，单独检验数量判决。
+
+[十四路结果与读出分解](docs/experiments/v1_quadtally/Run3-A_结果复盘.md) · [原始报告](outputs/v1_quadtally/Run3-A_screen_report.json) · [排序诊断](outputs/v1_quadtally/Run3-A_ranking.json) · [Run3-B 实验建议](docs/experiments/v1_quadtally/Run3-B_实验建议.md)
+
+![三种监督强度下的训练与读出效应](docs/experiments/v1_quadtally/Run3-A_读出分解.svg)
 
 [实验方案与判定](docs/experiments/v1_quadtally/Run3-A_实验方案.md) · [执行记录](docs/experiments/v1_quadtally/Run3-A_执行记录.md) · [训练计划](docs/experiments/v1_quadtally/Run3-A_plan.json) · [队列与恢复](train_scripts/v1_quadtally/Run3-A/README.md)
 
@@ -74,12 +80,13 @@ python -m pytest tests -q
 python -m models.complexity
 ```
 
-在 RSML-3 的 Run3-A 原始发布目录检查数据和权重，预览严格配对队列。
+在 RSML-3 的 Run3-A 评测发布目录查询状态。训练版本与评测版本分别固定，详见[队列说明](train_scripts/v1_quadtally/Run3-A/README.md)。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/releases/4398ce180da3
-bash train_scripts/v1_quadtally/Run1/prepare_assets.sh
-DRY_RUN=1 bash train_scripts/v1_quadtally/Run3-A/queue.sh
+cd -P /home/yqwang/projects/QuadTally-CD/releases/024463f95894
+py=/home/yqwang/miniforge3/envs/quadtallycd/bin/python
+rev=4398ce180da3c900e97105adc000f58f6d90aff6
+CUDA_VISIBLE_DEVICES="" "$py" -B -m tools.queue_run --plan docs/experiments/v1_quadtally/Run3-A_plan.json --gpu 1 --screen-from "$rev" --status
 ```
 
 [Run1 启动说明](train_scripts/v1_quadtally/Run1/README.md) 包括单组训练、校准、同召回诊断和评测。首轮按来源图划分 LEVIR 训练集，四组各训练 49,500 步，以相同步数比较并单列验证最佳检查点。

@@ -1,6 +1,6 @@
 # 实验输出
 
-[Run3-A](../docs/experiments/v1_quadtally/Run3-A_执行记录.md) 低权重训练使用 `v1_quadtally/Run3-A_{A2,A5}_LEVIR_seed36_strict/`。队列状态与日志位于同一版本的 `Run3-A_queue_state.json` 与 `Run3-A_logs/`。十四路报告 `Run3-A_screen_report.json` 包含跨阶段计数核对、来源图配对区间和候选判定。
+[Run3-A](../docs/experiments/v1_quadtally/Run3-A_执行记录.md) 低权重训练使用 `v1_quadtally/Run3-A_{A2,A5}_LEVIR_seed36_strict/`。队列状态与日志位于同一版本的 `Run3-A_queue_state.json` 与 `Run3-A_logs/`。[十四路报告](v1_quadtally/Run3-A_screen_report.json)包含卡 0 训练、卡 1 评测版本、跨阶段计数核对、来源图配对区间和候选判定。[真实 K 排序诊断](v1_quadtally/Run3-A_ranking.json)单列十二路混合格统计，详见[Run3-A 复盘](../docs/experiments/v1_quadtally/Run3-A_结果复盘.md)。
 
 `v0_baseline/` 和 `v1_quadtally/` 分别存放全训练集参照与配对实验。每组在 `<版本>/<轮次_组别_数据集_种子_协议>/<数据集>/` 下保存 `config.json`、`complexity.json`、`train_log.csv`、`summary.json`。固定检查点评测与诊断另存 JSON。模型权重位于独立的服务器检查点目录。
 
