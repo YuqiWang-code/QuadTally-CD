@@ -39,6 +39,7 @@ def run4a_steps(model, batch, device):
     snapshot.seek(0)
     state = torch.load(snapshot, map_location="cpu", weights_only=True)
     resumed = build_model(model.variant).to(device)
+    resumed.backbone.recompute_high_res = True
     resumed.load_state_dict(state["model"])
     optimizer = torch.optim.AdamW(resumed.parameters())
     optimizer.load_state_dict(state["optimizer"])
@@ -57,6 +58,7 @@ def run4a(data, pretrained, device):
         configure_seed(36, True)
         model = build_model(variant, pretrained, paired_init=True)
         trunk = getattr(model, "backbone", model)
+        trunk.recompute_high_res = True
         state = trunk.state_dict()
         if variant == "a0":
             reference = state

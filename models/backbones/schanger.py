@@ -6,11 +6,13 @@ Apache-2.0, see LICENSE-SChanger.txt. This implementation exposes the fourth
 decoder stage and supports removing the full-resolution path for QuadTally-CD.
 """
 
+from contextlib import contextmanager, nullcontext
 import math
 
 import torch
 from torch import nn
 from torch.nn import functional as F
+from torch.utils.checkpoint import checkpoint
 
 
 class ConvBN(nn.Module):
@@ -149,10 +151,35 @@ class Head(nn.Module):
         return self.conv(x)
 
 
-def _map_pair(blocks, pair):
+@contextmanager
+def _recompute_batch_stats(block):
+    """Recompute with batch statistics, keeping just the original updates to running buffers."""
+    buffers = []
+    try:
+        for layer in block.modules():
+            if isinstance(layer, nn.BatchNorm2d):
+                buffers.append((layer, layer.running_mean, layer.running_var, layer.num_batches_tracked))
+                layer.running_mean = layer.running_mean.clone()
+                layer.running_var = layer.running_var.clone()
+                layer.num_batches_tracked = layer.num_batches_tracked.clone()
+        yield
+    finally:
+        for layer, mean, var, tracked in buffers:
+            layer.running_mean, layer.running_var, layer.num_batches_tracked = mean, var, tracked
+
+
+def _checkpoint_block(block, x):
+    return checkpoint(block, x, use_reentrant=False, preserve_rng_state=True,
+                      context_fn=lambda: (nullcontext(), _recompute_batch_stats(block)))
+
+
+def _map_pair(blocks, pair, recompute=False):
     # Each date uses its own batch statistics and the same convolution weights.
     for block in blocks:
-        pair = (block(pair[0]), block(pair[1]))
+        if recompute and block.training and torch.is_grad_enabled():
+            pair = (_checkpoint_block(block, pair[0]), _checkpoint_block(block, pair[1]))
+        else:
+            pair = (block(pair[0]), block(pair[1]))
     return pair
 
 
@@ -184,6 +211,7 @@ class SChangerSmall(nn.Module):
         if fusion_channels not in (4, 5) or (full_resolution and fusion_channels != 5):
             raise ValueError("Only a four-stage decoder can use four-channel fusion")
         self.full_resolution = full_resolution
+        self.recompute_high_res = False
         widths = (8, 16, 32, 40, 48, 48)
         self.conv_1 = ConvBN(3, widths[0], 3, eps=1e-5)
         # Preserve checkpoint names for every retained encoder, skip and decoder.
@@ -224,7 +252,7 @@ class SChangerSmall(nn.Module):
         pair = getattr(self, f"Bi{stage}")(skip)
         if coarse is not None:
             pair = tuple(s + _upsample(d, s.shape[-2:]) for s, d in zip(pair, coarse))
-        pair = _map_pair(getattr(self, f"decoder{stage}"), pair)
+        pair = _map_pair(getattr(self, f"decoder{stage}"), pair, self.recompute_high_res and stage >= 4)
         logits = getattr(self, f"head{stage}")(pair)
         return pair, _upsample(logits, image_size)
 
@@ -235,7 +263,7 @@ class SChangerSmall(nn.Module):
         for stage in range(1, 6):
             if stage > 1:
                 pair = tuple(F.max_pool2d(x, 2) for x in pair)
-            pair = _map_pair(getattr(self, f"encoder{stage}"), pair)
+            pair = _map_pair(getattr(self, f"encoder{stage}"), pair, self.recompute_high_res and stage <= 2)
             skips.append(pair)
         maps, coarse = [], None
         for stage in range(1, 5):

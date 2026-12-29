@@ -91,6 +91,8 @@ def train(args):
               "training_pairs": len(training), "validation_pairs": len(validation)}
     if plan["run"] == "Run4-A":
         trunk = getattr(model, "backbone", model)
+        trunk.recompute_high_res = True
+        config["recompute_high_res"] = True
         config["pretrained_scope"] = {
             "source": "IAILD", "layers": "retained single-date SChanger-small layers",
             "encoder_keys": sum(k.startswith(("conv_1.", "encoder")) for k in trunk.state_dict()),

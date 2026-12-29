@@ -68,6 +68,30 @@ def test_context_distinguishes_modulation_from_addition():
     assert torch.equal(fine(h, *scales), mod(h, *scales))
 
 
+@pytest.mark.parametrize("variant", ["a0", "a2_c3d"])
+def test_recompute_matches_update_batchnorm_and_rng(variant):
+    import copy
+    torch.manual_seed(36)
+    reference = build_model(variant).train()
+    recomputed = copy.deepcopy(reference)
+    getattr(recomputed, "backbone", recomputed).recompute_high_res = True
+    a, b = torch.randn(2, 2, 3, 32, 48)
+    y = torch.randint(0, 2, (2, 32, 48)).float()
+
+    def step(model):
+        from models.model import predict
+        optimizer = torch.optim.AdamW(model.parameters(), lr=.0005)
+        torch.manual_seed(73)
+        output = predict(model, a, b)
+        loss = change_loss(output, y, mixed_weight=.01)
+        loss.backward()
+        optimizer.step()
+        return (loss.detach(), torch.get_rng_state(), model.state_dict(),
+                {key: p.grad for key, p in model.named_parameters()})
+
+    torch.testing.assert_close(step(recomputed), step(reference), rtol=0, atol=0)
+
+
 def test_propagation_weights_and_replicated_edges():
     torch.manual_seed(42)
     d = BoundaryPropagation()
