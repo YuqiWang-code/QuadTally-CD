@@ -8,12 +8,12 @@ from torch.nn import functional as F
 from torch.utils.data import SequentialSampler
 
 from models.complexity import complexity
-from models.innovations.run3b import DecisionModel
 from models.metrics import ChangeMetrics
 from models.model import predict
 from tools.benchmark import measure
 from tools.run2a_source_pairs import COUNTS
 from tools.run4a_edits import edit_counts
+from tools.run4a_plan import frozen_sources
 from tools.run4a_scalar import neighbor_sum
 
 
@@ -23,6 +23,35 @@ def trained_paths(chosen):
 
 def _fixed(raw):
     return raw + (.25 * neighbor_sum(raw)).tanh()
+
+
+class MaskPath(torch.nn.Module):
+    """Run one complete single-view path from RGB, without reusing another arm's logits."""
+
+    def __init__(self, model, name):
+        super().__init__()
+        self.model = model
+        self.name = name
+
+    def forward(self, a, b):
+        name = self.name
+        if name == "a0":
+            raw = predict(self.model, a, b)["logits"]
+        else:
+            raw = self.model.position_features(
+                a, b, use_context=name not in ("cd_no_c", "cd_off"),
+                use_detail=name not in ("d_off", "cd_no_d", "cd_off", "d_fixed", "cd_fixed"),
+                use_affinity=not name.endswith("_no_affinity"), uniform=name.endswith("_uniform"),
+            )[0]
+            if name.endswith("_fixed"):
+                raw = _fixed(raw)
+        return raw[:, 0].sigmoid() > .5
+
+
+def mask_paths(models, chosen):
+    sources = {arm: arm for arm in trained_paths(chosen)}
+    sources.update(frozen_sources(chosen))
+    return {name: MaskPath(models[parent], name).eval() for name, parent in sources.items()}
 
 
 def _logits(models, chosen, a, b):
@@ -67,8 +96,7 @@ def evaluate_paths(models, loader, device, chosen):
     """Pool global scores and return sorted source counts for paired resampling."""
     if not isinstance(loader.sampler, SequentialSampler) or loader.drop_last:
         raise ValueError("Run4-A requires all validation tiles in dataset order")
-    for model in models.values():
-        model.eval()
+    paths = mask_paths(models, chosen)
     sources = [name.rsplit("_", 1)[0] for name in loader.dataset.names]
     meters = defaultdict(lambda: defaultdict(ChangeMetrics))
     edits, detail_edits = defaultdict(Counter), defaultdict(Counter)
@@ -80,8 +108,8 @@ def evaluate_paths(models, loader, device, chosen):
         groups = [(source, len(list(group))) for source, group in groupby(sources[offset:offset + len(a)])]
         for name, score in raw.items():
             mask = score[:, 0].sigmoid() > .5
-            if offset == 0 and name in models and name != "a0":
-                fast = DecisionModel(models[name], None, "b0")(a, b)
+            if offset == 0:
+                fast = paths[name](a, b)
                 if not torch.equal(fast, mask):
                     raise ValueError(f"{name} training and timed masks differ")
             start = 0
@@ -111,17 +139,11 @@ def evaluate_paths(models, loader, device, chosen):
 
 
 def timing_paths(models, device, benchmark, chosen):
-    """Interleave seven single-view binary predictions without state enumeration."""
+    """Interleave all nineteen hard-mask paths, including frozen interventions."""
     size = benchmark.get("size", 256)
-
-    def baseline(a, b):
-        return predict(models["a0"], a, b)["logits"][:, 0].sigmoid() > .5
-
     paths = {}
-    for name in trained_paths(chosen):
-        model = models[name].eval()
-        path = model if name == "a0" else DecisionModel(model, None, "b0")
+    for name, path in mask_paths(models, chosen).items():
         stats = {**complexity(path, size), "passes": 1}
-        paths[name] = (stats, baseline if name == "a0" else path)
+        paths[name] = (stats, path)
     settings = {"size": size, **benchmark}
     return dict(zip(paths, measure(list(paths.values()), "single", torch.device(device), **settings)))

@@ -35,7 +35,7 @@ def validate_plan(plan):
         "first_stage": CONTROLS, "variants": CONTROLS + COMBOS, "partition": "full",
         "seeds": [36], "paired_init": True, "deterministic": True, "steps": 49500,
         "batch_size": 8, "training_pairs": 7120, "validation_pairs": 1024,
-        "warmup": 2475, "lr": .0005, "weight_decay": .0002, "gpu": 1,
+        "warmup": 2475, "lr": .0005, "weight_decay": .0002, "gpu": 0,
         "eval_every": 2750, "save_every": 500, "confirmation_seeds": [36, 42, 73],
         "benchmark": {"warmup": 50, "runs": 300},
         "threshold": .5, "fixed_coefficient": .25, "mixed_weight": .01, "mixed_after": 9900,

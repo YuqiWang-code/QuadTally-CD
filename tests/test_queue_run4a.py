@@ -47,13 +47,13 @@ def test_preview_has_one_deferred_slot_and_no_side_effects(staged, capsys):
     save_json(Path(args[1]), {**plan, "approved": False})
     queue_run.main([*args, "--dry-run"])
     preview = capsys.readouterr().out
-    assert "approved=False gpu=1 tasks=7" in preview
+    assert "approved=False gpu=0 tasks=7" in preview
     assert preview.count("models.train") == 6 and "tools.screen_run4a" in preview
     assert "select exactly one after stage 1: a2_c1d, a2_c2d, a2_c3d" in preview
     with pytest.raises(ValueError, match="not approved"):
         queue_run.main(args)
-    with pytest.raises(ValueError, match="physical GPU 1"):
-        queue_run.main([*args, "--gpu", "0", "--status"])
+    with pytest.raises(ValueError, match="physical GPU 0"):
+        queue_run.main([*args, "--gpu", "1", "--status"])
     assert not root.parent.exists()
 
 
@@ -73,7 +73,7 @@ def test_combination_recovery_and_screen_only_restart(staged, monkeypatch, capsy
         return json.loads(selection.read_text())["combo"]
 
     def launch(cmd, *, env, **kwargs):
-        assert env["CUDA_VISIBLE_DEVICES"] == "card-1"
+        assert env["CUDA_VISIBLE_DEVICES"] == "card-0"
         if cmd[2] == "models.train":
             arm = cmd[cmd.index("--variant") + 1]
             assert cmd[cmd.index("--resume") + 1] == "auto"
@@ -136,3 +136,28 @@ def test_early_failure_and_lock_conflict_block_combination(staged, monkeypatch):
     saved = json.loads((root / "Run4-A_queue_state.json").read_text())
     assert saved["status"] == "failed" and saved["task"] == "selection"
     assert calls == ["Run4-A_A2_D_LEVIR_seed36_strict"] * 2
+
+
+def test_shared_memory_pressure_requeues_only_cuda_oom(staged, monkeypatch):
+    plan, args, root, _ = staged
+    samples = iter([8192, 6000, 9000])
+    pauses, launched = [], []
+
+    def usage(gpu):
+        assert gpu == 0
+        return dict(gpu_uuid="card-0", free_mib=next(samples), utilization_pct=100, compute_processes=2)
+
+    def launch(cmd, *, stdout, **kwargs):
+        launched.append(cmd)
+        if len(launched) == 1:
+            print("torch.OutOfMemoryError: CUDA out of memory.", file=stdout)
+            return SimpleNamespace(returncode=1)
+        raise InterruptedError
+
+    monkeypatch.setattr(queue_run, "gpu_usage", usage)
+    monkeypatch.setattr(queue_run.time, "sleep", pauses.append)
+    monkeypatch.setattr(queue_run.subprocess, "run", launch)
+    with pytest.raises(InterruptedError):
+        queue_run.main([*args, "--poll-seconds", "15"])
+    assert pauses == [15, 15] and len(launched) == 2 and launched[0] == launched[1]
+    assert "cuda_oom" in (root / "Run4-A_logs/queue.log").read_text()

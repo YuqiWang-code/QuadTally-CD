@@ -1,7 +1,7 @@
 {
   "version": "v2_quadtally",
   "run": "Run4-A",
-  "approved": false,
+  "approved": true,
   "first_stage": ["a0", "a2", "a2_c1", "a2_c2", "a2_c3", "a2_d"],
   "variants": ["a0", "a2", "a2_c1", "a2_c2", "a2_c3", "a2_d", "a2_c1d", "a2_c2d", "a2_c3d"],
   "selection": {"metric": "last_val.f1", "tie_order": ["a2_c1", "a2_c2", "a2_c3"], "combos": 1},
@@ -20,7 +20,7 @@
   "mixed_after": 9900,
   "mixed_weight": 0.01,
   "threshold": 0.5,
-  "gpu": 1,
+  "gpu": 0,
   "train_min_free_mib": 8192,
   "min_free_mib": 4096,
   "pretrained": "schanger_small_pretrain.pth",

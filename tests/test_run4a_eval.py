@@ -81,7 +81,7 @@ def test_source_pairing_and_matched_detail_interventions(paired):
 def test_timing_skips_count_readout_and_diagnostics(paired):
     models, _, device, chosen = paired
     timing = timing_paths(models, device, {"size": 2, "warmup": 1, "runs": 2}, chosen)
-    assert set(timing) == set(models)
+    assert len(timing) == 19 and set(models) <= set(timing)
     assert all(model.forwards == 0 for key, model in models.items() if key != "a0")
     for m in timing.values():
         assert m["passes"] == 1 and m["parameters"] == 1 and m["schedule"] == "interleaved"

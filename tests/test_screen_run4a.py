@@ -118,7 +118,7 @@ def test_seven_short_runs_resume_locked_combo_and_replay(tmp_path, monkeypatch):
     assert report["pairing"]["passed"] and len(report["metrics"]) == 19
     assert report["frozen_parameters"]["cd_off"] == summary["parameters"]
     assert report["costs"]["cd_off"]["active_parameters"] < summary["parameters"]
-    assert report["training"][combo] == summary and len(report["timing"]) == 7
+    assert report["training"][combo] == summary and set(report["timing"]) == set(report["metrics"])
     assert report["history"]["scope"] == "descriptive_only" and len(report["history"]["deltas"]) == 12
     assert "interaction" in report["source_pairs"]["contrasts"]
     primary = report["source_pairs"]["contrasts"][combo + "_minus_a2"]["f1_pp"]

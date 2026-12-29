@@ -16,7 +16,7 @@ from tools import run4a_plan
 
 SCREENS = {"Run2-A": (1, "tools.screen_run2a"), "Run2-B": (0, "tools.screen_run2b"),
            "Run3-A": (0, "tools.screen_run3a"), "Run3-C": (1, "tools.screen_run3c"),
-           "Run4-A": (1, "tools.screen_run4a")}
+           "Run4-A": (0, "tools.screen_run4a")}
 
 
 def now():
@@ -189,12 +189,24 @@ class Queue:
             print(line, file=stream)
 
     def launch(self, task, cmd):
-        with (self.logs / f"{task}.log").open("a", encoding="utf-8") as log:
-            visible = self.context.get("gpu_uuid", str(self.gpu))
-            print(now(), f"CUDA_VISIBLE_DEVICES={visible}", shlex.join(cmd), file=log, flush=True)
-            result = subprocess.run(cmd, env={**os.environ, "CUDA_VISIBLE_DEVICES": visible},
-                                    stdout=log, stderr=subprocess.STDOUT, pass_fds=self.lock_fds)
-            return result.returncode
+        path = self.logs / f"{task}.log"
+        while True:
+            with path.open("a", encoding="utf-8") as log:
+                visible = self.context.get("gpu_uuid", str(self.gpu))
+                print(now(), f"CUDA_VISIBLE_DEVICES={visible}", shlex.join(cmd), file=log, flush=True)
+                start = log.tell()
+                result = subprocess.run(cmd, env={**os.environ, "CUDA_VISIBLE_DEVICES": visible},
+                                        stdout=log, stderr=subprocess.STDOUT, pass_fds=self.lock_fds)
+            if not result.returncode or self.plan["run"] != "Run4-A":
+                return result.returncode
+            # A co-tenant can grow after the free-memory sample. Only requeue a CUDA allocation failure.
+            with path.open("rb") as log:
+                log.seek(max(start, path.stat().st_size - 8192))
+                if b"CUDA out of memory" not in log.read():
+                    return result.returncode
+            self.record("waiting", task, reason="cuda_oom")
+            time.sleep(self.args.poll_seconds)
+            self.record("running", task, start="requeued", **self.prepare_gpu(task))
 
     def prepare_gpu(self, task):
         """Run3-C and Run4-A allow shared-card validation."""
