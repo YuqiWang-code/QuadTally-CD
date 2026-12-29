@@ -1,0 +1,129 @@
+{
+  "scope": "frozen_parent_scalar_control",
+  "code_commit": "559311ad6d7dd5ca61bf873dfafbf0e5f492e296",
+  "parent": "v1_quadtally/Run3-A_A2_LEVIR_seed36_strict/LEVIR-CD-256/last.pth",
+  "dev_pairs": 720,
+  "val_pairs": 1024,
+  "batch": 8,
+  "threshold": 0.5,
+  "dev_f1": {
+    "0.0": 0.9062143903073211,
+    "0.015625": 0.9062186592851312,
+    "-0.015625": 0.9062005920965601,
+    "0.03125": 0.9062197562825389,
+    "-0.03125": 0.9061952190780725,
+    "0.0625": 0.9062197409914405,
+    "-0.0625": 0.9061832682080079,
+    "0.125": 0.9062405826876807,
+    "-0.125": 0.9061622212831539,
+    "0.25": 0.9062712133965872,
+    "-0.25": 0.9061287275166702,
+    "0.5": 0.9062566720975876,
+    "-0.5": 0.9060751942846161,
+    "1.0": 0.9052466142020498,
+    "-1.0": 0.9059534737865016
+  },
+  "chosen": 0.25,
+  "validation": {
+    "P": {
+      "recall": 0.9204802241832098,
+      "precision": 0.9194120317498599,
+      "oa": 0.9932770431041718,
+      "f1": 0.9199458178844986,
+      "iou": 0.8517589516505564,
+      "kappa": 0.916437005438233,
+      "tp": 2592319,
+      "fp": 227221,
+      "fn": 223949,
+      "tn": 64065375,
+      "mixed_f1": 0.6607624325072523,
+      "mixed_tp": 142018,
+      "mixed_fp": 71623,
+      "mixed_fn": 74202,
+      "pure_bg_fp": 155598,
+      "pure_change_fn": 149747
+    },
+    "fixed": {
+      "recall": 0.9201698844002062,
+      "precision": 0.9199108574503712,
+      "oa": 0.9932879358530045,
+      "f1": 0.9200403526937624,
+      "iou": 0.8519210462989384,
+      "kappa": 0.9165372917144671,
+      "tp": 2591445,
+      "fp": 225616,
+      "fn": 224823,
+      "tn": 64066980,
+      "mixed_f1": 0.6587030875760711,
+      "mixed_tp": 141359,
+      "mixed_fp": 71625,
+      "mixed_fn": 74861,
+      "pure_bg_fp": 153991,
+      "pure_change_fn": 149962,
+      "corrected_add": 1970,
+      "broken_add": 2155,
+      "corrected_remove": 3760,
+      "broken_remove": 2844,
+      "whole_to_correct_cells": 0,
+      "correct_to_whole_cells": 1,
+      "whole_errors": 185972,
+      "partial_errors": 117981,
+      "pure_band_1_2_errors": 194442,
+      "mixed_errors": 146486,
+      "corrected": 5730,
+      "broken": 4999,
+      "rank_at_u_swaps": 58,
+      "rank_at_u_gained_tp": 27,
+      "rank_at_u_lost_tp": 24,
+      "rank_at_u_net_tp": 3,
+      "rank_at_z_swaps": 45,
+      "rank_at_z_gained_tp": 29,
+      "rank_at_z_lost_tp": 25,
+      "rank_at_z_net_tp": 4
+    }
+  },
+  "contrasts": {
+    "fixed_minus_P": {
+      "f1_pp": {
+        "delta": 0.009453480926396196,
+        "percentile_95": [
+          0.004115332047162923,
+          0.01499706880084126
+        ]
+      },
+      "mixed_f1_pp": {
+        "delta": -0.20593449311813572,
+        "percentile_95": [
+          -0.2459432529689895,
+          -0.16644825131476895
+        ]
+      },
+      "pure_bg_fp": {
+        "delta": -1607,
+        "percentile_95": [
+          -2076.0,
+          -1182.9750000000004
+        ]
+      },
+      "pure_change_fn": {
+        "delta": 215,
+        "percentile_95": [
+          -26.024999999999977,
+          454.0
+        ]
+      },
+      "net_corrected": {
+        "delta": 731,
+        "percentile_95": [
+          412.975,
+          1072.0
+        ]
+      }
+    }
+  },
+  "bootstrap": {
+    "seed": 36,
+    "sources": 64,
+    "draws": 10000
+  }
+}

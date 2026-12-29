@@ -5,7 +5,10 @@
 | 命令 | 用途 |
 |---|---|
 | `python -B -m tools.run4a_design` | 从 Run3-C 验证计数复算整格判反、纯格部分错与增减选代价，在 CPU 合成输入上核算 Run4-A 两条候选分支的参数和卷积 MAC |
-| `python -B -m tools.run4a_cost` | 比较 A0、P、CD 的单视图硬掩码路径，估算浮点运算，分列比较和张量重排规模 |
+| `python -B -m tools.run4a_cost` | 比较 A0、P、各单支与组合的单视图硬掩码路径，估算浮点运算，分列比较和张量重排规模 |
+| [run4a_probe.py](run4a_probe.py) | 冻结 Run3-A 末步，分别用 `--study probe` 和 `--study geometry` 对照整格语义与跨格细节。[来源划分与命令](../docs/experiments/v2_quadtally/Run4-A_冻结分支对照.md) |
+| [run4a_scalar.py](run4a_scalar.py) | 用开发集锁定一个固定的邻域系数，与逐像素学习系数对照 |
+| [run4a_edits.py](run4a_edits.py) · [run4a_stats.py](run4a_stats.py) | 统计纠错与误改，固定预测数重放格内排序，按原图配对重采样 |
 | [run4a_audit.py](run4a_audit.py) | 核实预训练来源、初始梯度和四库训练标签，复算 A2-low 冻结验证的可修正范围。[命令与口径](../docs/experiments/v2_quadtally/Run4-A_结构审核与改进建议.md) |
 | `python tools/server_sync.py check` | 查看 RSML-3 主机、项目路径和输出链接 |
 | `python tools/server_sync.py upload` | 按 Git 提交发布到独立目录，更新 current 与版本标记 |

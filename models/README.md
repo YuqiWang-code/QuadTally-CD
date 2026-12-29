@@ -34,7 +34,9 @@
 
 ## Run4-A 候选分支
 
-[CellContext](innovations/run4a.py) 接收第 4、5 级双时相编码特征与格网尺寸，返回每格 1 个偏移。[BoundaryDetail](innovations/run4a.py) 使用浅层绝对差 e、四位置头特征 h 和原始四位置分数 u，返回每格 4 个均值为零的修正量。组合式为 `z = u + g + Δ`。两支可用 `python -B -m tools.run4a_design` 在 CPU 独立探查。现阶段为[结构原型](../docs/experiments/v2_quadtally/研究路线与结构设计.md)，训练入口仍使用已登记的历史结构。
+[CellContext](innovations/run4a.py) 接收第 4、5 级双时相编码特征与格网尺寸，返回每格 1 个偏移。反馈版本另用原始四位置分数 u。[BoundaryDetail](innovations/run4a.py) 使用浅层绝对差 e、四位置头特征 h 与 u，返回每格 4 个修正量。默认版本乘局部概率极差并去除格内均值。方向对照按 8 个邻居与中心的概率差聚合，Di 在同一像素的 8 个方向共享一个系数，Dn 分方向预测。两支都以原始分数为输入，组合式为 `z = u + g + Δ`。
+
+[冻结分支对照](../docs/experiments/v2_quadtally/Run4-A_冻结分支对照.md)单独拟合分支，用 `python -B -m tools.run4a_cost` 核算整网开销。全网训练入口仍按原有模型登记表执行。
 
 ## 配对与断点
 
