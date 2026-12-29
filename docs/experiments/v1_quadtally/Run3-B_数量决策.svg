@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1570 826" width="1570" height="826" role="img" aria-labelledby="title description">
+<title id="title">Run3-B · 两种数量决策相对 B0 的变化</title>
+<desc id="description">B1 的混合格 F1 提升 2.2343 个百分点，纯格多错 16,322 个像素。B2 的纯背景误报减少 23,124 个，混合格 F1 下降 5.3603 个百分点。全图 F1 分别降低 0.1135、0.2015 个百分点。B3 在开发集锁定 B0。</desc>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1570" height="826" rx="0" fill="#F2F6F9"/>
+<rect x="20" y="112" width="1530" height="585" rx="10" fill="#FFF"/>
+<text x="34" y="45" text-anchor="start" font-size="31" fill="#152F48" font-weight="700">B1 改善混合格，B2 减少背景误报，两者全图 F1 均下降</text>
+<text x="34" y="85" text-anchor="start" font-size="20" fill="#49647A" font-weight="400">Run3-B   /   LEVIR-CD-256 验证集   /   冻结 A2-low 第 49,500 步权重   /   种子 36   /   差值均相对 B0</text>
+<circle cx="1220" cy="64" r="8" fill="#007264" stroke="#FFF" stroke-width="1.3"/>
+<text x="1237" y="71" text-anchor="start" font-size="20" fill="#007264" font-weight="600">指标改善</text>
+<circle cx="1380" cy="64" r="8" fill="#B04322" stroke="#FFF" stroke-width="1.3"/>
+<text x="1397" y="71" text-anchor="start" font-size="20" fill="#B04322" font-weight="600">指标变差</text>
+<rect x="35" y="125" width="1500" height="59" rx="6" fill="#EDF3F8"/>
+<text x="52" y="162" text-anchor="start" font-size="22" fill="#152F48" font-weight="700">数量决策</text>
+<text x="296" y="162" text-anchor="start" font-size="23" fill="#152F48" font-weight="700">B1    原始数量分布的下中位数</text>
+<text x="946" y="162" text-anchor="start" font-size="23" fill="#152F48" font-weight="700">B2    独立数量头的下中位数</text>
+<text x="51" y="233" text-anchor="start" font-size="22" fill="#152F48" font-weight="600">混合格 F1</text>
+<text x="51" y="261" text-anchor="start" font-size="18" fill="#49647A" font-weight="400">百分点</text>
+<text x="51" y="326" text-anchor="start" font-size="22" fill="#152F48" font-weight="600">全图 F1</text>
+<text x="51" y="354" text-anchor="start" font-size="18" fill="#49647A" font-weight="400">百分点</text>
+<line x1="44" y1="284" x2="1526" y2="284" stroke="#D8E3EB" stroke-width="1"/>
+<line x1="44" y1="381" x2="1526" y2="381" stroke="#8EA5B9" stroke-width="1.25"/>
+<text x="51" y="419" text-anchor="start" font-size="21" fill="#152F48" font-weight="600">错误变化  ·  像素</text>
+<rect x="35" y="609" width="1500" height="65" rx="6" fill="#EDF3F8"/>
+<text x="51" y="467" text-anchor="start" font-size="21" fill="#152F48" font-weight="400">混合格错误</text>
+<text x="51" y="527" text-anchor="start" font-size="21" fill="#152F48" font-weight="400">纯背景误报</text>
+<text x="51" y="587" text-anchor="start" font-size="21" fill="#152F48" font-weight="400">纯变化漏检</text>
+<text x="51" y="649" text-anchor="start" font-size="21" fill="#152F48" font-weight="700">全图净错误</text>
+<line x1="900" y1="194" x2="900" y2="682" stroke="#D8E3EB" stroke-width="1.5"/>
+<line x1="293" y1="243" x2="638" y2="243" stroke="#D8E3EB" stroke-width="2"/>
+<line x1="293" y1="229" x2="293" y2="266" stroke="#D8E3EB" stroke-width="1"/>
+<text x="293" y="222" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−6</text>
+<line x1="408" y1="229" x2="408" y2="266" stroke="#D8E3EB" stroke-width="1"/>
+<text x="408" y="222" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−3</text>
+<line x1="523" y1="229" x2="523" y2="266" stroke="#8EA5B9" stroke-width="1.8"/>
+<text x="523" y="222" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">0</text>
+<line x1="638" y1="229" x2="638" y2="266" stroke="#D8E3EB" stroke-width="1"/>
+<text x="638" y="222" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">+3</text>
+<line x1="602.74" y1="243" x2="615.02" y2="243" stroke="#007264" stroke-width="4"/>
+<line x1="602.74" y1="235" x2="602.74" y2="251" stroke="#007264" stroke-width="2.4"/>
+<line x1="615.02" y1="235" x2="615.02" y2="251" stroke="#007264" stroke-width="2.4"/>
+<circle cx="608.65" cy="243" r="7" fill="#007264" stroke="#FFF" stroke-width="1.3"/>
+<text x="879" y="239" text-anchor="end" font-size="23" fill="#007264" font-weight="700">+2.2343</text>
+<text x="879" y="266" text-anchor="end" font-size="18" fill="#49647A" font-weight="400">[+2.0802, +2.4005]</text>
+<line x1="293" y1="336" x2="638" y2="336" stroke="#D8E3EB" stroke-width="2"/>
+<line x1="293" y1="322" x2="293" y2="359" stroke="#D8E3EB" stroke-width="1"/>
+<text x="293" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−0.3</text>
+<line x1="379.25" y1="322" x2="379.25" y2="359" stroke="#D8E3EB" stroke-width="1"/>
+<text x="379.25" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−0.2</text>
+<line x1="465.5" y1="322" x2="465.5" y2="359" stroke="#D8E3EB" stroke-width="1"/>
+<text x="465.5" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−0.1</text>
+<line x1="551.75" y1="322" x2="551.75" y2="359" stroke="#8EA5B9" stroke-width="1.8"/>
+<text x="551.75" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">0</text>
+<line x1="638" y1="322" x2="638" y2="359" stroke="#D8E3EB" stroke-width="1"/>
+<text x="638" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">+0.1</text>
+<line x1="440.28" y1="336" x2="468.4" y2="336" stroke="#B04322" stroke-width="4"/>
+<line x1="440.28" y1="328" x2="440.28" y2="344" stroke="#B04322" stroke-width="2.4"/>
+<line x1="468.4" y1="328" x2="468.4" y2="344" stroke="#B04322" stroke-width="2.4"/>
+<circle cx="453.89" cy="336" r="7" fill="#B04322" stroke="#FFF" stroke-width="1.3"/>
+<text x="879" y="332" text-anchor="end" font-size="23" fill="#B04322" font-weight="700">−0.1135</text>
+<text x="879" y="359" text-anchor="end" font-size="18" fill="#49647A" font-weight="400">[−0.1292, −0.0966]</text>
+<line x1="293" y1="432" x2="293" y2="665" stroke="#D8E3EB" stroke-width="1"/>
+<text x="293" y="419" text-anchor="middle" font-size="17" fill="#49647A" font-weight="400">−25,000</text>
+<line x1="493" y1="432" x2="493" y2="665" stroke="#8EA5B9" stroke-width="1.7"/>
+<text x="493" y="419" text-anchor="middle" font-size="17" fill="#49647A" font-weight="400">0</text>
+<line x1="693" y1="432" x2="693" y2="665" stroke="#D8E3EB" stroke-width="1"/>
+<text x="693" y="419" text-anchor="middle" font-size="17" fill="#49647A" font-weight="400">+25,000</text>
+<rect x="415.47" y="449" width="77.528" height="22" rx="2" fill="#007264"/>
+<text x="879" y="468" text-anchor="end" font-size="23" fill="#007264" font-weight="500">−9,691</text>
+<rect x="493" y="509" width="78.048" height="22" rx="2" fill="#B04322"/>
+<text x="879" y="528" text-anchor="end" font-size="23" fill="#B04322" font-weight="500">+9,756</text>
+<rect x="493" y="569" width="52.528" height="22" rx="2" fill="#B04322"/>
+<text x="879" y="588" text-anchor="end" font-size="23" fill="#B04322" font-weight="500">+6,566</text>
+<rect x="493" y="631" width="53.048" height="22" rx="2" fill="#B04322"/>
+<text x="879" y="650" text-anchor="end" font-size="23" fill="#B04322" font-weight="700">+6,631</text>
+<line x1="943" y1="243" x2="1288" y2="243" stroke="#D8E3EB" stroke-width="2"/>
+<line x1="943" y1="229" x2="943" y2="266" stroke="#D8E3EB" stroke-width="1"/>
+<text x="943" y="222" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−6</text>
+<line x1="1058" y1="229" x2="1058" y2="266" stroke="#D8E3EB" stroke-width="1"/>
+<text x="1058" y="222" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−3</text>
+<line x1="1173" y1="229" x2="1173" y2="266" stroke="#8EA5B9" stroke-width="1.8"/>
+<text x="1173" y="222" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">0</text>
+<line x1="1288" y1="229" x2="1288" y2="266" stroke="#D8E3EB" stroke-width="1"/>
+<text x="1288" y="222" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">+3</text>
+<line x1="943.65" y1="243" x2="991.61" y2="243" stroke="#B04322" stroke-width="4"/>
+<line x1="943.65" y1="235" x2="943.65" y2="251" stroke="#B04322" stroke-width="2.4"/>
+<line x1="991.61" y1="235" x2="991.61" y2="251" stroke="#B04322" stroke-width="2.4"/>
+<circle cx="967.52" cy="243" r="7" fill="#B04322" stroke="#FFF" stroke-width="1.3"/>
+<text x="1510" y="239" text-anchor="end" font-size="23" fill="#B04322" font-weight="700">−5.3603</text>
+<text x="1510" y="266" text-anchor="end" font-size="18" fill="#49647A" font-weight="400">[−5.9830, −4.7320]</text>
+<line x1="943" y1="336" x2="1288" y2="336" stroke="#D8E3EB" stroke-width="2"/>
+<line x1="943" y1="322" x2="943" y2="359" stroke="#D8E3EB" stroke-width="1"/>
+<text x="943" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−0.3</text>
+<line x1="1029.25" y1="322" x2="1029.25" y2="359" stroke="#D8E3EB" stroke-width="1"/>
+<text x="1029.25" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−0.2</text>
+<line x1="1115.5" y1="322" x2="1115.5" y2="359" stroke="#D8E3EB" stroke-width="1"/>
+<text x="1115.5" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">−0.1</text>
+<line x1="1201.75" y1="322" x2="1201.75" y2="359" stroke="#8EA5B9" stroke-width="1.8"/>
+<text x="1201.75" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">0</text>
+<line x1="1288" y1="322" x2="1288" y2="359" stroke="#D8E3EB" stroke-width="1"/>
+<text x="1288" y="315" text-anchor="middle" font-size="16" fill="#49647A" font-weight="400">+0.1</text>
+<line x1="946.93" y1="336" x2="1099.96" y2="336" stroke="#B04322" stroke-width="4"/>
+<line x1="946.93" y1="328" x2="946.93" y2="344" stroke="#B04322" stroke-width="2.4"/>
+<line x1="1099.96" y1="328" x2="1099.96" y2="344" stroke="#B04322" stroke-width="2.4"/>
+<circle cx="1027.93" cy="336" r="7" fill="#B04322" stroke="#FFF" stroke-width="1.3"/>
+<text x="1510" y="332" text-anchor="end" font-size="23" fill="#B04322" font-weight="700">−0.2015</text>
+<text x="1510" y="359" text-anchor="end" font-size="18" fill="#49647A" font-weight="400">[−0.2954, −0.1180]</text>
+<line x1="943" y1="432" x2="943" y2="665" stroke="#D8E3EB" stroke-width="1"/>
+<text x="943" y="419" text-anchor="middle" font-size="17" fill="#49647A" font-weight="400">−25,000</text>
+<line x1="1143" y1="432" x2="1143" y2="665" stroke="#8EA5B9" stroke-width="1.7"/>
+<text x="1143" y="419" text-anchor="middle" font-size="17" fill="#49647A" font-weight="400">0</text>
+<line x1="1343" y1="432" x2="1343" y2="665" stroke="#D8E3EB" stroke-width="1"/>
+<text x="1343" y="419" text-anchor="middle" font-size="17" fill="#49647A" font-weight="400">+25,000</text>
+<rect x="1143" y="449" width="132.68800000000002" height="22" rx="2" fill="#B04322"/>
+<text x="1510" y="468" text-anchor="end" font-size="23" fill="#B04322" font-weight="500">+16,586</text>
+<rect x="958.01" y="509" width="184.992" height="22" rx="2" fill="#007264"/>
+<text x="1510" y="528" text-anchor="end" font-size="23" fill="#007264" font-weight="500">−23,124</text>
+<rect x="1143" y="569" width="108.304" height="22" rx="2" fill="#B04322"/>
+<text x="1510" y="588" text-anchor="end" font-size="23" fill="#B04322" font-weight="500">+13,538</text>
+<rect x="1143" y="631" width="56" height="22" rx="2" fill="#B04322"/>
+<text x="1510" y="650" text-anchor="end" font-size="23" fill="#B04322" font-weight="700">+7,000</text>
+<text x="34" y="736" text-anchor="start" font-size="21" fill="#152F48" font-weight="600">B3 在开发集未找到同时满足三项区域目标的规则，按计划保留 B0。两者在验证集的预测完全相同。</text>
+<text x="34" y="775" text-anchor="start" font-size="19" fill="#49647A" font-weight="400">B0 按原始位置概率大于 0.5 判定，全图 F1 为 91.9946%，混合格 F1 为 66.0762%。</text>
+<text x="34" y="807" text-anchor="start" font-size="19" fill="#49647A" font-weight="400">圆点为 F1 差值，横线和方括号为 64 对来源图配对重采样 10,000 次得到的 95% 区间。全图净错误为三类区域的错误变化之和。</text>
+</g>
+</svg>

@@ -6,11 +6,19 @@ QuadTally-CD 在每个 2×2 格内同时预测变化像素的数量与位置。�
 
 [最新进展](docs/最新进展.md) · [13 份调研](docs/调研/README.md) · [Run1 设计与执行](docs/experiments/v1_quadtally/Run1_设计与执行记录.md) · [服务器与数据](docs/QuadTally-CD_服务器环境与数据说明.md) · [实验指标](docs/experiment_metrics.xlsx)
 
+## Run3-B 冻结 A2-low 的四路数量决策
+
+**2026-12-29，RSML-3 物理卡 1 完成四路数量决策和五条历史对照。** 在 LEVIR-CD-256 验证集上，B1 使用已有数量分布的下中位数，将混合格 F1 从 66.0762% 提高到 68.3106%，全图 F1 从 91.9946% 降到 91.8811%。B2 的独立数量头减少了 23,124 个纯背景误报，但增加了 13,538 个纯变化漏检。B3 在 dev 锁定为 B0，判定为 `revise_tradeoff`。
+
+[九路指标与机制复盘](docs/experiments/v1_quadtally/Run3-B_结果复盘.md) · [冻结方案](docs/experiments/v1_quadtally/Run3-B_实验方案.md) · [执行记录](docs/experiments/v1_quadtally/Run3-B_执行记录.md) · [原始报告](outputs/v1_quadtally/Run3-B_screen_report.json) · [运行入口](train_scripts/v1_quadtally/Run3-B/README.md)
+
+![四路数量决策的分区表现](docs/experiments/v1_quadtally/Run3-B_数量决策.svg)
+
 ## Run3-A 低权重监督与格内定位
 
 **2026-12-29，RSML-3 物理卡 0 完成两组训练，卡 1 完成十四路验证与交错测速。** 在 LEVIR-CD-256 第 49,500 步，A2-low 全图 F1 最高（91.9946%），A2-on 混合格 F1 最高（73.6499%）。相对 A1，A2-low 保留了强监督混合格增益的 19.87%，低于预设的 50%。四个低权重候选的两项纯格错误均达标，混合格 F1 均未达标。
 
-同一 A5 权重下，完整读出相对位置直出的混合格 F1 差值随额外权重 0、0.01、0.1 从 −6.5308、−1.9083 变为 +6.1856 个百分点。给定真实数量时，三种读出选择的格内位置相同。下一轮建议冻结 A2-low，单独检验数量判决。
+同一 A5 权重下，完整读出相对位置直出的混合格 F1 差值随额外权重 0、0.01、0.1 从 −6.5308、−1.9083 变为 +6.1856 个百分点。给定真实数量时，三种读出选择的格内位置相同。
 
 [十四路结果与读出分解](docs/experiments/v1_quadtally/Run3-A_结果复盘.md) · [原始报告](outputs/v1_quadtally/Run3-A_screen_report.json) · [排序诊断](outputs/v1_quadtally/Run3-A_ranking.json) · [Run3-B 实验建议](docs/experiments/v1_quadtally/Run3-B_实验建议.md)
 
@@ -80,13 +88,11 @@ python -m pytest tests -q
 python -m models.complexity
 ```
 
-在 RSML-3 的 Run3-A 评测发布目录查询状态。训练版本与评测版本分别固定，详见[队列说明](train_scripts/v1_quadtally/Run3-A/README.md)。
+在 RSML-3 的 Run3-B 原始发布目录查询冻结评测状态，详见[运行说明](train_scripts/v1_quadtally/Run3-B/README.md)。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/releases/024463f95894
-py=/home/yqwang/miniforge3/envs/quadtallycd/bin/python
-rev=4398ce180da3c900e97105adc000f58f6d90aff6
-CUDA_VISIBLE_DEVICES="" "$py" -B -m tools.queue_run --plan docs/experiments/v1_quadtally/Run3-A_plan.json --gpu 1 --screen-from "$rev" --status
+cd -P /home/yqwang/projects/QuadTally-CD/releases/80983271686f
+bash train_scripts/v1_quadtally/Run3-B/screen.sh --status
 ```
 
 [Run1 启动说明](train_scripts/v1_quadtally/Run1/README.md) 包括单组训练、校准、同召回诊断和评测。首轮按来源图划分 LEVIR 训练集，四组各训练 49,500 步，以相同步数比较并单列验证最佳检查点。
