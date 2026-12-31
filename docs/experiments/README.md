@@ -54,4 +54,4 @@ Run2-A 在第 0 步、每 500 步、每次验证和末步更新 `last.pth`，保
 
 Run1 原始版本按验证间隔保存模型与配置，缺少精确续训所需的优化器和采样状态。保留该轮固定预算与原始验证口径。配对 H 诊断与候选冻结使用[评测入口](../../tools/README.md)。
 
-[Run4-A 执行记录](v2_quadtally/Run4-A_执行记录.md) · [复盘与补充诊断](v2_quadtally/Run4-A_复盘与补充诊断.md) · [Run4-B0 复验方案](v2_quadtally/Run4-B0_实验方案.md) · [队列](../../train_scripts/v2_quadtally/Run4-B0/README.md)
+[Run4-A 执行记录](v2_quadtally/Run4-A_执行记录.md) · [复盘与补充诊断](v2_quadtally/Run4-A_复盘与补充诊断.md) · [Run4-B0 复验方案](v2_quadtally/Run4-B0_实验方案.md) · [队列](../../train_scripts/v2_quadtally/Run4-B0/README.md) · [Run4-B0 执行记录](v2_quadtally/Run4-B0_执行记录.md)

@@ -29,7 +29,7 @@ QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素�
 
 ## Run4-B0 · 跨种子复验
 
-RSML-3 物理 GPU 0 按种子 42、73 依次训练 A0、P、C3、D、C3+D，各 49,500 步。固定 Run4-A 的选组，独立复验与种子 36 的三种子配对结果分表。原生末步 F1 决定是否进入结构筛选。
+[2026-12-31 20:32 启动](docs/experiments/v2_quadtally/Run4-B0_执行记录.md)。RSML-3 物理 GPU 0 按种子 42、73 依次训练 A0、P、C3、D、C3+D，各 49,500 步。固定 Run4-A 的选组，独立复验与种子 36 的三种子配对结果分表。原生末步 F1 决定是否进入结构筛选。
 
 [实验方案](docs/experiments/v2_quadtally/Run4-B0_实验方案.md) · [队列](train_scripts/v2_quadtally/Run4-B0/README.md) · [训练计划](docs/experiments/v2_quadtally/Run4-B0_plan.json) · [科研判定](tools/run4b0_decision.py)
 

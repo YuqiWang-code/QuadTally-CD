@@ -1,6 +1,6 @@
 # Run4-B0 · LEVIR-CD 跨种子配对复验
 
-[训练计划](Run4-B0_plan.json) · [Run4-A 结果与补充诊断](Run4-A_复盘与补充诊断.md) · [配对评测](../../../tools/screen_run4b0.py) · [判定](../../../tools/run4b0_decision.py) · [启动与恢复](../../../train_scripts/v2_quadtally/Run4-B0/README.md)
+[训练计划](Run4-B0_plan.json) · [执行记录](Run4-B0_执行记录.md) · [Run4-A 结果与补充诊断](Run4-A_复盘与补充诊断.md) · [配对评测](../../../tools/screen_run4b0.py) · [判定](../../../tools/run4b0_decision.py) · [启动与恢复](../../../train_scripts/v2_quadtally/Run4-B0/README.md)
 
 ## 研究问题
 
