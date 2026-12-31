@@ -61,21 +61,30 @@ def train(args):
     device = torch.device(args.device)
     check_plan_device(plan, device)
     configure_seed(seed, spec["deterministic"])
-    if plan["run"] == "Run4-A":
-        from tools.run4a_plan import COMBOS, check_tiles, read, selection_path, validate_plan
-        validate_plan(plan)
+    run4 = plan["run"] in ("Run4-A", "Run4-B0")
+    snapshots = ()
+    if run4:
+        if plan["run"] == "Run4-A":
+            from tools.run4a_plan import COMBOS, check_tiles, read, selection_path, validate_plan
+            validate_plan(plan)
+            if variant in COMBOS:
+                locked = read(selection_path(plan, args.output_root))
+                if locked["combo"] != variant or locked["code_commit"] != code_commit():
+                    raise ValueError("Train only the Run4-A combination locked by the first stage")
+        else:
+            from tools.run4b0_plan import check_tiles, tail_path, tail_steps, validate_plan
+            validate_plan(plan)
+            if args.workers != plan["workers"]:
+                raise ValueError("Run4-B0 requires the paired data loader worker count")
+            snapshots = tail_steps(plan)[:-1]
         if args.pretrained.name != plan["pretrained"]:
-            raise ValueError("Run4-A requires the paired SChanger-small IAILD weights")
-        if variant in COMBOS:
-            locked = read(selection_path(plan, args.output_root))
-            if locked["combo"] != variant or locked["code_commit"] != code_commit():
-                raise ValueError("Train only the Run4-A combination locked by the first stage")
+            raise ValueError(f"{plan['run']} requires the paired SChanger-small IAILD weights")
     model = build_model(variant, args.pretrained, paired_init=spec["paired_init"]).to(device)
     training = ChangeDataset(args.data_root, dataset, "train")
     if plan["partition"] == "source80":
         training.names = levir_partition(training.names)["main"]
     validation = ChangeDataset(args.data_root, dataset, "val", normalization=training.normalization)
-    if plan["run"] == "Run4-A":
+    if run4:
         check_tiles(training.names, plan["training_pairs"])
         check_tiles(validation.names, plan["validation_pairs"])
     options = dict(batch_size=plan["batch_size"], num_workers=args.workers, pin_memory=device.type == "cuda")
@@ -89,7 +98,7 @@ def train(args):
               "pretrained": str(args.pretrained), "initialization": model.initialization,
               "normalization": training.normalization, "device": device.type, "workers": args.workers,
               "training_pairs": len(training), "validation_pairs": len(validation)}
-    if plan["run"] == "Run4-A":
+    if run4:
         trunk = getattr(model, "backbone", model)
         trunk.recompute_high_res = True
         config["recompute_high_res"] = True
@@ -99,6 +108,8 @@ def train(args):
             "encoder_params": sum(p.numel() for k, p in trunk.named_parameters()
                                   if k.startswith(("conv_1.", "encoder"))),
         }
+    if plan["run"] == "Run4-B0":
+        config["tail_snapshots"] = plan["tail_snapshots"]
     if "gpu" in plan and device.type == "cuda":
         config["physical_gpu"] = plan["gpu"]
     checkpoint = resume_checkpoint(out, weights, config, getattr(args, "resume", "never"))
@@ -160,7 +171,7 @@ def train(args):
             lr = learning_rate(step, plan["steps"], plan["warmup"], plan["lr"])
             weight = mixed_weight if step > spec["mixed_after"] else 0.
             loss = train_batch(model, batch, optimizer, device, lr, weight)
-            if (plan["run"] == "Run4-A" and variant not in ("a0", "a2")
+            if (run4 and variant not in ("a0", "a2")
                     and step in (save_every, plan["eval_every"])):
                 from .innovations.run4_network import branch_activity
                 activity = branch_activity(model, batch, device)
@@ -184,6 +195,9 @@ def train(args):
                 best_model = {key: value.detach().to("cpu", copy=True) for key, value in model.state_dict().items()}
             history.append(row)
             total_loss, count = 0., 0
+            if step in snapshots:
+                # Commit the diagnostic weights before advancing the resumable step.
+                save_weights(tail_path(weights, step, plan), {**config, "step": step, "model": model.state_dict()})
             save_last()
             summary = publish_validation(out, weights, config, stats, history, best_model, improved)
             if final:

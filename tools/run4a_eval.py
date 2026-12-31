@@ -49,14 +49,14 @@ class MaskPath(torch.nn.Module):
 
 
 def mask_paths(models, chosen):
-    sources = {arm: arm for arm in trained_paths(chosen)}
+    sources = {arm: arm for arm in models}
     sources.update(frozen_sources(chosen))
     return {name: MaskPath(models[parent], name).eval() for name, parent in sources.items()}
 
 
 def _logits(models, chosen, a, b):
     """The same checkpoint supplies both sides of each branch intervention."""
-    raw = {name: predict(models[name], a, b)["logits"] for name in trained_paths(chosen)}
+    raw = {name: predict(model, a, b)["logits"] for name, model in models.items()}
     raw["a2_fixed"] = _fixed(raw["a2"])
     raw["c_fixed"] = _fixed(raw[chosen])
     raw["d_off"] = models["a2_d"].position_features(a, b, use_detail=False)[0]
@@ -92,11 +92,13 @@ def _totals(counts):
 
 
 @torch.inference_mode()
-def evaluate_paths(models, loader, device, chosen):
+def evaluate_paths(models, loader, device, chosen, *, calibrated=None):
     """Pool global scores and return sorted source counts for paired resampling."""
     if not isinstance(loader.sampler, SequentialSampler) or loader.drop_last:
         raise ValueError("Run4-A requires all validation tiles in dataset order")
     paths = mask_paths(models, chosen)
+    if calibrated:
+        paths.update({arm + "_bn": MaskPath(model, arm).eval() for arm, model in calibrated.items()})
     sources = [name.rsplit("_", 1)[0] for name in loader.dataset.names]
     meters = defaultdict(lambda: defaultdict(ChangeMetrics))
     edits, detail_edits = defaultdict(Counter), defaultdict(Counter)
@@ -105,6 +107,8 @@ def evaluate_paths(models, loader, device, chosen):
     for batch in loader:
         a, b, target = (t.to(device) for t in batch)
         raw = _logits(models, chosen, a, b)
+        if calibrated:
+            raw.update({arm + "_bn": predict(model, a, b)["logits"] for arm, model in calibrated.items()})
         groups = [(source, len(list(group))) for source, group in groupby(sources[offset:offset + len(a)])]
         for name, score in raw.items():
             mask = score[:, 0].sigmoid() > .5

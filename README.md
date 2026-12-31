@@ -27,9 +27,17 @@ QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素�
 
 [研究约定](AGENTS.md) · [四数据集基线计划](docs/experiments/Run0_baseline.md) · [A2-low 验证记录](outputs/v1_quadtally/Run3-A_A2_LEVIR_seed36_strict/LEVIR-CD-256/summary.json) · [模型规模](#模型规模)
 
+## Run4-B0 · 跨种子复验
+
+RSML-3 物理 GPU 0 按种子 42、73 依次训练 A0、P、C3、D、C3+D，各 49,500 步。固定 Run4-A 的选组，独立复验与种子 36 的三种子配对结果分表。原生末步 F1 决定是否进入结构筛选。
+
+[实验方案](docs/experiments/v2_quadtally/Run4-B0_实验方案.md) · [队列](train_scripts/v2_quadtally/Run4-B0/README.md) · [训练计划](docs/experiments/v2_quadtally/Run4-B0_plan.json) · [科研判定](tools/run4b0_decision.py)
+
 ## Run4-A · 双时相语义调制与跨格边界传播
 
-**2026-12-29 20:57:53，Run4-A 在 RSML-3 物理卡 0 启动。** 完整 LEVIR-CD 训练集上先做 A0、P、C1、C2、C3、D，按末步全图 F1 锁定一个 C 与 D 联合重训。种子 36，每组 49,500 步，七组共 346,500 步。七组末步和十二路冻结对照共十九路，均进行验证与交错测速。主终点是组合相对 P 的末步 F1 增量。
+**2026-12-31 03:32，Run4-A 在 RSML-3 物理卡 0 完成。** 完整 LEVIR-CD 训练集，种子 36，七组各 49,500 步，十九路验证和测速均已完成。末步验证 F1 以 D（92.0495%）和 C3（92.0460%）最高。C3+D（91.8806%）比 P（91.7396%）高 0.1410 个百分点，低于两个单支。按预设规则优先复验 D 和 C3。
+
+[完整复盘与补充诊断](docs/experiments/v2_quadtally/Run4-A_复盘与补充诊断.md) · [诊断计数](docs/experiments/v2_quadtally/Run4-A_补充诊断.json)
 
 | 结构 | 实现与关键对照 |
 | --- | --- |

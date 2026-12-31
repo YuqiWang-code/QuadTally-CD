@@ -1,0 +1,49 @@
+{
+  "run": "Run4-A",
+  "code_commit": "f4d82636ff172f1695ce5ffc9b69dc29d295d5e7",
+  "dataset": "LEVIR-CD-256",
+  "split": "val",
+  "seed": 36,
+  "step": 49500,
+  "sources": 64,
+  "tiles": 1024,
+  "scope": "post_hoc_frozen_validation_only",
+  "overlap": {
+    "parent_pure_bg_fp_corrected_by_c3": 30337,
+    "parent_pure_bg_fp_corrected_by_d": 33094,
+    "corrected_by_both": 20553,
+    "corrected_by_both_but_wrong_in_combo": 12858,
+    "pure_bg_fp_interaction": 30010,
+    "max_source_contribution": 27509
+  },
+  "leave_one_source_out_range_pp": {
+    "c3_minus_p": [0.1173892, 0.3304092],
+    "d_minus_p": [0.04793054, 0.33743239],
+    "cd_minus_c3": [-0.18486898, 0.01343691],
+    "cd_minus_d": [-0.19791168, 0.08289557],
+    "cd_minus_p": [0.12798643, 0.15885238],
+    "interaction": [-0.50974706, -0.03449363],
+    "cd_last_minus_best": [-0.2558333, 0.01733565]
+  },
+  "weights_without_distance_at_least_0_2475": {
+    "total_per_arm": 536870912,
+    "a2_d": 536866429,
+    "a2_c3d": 536864875,
+    "different_mask_pixels_vs_fixed": {"a2_d": 0, "a2_c3d": 0}
+  },
+  "combo_bn_exchange": {
+    "positive_pixels": 2816268,
+    "fields": ["parameter_step", "statistics_step", "fp", "fn", "pure_bg_fp"],
+    "rows": [[44000, 44000, 219508, 224033, 148679], [44000, 49500, 235845, 223780, 164968],
+             [49500, 44000, 222017, 221600, 150485], [49500, 49500, 238940, 219931, 167312]]
+  },
+  "train_only_bn": {
+    "sampling_seed": 36, "sources": 445, "pairs_per_batch": 5, "bn_layers": 13,
+    "positive_pixels": 2816268, "mixed_positive_pixels": 216220,
+    "fields": ["fp", "fn", "pure_bg_fp", "pure_change_fn"],
+    "a2": [239115, 226201, 168140, 150515],
+    "a2_c3": [219977, 223816, 149132, 149827],
+    "a2_d": [219921, 227222, 148776, 151457],
+    "a2_c3d": [226928, 223212, 156260, 148281]
+  }
+}

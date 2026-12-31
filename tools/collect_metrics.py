@@ -53,6 +53,38 @@ def run4a_frozen(path, completed):
         )
 
 
+def run4b0_frozen(path, outputs):
+    """Keep seed 36 on its original training rows. Only its five BN paths are new."""
+    from tools import run4b0_plan
+
+    report = run4b0_plan.read(path)
+    if report["status"] != "completed" or not report["pairing"]["passed"]:
+        return
+    plan = report["plan"]
+    run4b0_plan.validate_plan(plan)
+    if (report["step"] != plan["steps"] or report["split"] != "val"
+            or plan["version"] != path.parent.name):
+        raise ValueError(f"Run4-B0 comparison mismatch in {path}")
+    for seed in plan["confirmation_seeds"]:
+        original = seed == plan["reference"]["seed"]
+        phase = {**plan, "run": plan["reference"]["run"]} if original else plan
+        revision = plan["reference"]["code_commit"] if original else report["code_commit"]
+        training = report["training"][str(seed)]
+        parents = {arm + "_bn": arm for arm in plan["variants"]}
+        if not original:
+            parents.update(frozen_sources("a2_c3"))
+        for parent in plan["variants"]:
+            folder = outputs / run_path(phase, parent, plan["dataset"], seed)
+            if (training[parent]["code_commit"] != revision
+                    or training[parent] != run4b0_plan.read(folder / "summary.json")):
+                raise ValueError(f"Run4-B0 summary mismatch: {parent} seed {seed}")
+        for name, parent in parents.items():
+            scores = report["metrics"][str(seed)][name]
+            run = run_path(phase, parent, plan["dataset"], seed).parent.name
+            yield (plan["version"], run, plan["dataset"], name, seed, "frozen", report["step"],
+                   *(scores[key] for key in METRICS), training[parent]["parameters"])
+
+
 def collect(outputs):
     run4a = {}
     for path in sorted(outputs.glob("*/*/*/summary.json")):
@@ -98,6 +130,8 @@ def collect(outputs):
             )
     for path in sorted(outputs.glob("*/Run4-A_screen_report.json")):
         yield from run4a_frozen(path, run4a)
+    for path in sorted(outputs.glob("*/Run4-B0_screen_report.json")):
+        yield from run4b0_frozen(path, outputs)
 
 
 def update(sheet, records):

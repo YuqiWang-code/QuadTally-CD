@@ -20,6 +20,7 @@
 
 ## 研究主线
 
+- [Run4-B0](docs/experiments/v2_quadtally/Run4-B0_实验方案.md) 固定 C3，不重新选组。种子 42、73 各自重训 A0、P、C3、D、C3+D。只在 RSML-3 物理 GPU 0 串行运行。保留种子 36 作历史配对，独立复验分列。以原生末步验证 F1 判定，BN 重估单列。
 - [Run4-A](docs/experiments/v2_quadtally/Run4-A_实验建议.md) 在 LEVIR 完整训练集独立重训 A0、P、C1、C2、C3、D。按精确末步验证 F1 锁定一个 C 与 D 组合重训。按[计划](docs/experiments/v2_quadtally/Run4-A_plan.json)执行，主比较 CD − P，best 单列。十九路末步重放后，分别判定性能、语义与定位机制。历史 source80 结果只做来源配对描述。
 - 当前基线为 IAILD 预训练的 SChanger-small（A0）。正式网络类为 `models.quad_tally_cd.QuadTallyCD`。A2 四位置读出，A5 联合解码，A5-17 增加局部校准，双视图只改格均值。学生模块位于 `models/innovations/quad.py`。
 - 第一轮用 A0、A1、A2、A5 配对比较。按 `docs/experiments/v1_quadtally/Run1_plan.json` 固定种子、预算和划分。IAILD 初始化在 AdamW 创建前完成。A5-17 只用训练来源中的 fit 拟合、dev 选强度。

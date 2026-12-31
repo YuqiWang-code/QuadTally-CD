@@ -10,7 +10,7 @@
 
 [Run3-C 中间强度监督与数量判决](v1_quadtally/Run3-C_实验方案.md) · [训练计划](v1_quadtally/Run3-C_plan.json) · [执行记录](v1_quadtally/Run3-C_执行记录.md) · [四档监督、九路验证与 15 项配对复盘](v1_quadtally/Run3-C_结果复盘.md) · [队列与断点](../../train_scripts/v1_quadtally/Run3-C/README.md)
 
-[第二阶段研究路线与结构设计](v2_quadtally/研究路线与结构设计.md) · [Run4-A 六组实验建议](v2_quadtally/Run4-A_实验建议.md) · [候选结构](v2_quadtally/Run4-A_候选结构.svg) · [计划草案](v2_quadtally/Run4-A_plan.json)
+[第二阶段研究路线与结构设计](v2_quadtally/研究路线与结构设计.md) · [Run4-A 七组实验方案](v2_quadtally/Run4-A_实验建议.md) · [候选结构](v2_quadtally/Run4-A_候选结构.svg) · [训练计划](v2_quadtally/Run4-A_plan.json)
 
 [Run4-A 结构审核、四库风险和消融建议](v2_quadtally/Run4-A_结构审核与改进建议.md) · [审核汇总数据](../../outputs/v2_quadtally/Run4-A_design_audit.json)
 
@@ -53,3 +53,5 @@ Run2-B 复用 Run2-A 末步权重，分别固定两个阶段的训练版本。�
 Run2-A 在第 0 步、每 500 步、每次验证和末步更新 `last.pth`，保留优化器、随机状态、数据进度、区间损失、历史验证及最佳模型。恢复时使用同一版本和工作进程数，从最近完整断点继续。`summary.json` 显示最近验证步。[队列说明](../../train_scripts/v1_quadtally/Run2-A/README.md)列出恢复和停止条件。
 
 Run1 原始版本按验证间隔保存模型与配置，缺少精确续训所需的优化器和采样状态。保留该轮固定预算与原始验证口径。配对 H 诊断与候选冻结使用[评测入口](../../tools/README.md)。
+
+[Run4-A 执行记录](v2_quadtally/Run4-A_执行记录.md) · [复盘与补充诊断](v2_quadtally/Run4-A_复盘与补充诊断.md) · [Run4-B0 复验方案](v2_quadtally/Run4-B0_实验方案.md) · [队列](../../train_scripts/v2_quadtally/Run4-B0/README.md)

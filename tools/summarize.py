@@ -22,7 +22,8 @@ def complete_runs(outputs, plan):
     if not (plan.get("approved") and plan["paired_init"] and plan["deterministic"]):
         raise ValueError("Paired confirmation requires an approved strict plan")
     seeds = plan_seeds(plan)
-    minimum = 1 if plan["run"] in ("Run2-A", "Run2-B", "Run3-A", "Run3-C", "Run4-A") else plan["gates"]["min_paired_wins"]
+    staged = ("Run2-A", "Run2-B", "Run3-A", "Run3-C", "Run4-A", "Run4-B0")
+    minimum = 1 if plan["run"] in staged else plan["gates"]["min_paired_wins"]
     if len(set(seeds)) != len(seeds) or len(seeds) < minimum:
         raise ValueError("Too few distinct paired seeds")
     controls = None

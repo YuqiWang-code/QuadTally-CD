@@ -12,11 +12,11 @@ import sys
 import time
 
 from models.experiment import ROOT, code_commit, plan_seeds, run_path, save_json, training_spec
-from tools import run4a_plan
+from tools import run4a_plan, run4b0_plan
 
 SCREENS = {"Run2-A": (1, "tools.screen_run2a"), "Run2-B": (0, "tools.screen_run2b"),
            "Run3-A": (0, "tools.screen_run3a"), "Run3-C": (1, "tools.screen_run3c"),
-           "Run4-A": (0, "tools.screen_run4a")}
+           "Run4-A": (0, "tools.screen_run4a"), "Run4-B0": (0, "tools.screen_run4b0")}
 
 
 def now():
@@ -78,6 +78,8 @@ class Queue:
             run4a_plan.validate_plan(self.plan)
             variants = self.plan["first_stage"]
             self.candidates = run4a_plan.COMBOS
+        elif self.plan["run"] == "Run4-B0":
+            run4b0_plan.validate_plan(self.plan)
         self.jobs = [
             (arm, seed, run_path(self.plan, arm, self.plan["dataset"], seed))
             for seed in plan_seeds(self.plan) for arm in variants
@@ -109,6 +111,10 @@ class Queue:
                                                         "steps", "code_commit")):
                     return "summary-mismatch"
                 if result["step"] == self.plan["steps"]:
+                    if self.plan["run"] == "Run4-B0":
+                        for step in run4b0_plan.tail_steps(self.plan):
+                            if not run4b0_plan.tail_path(weights, step, self.plan).is_file():
+                                return f"missing-tail-{step}"
                     return "completed"
             return "resume"
         if summary.exists() or (out / "train_log.csv").exists() or (weights / "best.pth").exists():
@@ -145,8 +151,9 @@ class Queue:
             return "report-mismatch"
         if report.get("code_commit") != self.revision or report.get("plan") != self.plan:
             return "report-mismatch"
-        if self.candidates and (not report["pairing"]["passed"] or
-                                report["selection"]["combo"] != self.locked_combo()):
+        if self.plan["run"] in ("Run4-A", "Run4-B0") and not report["pairing"]["passed"]:
+            return "report-mismatch"
+        if self.candidates and report["selection"]["combo"] != self.locked_combo():
             return "report-mismatch"
         return "completed"
 
@@ -198,7 +205,7 @@ class Queue:
                 start = log.tell()
                 result = subprocess.run(cmd, env={**os.environ, "CUDA_VISIBLE_DEVICES": visible},
                                         stdout=log, stderr=subprocess.STDOUT, pass_fds=self.lock_fds)
-            if not result.returncode or self.plan["run"] != "Run4-A":
+            if not result.returncode or self.plan["run"] not in ("Run4-A", "Run4-B0"):
                 return result.returncode
             # A co-tenant can grow after the free-memory sample. Only requeue a CUDA allocation failure.
             with path.open("rb") as log:
@@ -213,8 +220,8 @@ class Queue:
             self.record("running", task, start="requeued", **self.prepare_gpu(task, extra_mib))
 
     def prepare_gpu(self, task, extra_mib=0):
-        """Run3-C and Run4-A allow shared-card validation."""
-        require_idle = task == "screen" and self.plan["run"] not in ("Run3-C", "Run4-A")
+        """Run3-C and the Run4 queues allow shared-card validation."""
+        require_idle = task == "screen" and self.plan["run"] not in ("Run3-C", "Run4-A", "Run4-B0")
         minimum = self.plan["min_free_mib"]
         if self.screening and task != "screen":
             minimum = self.plan.get("train_min_free_mib", 0)
@@ -252,7 +259,7 @@ class Queue:
             try:
                 if self.plan["run"] == "Run4-A":
                     import_module(self.screen_module).reference(self.plan, self.args.output_root)
-                if self.plan["run"] in ("Run2-B", "Run3-A", "Run3-C"):
+                if self.plan["run"] in ("Run2-B", "Run3-A", "Run3-C", "Run4-B0"):
                     import_module(self.screen_module).check_reference(
                         self.plan, self.args.output_root, self.args.checkpoint_root)
                 for index in range(self.total):

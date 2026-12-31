@@ -1,0 +1,33 @@
+{
+  "code_commit": "f4d82636ff172f1695ce5ffc9b69dc29d295d5e7",
+  "rule": {
+    "metric": "last_val.f1",
+    "tie_order": [
+      "a2_c1",
+      "a2_c2",
+      "a2_c3"
+    ],
+    "combos": 1
+  },
+  "chosen": "a2_c3",
+  "combo": "a2_c3d",
+  "seed": 36,
+  "step": 49500,
+  "last_counts": {
+    "a2_c1": {
+      "tp": 2598371,
+      "fp": 237148,
+      "fn": 217897
+    },
+    "a2_c2": {
+      "tp": 2595075,
+      "fp": 239225,
+      "fn": 221193
+    },
+    "a2_c3": {
+      "tp": 2596219,
+      "fp": 228646,
+      "fn": 220049
+    }
+  }
+}
