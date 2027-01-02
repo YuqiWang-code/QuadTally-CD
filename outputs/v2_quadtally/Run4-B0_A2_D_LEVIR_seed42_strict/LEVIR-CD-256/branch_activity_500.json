@@ -1,0 +1,8 @@
+{
+  "step": 500,
+  "detail": {
+    "mean_abs_logit_delta": 0.004710497334599495,
+    "corrected": 255,
+    "broken": 66
+  }
+}

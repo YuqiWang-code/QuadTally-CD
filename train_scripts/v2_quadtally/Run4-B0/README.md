@@ -2,6 +2,8 @@
 
 [实验计划](../../../docs/experiments/v2_quadtally/Run4-B0_plan.json) · [Run4-A 记录](../../../docs/experiments/v2_quadtally/Run4-A_执行记录.md) · [队列入口](queue.sh) · [跨阶段配对](../../../tools/screen_run4b0.py)
 
+**2027-01-02 21:05 已完成十组训练和三种子 66 路配对验证，队列状态 `completed`，无活动任务。** 以下为启动与恢复说明；复查或补评测时仍使用原发布目录，不要重复派发已完成组。
+
 RSML-3 物理卡 0 串行运行。每个种子按 A0、P（A2）、C3、D、C3+D 顺序，在 LEVIR-CD-256 完整训练集各训练 49,500 步。先做种子 42，再做 73，合计 495,000 步。C3 沿用 Run4-A 的选择，种子 36 只重放已有权重。
 
 ## 启动

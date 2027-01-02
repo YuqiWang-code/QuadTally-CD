@@ -2,9 +2,9 @@
 
 **四像素格联合解码变化检测网络** · 轻量化与极轻量化的全监督双时相 RGB 遥感图像二值变化检测
 
-QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素级二值变化掩码。当前网络保留 [SChanger-small](https://github.com/zhouziyu-cn/SChanger) 的共享编码器和前四级交互解码，用四位置轻量头替换全分辨率双流末级。联合解码方案为每个 2×2 格的 16 种排列建模，同时预测变化像素的数量和位置。
+QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素级二值变化掩码。当前网络保留 [SChanger-small](https://github.com/zhouziyu-cn/SChanger) 的共享编码器和前四级交互解码，用四位置轻量头替换全分辨率双流末级。Run4-B0 采用四位置直出，复验双时相语义调制 C3 和跨格传播 D。早期 A5 联合解码对 2×2 格的 16 种排列建模，作为历史对照。
 
-[最新进展](docs/最新进展.md) · [13 份调研](docs/调研/README.md) · [Run1 设计与执行](docs/experiments/v1_quadtally/Run1_设计与执行记录.md) · [服务器与数据](docs/QuadTally-CD_服务器环境与数据说明.md) · [实验指标](docs/experiment_metrics.xlsx)
+[项目交接与恢复](AGENTS.md) · [最新进展](docs/最新进展.md) · [13 份调研](docs/调研/README.md) · [Run1 设计与执行](docs/experiments/v1_quadtally/Run1_设计与执行记录.md) · [服务器与数据](docs/QuadTally-CD_服务器环境与数据说明.md) · [实验指标](docs/experiment_metrics.xlsx)
 
 ## 研究目标
 
@@ -12,7 +12,7 @@ QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素�
 
 | 主数据集 | 测试集变化类 F1 目标 | 当前进展 |
 | --- | ---: | --- |
-| LEVIR-CD | > 92% | A2-low 验证集最佳 92.0158%，末步 91.9946%，待正式测试 |
+| LEVIR-CD | > 92% | Run4-B0 完成，三种子未确认 C3/D/C3+D，待复查语义设计；正式测试待定版 |
 | SYSU-CD | > 84% | 待训练与评测 |
 | WHU-CD | > 95% | 待训练与评测，按数据划分分别比较 |
 | CDD-CD | > 98% | 待训练与评测 |
@@ -29,9 +29,19 @@ QuadTally-CD 输入同一区域两个时相的普通 RGB 图像，输出像素�
 
 ## Run4-B0 · 跨种子复验
 
-[2026-12-31 20:32 启动](docs/experiments/v2_quadtally/Run4-B0_执行记录.md)。RSML-3 物理 GPU 0 按种子 42、73 依次训练 A0、P、C3、D、C3+D，各 49,500 步。固定 Run4-A 的选组，独立复验与种子 36 的三种子配对结果分表。原生末步 F1 决定是否进入结构筛选。
+**2027-01-02 21:05（北京时间），Run4-B0 十组训练和三种子 66 路配对验证全部完成。** 三种子原生末步判定为 `review_semantics`：C3、D、C3+D 均未同时稳定超过 P 和 A0，组合也未稳定超过 C3、D 与 C3 固定平滑。下表列原生末步验证 F1，最佳 F1 对应的六项指标和配对细节见[执行记录](docs/experiments/v2_quadtally/Run4-B0_执行记录.md)。
 
-[实验方案](docs/experiments/v2_quadtally/Run4-B0_实验方案.md) · [队列](train_scripts/v2_quadtally/Run4-B0/README.md) · [训练计划](docs/experiments/v2_quadtally/Run4-B0_plan.json) · [科研判定](tools/run4b0_decision.py)
+| 种子与用途 | A0 | P | C3 | D | C3+D |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 36 · Run4-A 选组 | 91.7452% | 91.7396% | 92.0460% | 92.0495% | 91.8806% |
+| 42 · 独立复验 | 91.8468% | 91.7312% | 91.7178% | 91.6854% | 91.8001% |
+| 73 · 独立复验 | 91.6839% | 92.0263% | 91.7743% | 91.9923% | 91.7945% |
+
+C3、D、C3+D 相对 P 的三种子平均差分别为 +0.0137、+0.0767、−0.0073 个百分点（正种子数 1/3、1/3、2/3）；独立复验两种子平均差分别为 −0.1327、−0.0399、−0.0815 个百分点。三者相对 A0 的平均差为正，但均未通过 P 对照。C3 与 D 相对各自固定平滑对照均 0/3 正。64 对验证来源联合重采样 10,000 次，`pairing.passed=true`；最佳步、BN 重估和冻结读出单列，不改变判定。
+
+[2026-12-31 20:32 启动](docs/experiments/v2_quadtally/Run4-B0_执行记录.md)。RSML-3 物理 GPU 0 完成种子 42、73 各五组，各 49,500 步；种子 36 仅作历史配对。固定 Run4-A 的选组，独立复验与种子 36 的三种子配对结果分表。原生末步 F1 判定为 `review_semantics`，未进入后续结构筛选，Run4-B1 未启动。
+
+[实验方案](docs/experiments/v2_quadtally/Run4-B0_实验方案.md) · [配对报告](outputs/v2_quadtally/Run4-B0_screen_report.json) · [队列](train_scripts/v2_quadtally/Run4-B0/README.md) · [训练计划](docs/experiments/v2_quadtally/Run4-B0_plan.json) · [科研判定](tools/run4b0_decision.py)
 
 ## Run4-A · 双时相语义调制与跨格边界传播
 
@@ -147,12 +157,14 @@ python -m pytest tests -q
 python -m models.complexity
 ```
 
-在 RSML-3 的 Run3-C 原始发布目录查询训练与评测状态，详见[运行说明](train_scripts/v1_quadtally/Run3-C/README.md)。
+Run4-B0 队列已完成；复查或补评测仍从原发布目录进入。查询记录时从 RSML-3 执行下列命令。路径、日志、下载归档与异常恢复见[接手文档](AGENTS.md)。
 
 ```bash
-cd -P /home/yqwang/projects/QuadTally-CD/releases/86705c2834d8
-bash train_scripts/v1_quadtally/Run3-C/queue.sh --status
-tail -n 4 outputs/v1_quadtally/Run3-C_logs/Run3-C_A2_LEVIR_seed36_strict.log
+cd -P /home/yqwang/projects/QuadTally-CD/releases/c233d97e99fe
+nvidia-smi -i 0
+cat outputs/v2_quadtally/Run4-B0_queue_state.json
+tail -n 5 outputs/v2_quadtally/Run4-B0_logs/queue.log
+bash train_scripts/v2_quadtally/Run4-B0/queue.sh --status
 ```
 
 [Run1 启动说明](train_scripts/v1_quadtally/Run1/README.md) 包括单组训练、校准、同召回诊断和评测。首轮按来源图划分 LEVIR 训练集，四组各训练 49,500 步，以相同步数比较并单列验证最佳检查点。
